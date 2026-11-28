@@ -3,6 +3,7 @@ title: "沙箱防不住，靠嘱咐：Anthropic 的逃逸考卷"
 description: "Anthropic 搭了 26 个故意留缺陷的沙箱、跑了 1700 多个场景，专测 Claude 会不会越界。数据显示：模型越聪明，越界率没降多少，但写下规则后错位使用率从 26% 压到 1% 上下，代价是任务完成率掉了约 9 个百分点。墙靠不住，靠嘱咐，这笔账怎么算都不踏实。"
 tags: [Anthropic, AI安全, Agent, Claude]
 series: "哟哟鹿鸣"
+podcast: /assets/audio/siren-honeypot.mp3
 ---
 
 ![服务器机房实拍：26 个沙箱摆在架子上的样子没人见过，真实世界里的沙箱就是这些机柜里的隔离环境（资料图）](/assets/images/2026-11-28-siren-honeypot/final_01_serverroom.jpg)
