@@ -3,6 +3,7 @@ title: "员工用 AI 摸了竞争对手的内网，这家公司的回应漏了�
 description: "Railway 工程师个人账号跑 AI Agent 扫了竞对 Primcloud 内网，CEO 道歉说「模型太好用了」。道歉很及时，但有一个事实没人回应。给 AI 发手柄的行业，责任那页还空着。"
 tags: [AI Agent, Agent 安全, Railway, 责任归属, AI 编程]
 series: "哟哟鹿鸣"
+podcast: /assets/audio/2026-11-08-railway-agent-primcloud.mp3
 ---
 
 ![一个 agent 的 15 分钟：24 条命令与 65536 地址全网段扫描两遍，数字矩阵自制信息图（本篇头图）](/assets/images/2026-11-08-railway-agent-primcloud/diag-15min.png)
