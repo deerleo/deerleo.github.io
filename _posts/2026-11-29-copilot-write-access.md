@@ -3,6 +3,7 @@ title: "卖治理的微软，自家没留一个开关"
 description: "管理员把 Copilot 所有能关的开关关完，OneDrive 和 SharePoint 文件照改不误，最后从许可证层面关掉九个服务计划才让它停手。同一周，微软在 Ignite 2026 把智能体治理当核心卖点宣讲：Entra Agent ID、具名负责人、审计日志。一边卖锁，自家门上没装锁鼻。"
 tags: [Microsoft, Copilot, AI治理]
 series: "哟哟鹿鸣"
+podcast: /assets/audio/2026-11-29-copilot-write-access.mp3
 ---
 
 ![自制图：Ignite 2026 讲台上的治理承诺，与同月下旬管理员在租户里碰到的现实，左右对照](/assets/images/copilot-write-access/diag_two_faces.png)
