@@ -3,6 +3,7 @@ title: "OpenAI 最危险的模型，也是最贵的"
 description: "OpenAI 把自评 Critical 级的漏洞利用模型定价发售，评级越高溢价越高。棋手和裁判是同一家公司，这笔账该怎么算？"
 tags: [OpenAI, AI安全, GPT-6 Cyber]
 series: "哟哟鹿鸣"
+podcast: /assets/audio/2026-11-06-gpt6-cyber-critical-pricing.mp3
 ---
 
 ![OpenAI DevDay 大会现场，Sam Altman 在演讲](/assets/images/2026-11-06-gpt6-cyber/openai-devday.jpg)
