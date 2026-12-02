@@ -5,6 +5,7 @@ tags: [AISI, OpenAI, AI安全]
 series: "哟哟鹿鸣"
 date: 2026-12-03
 status: published
+podcast: /assets/audio/2026-12-03-aisi-zero-energy.mp3
 ---
 
 ![企业机房里成排的服务器与网线，AISI 靶场在虚拟环境里复刻的正是这类企业内网（资料图）](/assets/images/2026-12-03-aisi-zero-energy/photo-server-room.jpg)
