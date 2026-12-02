@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>第 5 讲 · 教研智能体实战 · 第 5-8 讲</title>
+<link rel="stylesheet" href="assets/css/course.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173b2c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c3ed59'/%3E%3C/svg%3E">
+</head>
+<body class="mode-read">
+<header class="topbar"><button class="tb-btn" data-act="toc" aria-label="目录">☰</button><div class="brand">第 5 讲<small class="tb-hide-sm">第 5 讲 · 零代码构建</small></div><div class="tb-group" role="group" aria-label="模式"><button class="tb-btn" data-mode="read">阅读</button><button class="tb-btn" data-mode="present">演示</button><button class="tb-btn tb-hide-sm" data-mode="slides">幻灯片</button></div><button class="tb-btn" data-act="theme">深色</button><button class="tb-btn tb-hide-sm" data-act="notes" aria-pressed="false">讲师备注</button><button class="tb-btn tb-hide-sm" data-act="print">打印</button><button class="tb-btn tb-hide-sm" data-act="help">?</button><div class="progress"></div></header>
+<nav class="toc" aria-label="目录"><b>目录</b>
+<a class="p" href="#p1">开场</a>
+<a href="#hook">一张 GBK 编码的成绩表</a>
+<a href="#s2">今晚做完的东西</a>
+<a class="p" href="#p2">认知</a>
+<a href="#s3">会说的模型与会做的智能体</a>
+<a href="#s4">一次运行的逐步回放</a>
+<a href="#s5">它说「完成了」的时候</a>
+<a href="#s6">你电脑上的工具归类</a>
+<a href="#s7">开工前体检</a>
+<a class="p" href="#p3">演示与动手</a>
+<a href="#s8">模糊需求与讲清规则</a>
+<a href="#lab1">动手一：成绩分析</a>
+<a href="#dsh">桌面工具路径：不开终端，跑同一个任务</a>
+<a href="#s11">找茬：一段报告摘要</a>
+<a class="p" href="#p4">第二个任务</a>
+<a href="#s12">文本归类的做法</a>
+<a href="#lab2">动手二：评教归类与抽查</a>
+<a href="#s14">哪些数据会离开你的电脑</a>
+<a class="p" href="#p5">收尾</a>
+<a href="#s15">你的验收清单</a>
+<a href="#s16">下一讲</a>
+<a class="p" href="#p6">来源与说明</a>
+<a href="#sources">来源</a>
+<a class="p" href="#sources">来源与说明</a></nav><div class="scrim"></div><main class="wrap"><div class="hero"><div class="eyebrow">第 5 讲 · 零代码构建</div><h1>让智能体在你的文件夹里干活</h1><div class="sub">用一张真实形态的成绩表和 120 条评教意见，走完「说需求 → 智能体动手 → 你来验收」的全过程</div></div><div class="model-card"><div class="lbl">本讲要建立的心智模型</div><div class="txt">智能体是能动手的模型：它在你的文件夹里反复「想、做、看」，直到它认为完成。它认为完成不等于真的完成，验收标准由你来定。</div></div><div class="runsheet notes"><p><strong>本讲时间轴（讲师用，不投影）</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>时段</th>
+<th>内容</th>
+<th>互动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00–0:15</td>
+<td>开场情境、路线</td>
+<td>投票：现在怎么做成绩分析</td>
+</tr>
+<tr>
+<td>0:15–0:40</td>
+<td>认知：模型、工具与循环；A1 循环回放</td>
+<td>回放中的预测题 ×3</td>
+</tr>
+<tr>
+<td>0:40–0:50</td>
+<td>工具归类；开工体检</td>
+<td>举手：<code>/status</code> 能看到模型名的扣 1</td>
+</tr>
+<tr>
+<td>0:50–1:05</td>
+<td>讲师演示：模糊需求 vs 讲清规则（含 GBK 翻车）</td>
+<td>猜：它会怎么处理乱码</td>
+</tr>
+<tr>
+<td>1:05–1:30</td>
+<td>动手 1：成绩分析</td>
+<td>对答案（核对器），聊天区报诊断结果</td>
+</tr>
+<tr>
+<td>1:30–1:40</td>
+<td>休息</td>
+<td></td>
+</tr>
+<tr>
+<td>1:40–1:50</td>
+<td>找茬：AI 写的报告摘要</td>
+<td>小测</td>
+</tr>
+<tr>
+<td>1:50–2:10</td>
+<td>评教意见：先定标准再批量</td>
+<td>投票：归类分歧怎么判</td>
+</tr>
+<tr>
+<td>2:10–2:35</td>
+<td>动手 2：评教归类 + 抽查</td>
+<td>举手报一致率</td>
+</tr>
+<tr>
+<td>2:35–2:50</td>
+<td>哪些数据会离开你的电脑</td>
+<td>小测</td>
+</tr>
+<tr>
+<td>2:50–3:00</td>
+<td>验收清单、下讲预告</td>
+<td>退场题</td>
+</tr>
+</tbody>
+</table></div></div><div class="part" id="p1"><div class="part-head"><div class="no">00</div><h2>开场</h2><div class=sub>一张表、一个截止时间</div></div><section class="sec" id="hook" data-min="3"><div class="kicker">00 开场 · 情境</div><h3>一张 GBK 编码的成绩表</h3><div class="body"><div class="slide-alt" hidden><p>周四 22:00，教务处要求周五 17:00 前交《管理统计学》期末成绩分析。58 行，Excel 另存的 CSV。</p>
+<p>粘进网页对话框，一句「帮我分析一下」：</p>
+<blockquote>
+<p>统计人数 52 人，平均总评 70.0 分，不及格 9 人。</p>
+</blockquote>
+<p>按学院规则应为：<strong>54 人 · 68.7 分 · 11 人不及格</strong></p>
+<p>差的两个人：期末缺考，被它悄悄删了。</p></div>
+<p>周四晚上十点，教务处通知周五下午五点前提交《管理统计学》期末成绩分析。表是从教务系统导出的，58 行，Excel 另存成了 CSV。</p>
+<p>你把表格内容复制进网页版对话框，写了一句「帮我分析一下这个班的成绩」。三十秒后它给出：</p>
+<blockquote>
+<p>统计人数 52 人，平均总评 70.0 分，不及格 9 人，成绩分布基本合理。</p>
+</blockquote>
+<p>你把这几个数抄进了报告。</p>
+<p>按学院的规则重新算一遍，应该是 <strong>54 人、68.7 分、11 人不及格</strong>。差的那两个人，是期末缺考的同学：对话框没问你缺考怎么算，自己把他们删掉了。删掉之后平均分高了 1.3 分，不及格少了 2 个。报告看上去没有任何异常。</p>
+<p>今晚用同一张表，换一种做法：让智能体在你电脑上的文件夹里读文件、写脚本、跑计算、出报告，你负责告诉它规则，并且检查它交回来的东西。</p>
+<div class="quiz" data-kind="poll"><div class="qh">开场投票</div><div class="qq">你现在做期末成绩分析，主要靠什么？</div><div class="opts"><button class="opt" type="button">A. Excel 手工公式</button><button class="opt" type="button">B. 教务系统自带的统计页面</button><button class="opt" type="button">C. 已经让 AI 帮过忙（网页对话框）</button><button class="opt" type="button">D. 用过 Claude Code、Codex 这类在电脑上干活的工具</button><button class="opt" type="button">E. 这件事一直是别人做</button></div><div class="poll-note">直播时：在聊天区打出选项字母，讲师读数。</div><div class="exp"><p>选 C 的老师，今晚的开场故事可能已经在你身上发生过；选 D 的老师，每个动手环节都给你留了进阶任务。</p></div></div>
+<div class="notes"><p>读开场时不要先讲答案，先问「这三个数你会不会抄」。投票后读出 C 和 D 的人数，决定后面进阶任务的讲解比例。</p></div></div></section><section class="sec" id="s2" data-min="2"><div class="kicker">00 开场 · 路线</div><h3>今晚做完的东西</h3><div class="body"><div class="tbl"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>你手上会多出什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>动手 1</td>
+<td><code>out/</code> 里一份成绩分析报告（网页格式）、一份逐人明细、<code>scripts/grade.py</code> 计算脚本</td>
+</tr>
+<tr>
+<td>动手 2</td>
+<td>一份评教意见归类表，外加你亲手抽查的 10 条一致率</td>
+</tr>
+<tr>
+<td>收尾</td>
+<td>一张你自己的「验收清单」，下周第 6 讲会把它写进 Skill</td>
+</tr>
+</tbody>
+</table></div>
+<p>所有练习都在同一个文件夹 <code>my-lab</code> 里完成，第 6-8 讲会在这个文件夹上继续加东西。</p>
+<details class="deep"><summary>练习包里有什么<span class="tag">下载后先看</span></summary><div class="inner"><p>从课程首页下载 <code>l5-my-lab.zip</code>，解压后：</p>
+<pre><code>my-lab/
+├── data/
+│   ├── 成绩_管理统计学_2026秋_1班.csv   ← 58 行，GBK 编码，含缺考、缓考、重复行等
+│   └── 评教意见_管理统计学_2026秋.csv   ← 120 条学生意见
+├── prompts/                             ← 本讲要粘贴的任务说明
+├── done/                                ← 讲师跑出来的成品，跟不上时用
+└── README.md
+</code></pre>
+<p>数据中的姓名和分数都是虚构的，形态照着常见的教务导出文件做：编码、列名、异常值都是真实工作中会碰到的情况。</p></div></details></div></section></div><div class="part" id="p2"><div class="part-head"><div class="no">01</div><h2>认知</h2><div class=sub>模型、工具与循环</div></div><section class="sec" id="s3" data-steps="1" data-min="6"><div class="kicker">01 认知 · 定义</div><h3>会说的模型与会做的智能体</h3><div class="body"><p>网页对话框里的模型只能<strong>说</strong>：你给它文字，它回你文字。表格里有什么、算得对不对，它没有办法自己去看。</p>
+<p><strong>智能体</strong>（Agent）是给模型配上了<strong>工具</strong>，并让它<strong>循环</strong>起来：</p>
+<ol>
+<li><strong>想</strong>：根据目标决定下一步做什么；</li>
+<li><strong>做</strong>：调用一个工具，比如读文件、运行一段 Python、写一个文件；</li>
+<li><strong>看</strong>：读工具返回的结果，比如报错信息、计算输出；</li>
+<li>回到第 1 步，直到它判断任务完成。</li>
+</ol>
+<p><strong>工具调用</strong>（tool call）：模型不直接执行任何操作，它输出一条「请运行这个命令」的请求，由 Claude Code 这类程序在你电脑上执行，再把结果交回给模型。</p>
+<p><strong>上下文</strong>（context）：模型这一轮能看到的全部文字，包括你的要求、它读过的文件内容、命令输出。上下文有长度上限，越长越容易漏看前面的东西。</p>
+<div class="slide-alt" hidden><div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>网页对话框</th>
+<th>智能体（Claude Code 等）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能看到什么</td>
+<td>你粘进去的文字</td>
+<td>你文件夹里的文件</td>
+</tr>
+<tr>
+<td>能做什么</td>
+<td>回复文字</td>
+<td>读、写文件，运行命令</td>
+</tr>
+<tr>
+<td>出错时</td>
+<td>你看不出来</td>
+<td>它看到报错，会自己改</td>
+</tr>
+<tr>
+<td>结果在哪</td>
+<td>聊天记录里</td>
+<td>你硬盘上的文件</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>循环：想 → 做（调用工具）→ 看（读结果）→ 再想</strong></p></div>
+<details class="deep"><summary>为什么同一个模型，放进智能体里就能算对<span class="tag">原理</span></summary><div class="inner"><p>开场例子里，对话框算错的原因在输入和验证：它拿到的是一段被复制、可能被截断的文字，而且它没有办法验证自己的计算。放进智能体里之后，计算交给 Python 执行，模型只负责决定「算什么、怎么处理异常」；算术本身由程序完成，不会出现心算错误。</p>
+<p>剩下的风险集中在<strong>规则</strong>上：缺考算不算、重复行留哪条。这些规则不在数据里，只在你脑子里。所以这一讲的后半段都在练一件事：把规则说清楚，再检查它是不是照做了。</p></div></details>
+<div class="notes"><p>这一页讲完就进入回放，不要展开讲 Transformer 之类的原理。术语只讲三个：智能体、工具调用、上下文，每个一句话。</p></div></div></section><section class="sec" id="s4" data-min="12"><div class="kicker">01 认知 · 回放</div><h3>一次运行的逐步回放</h3><div class="body"><p>下面这个回放按 Claude Code 处理这张成绩表的典型顺序编写，每一步都标出它在「想、做、看」中的哪一环。走到黄色问号的地方先别点下一步，猜一下它接下来会做什么。</p>
+<div class="app" data-app="loop" id="app-loop"><div class="app-h"><span class="an">A1</span><span class="at">智能体循环回放器</span><button class="full no-print" type="button">全屏</button></div><div class="app-b"><noscript>此互动需要浏览器开启 JavaScript。</noscript></div><div class="print-only" style="padding:0 14px 12px"><p>回放共 14 步：读文件时遇到乱码 → 判断为 GBK 编码 → 改用 GBK 读取 → 发现「缺考」「缓考」文字值 → 停下来问你规则 → 写脚本 → 运行 → 自查人数 → 生成报告。右侧的上下文条显示每一步之后模型「记着」多少内容。</p><p class="cite">（互动应用，请在网页版中操作。）</p></div></div>
+<div class="notes"><p>回放中三个预测题：①看到乱码后它会做什么 ②发现「缺考」二字时该不该自己决定 ③算完之后要不要再核对一次人数。每题让聊天区打字母，读一两个答案再点下一步。回放不是真实录屏，要明确告诉学员：真实运行时的措辞和顺序每次都可能不同，课上以讲师现场运行为准。</p></div></div></section><section class="sec" id="s5" data-min="6"><div class="kicker">01 认知 · 验收</div><h3>它说「完成了」的时候</h3><div class="body"><div class="slide-alt" hidden><p><strong>Done Is Not Correct</strong>（arXiv 2611.10063，2026-11，预印本）：四家厂商模型做 13 个可精确检查的 CAD 任务</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>一次交卷</th>
+<th>先测量再声称完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>声称完成的比例</td>
+<td>98%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>静默失败</td>
+<td><strong>14.1%</strong></td>
+<td><strong>3.2%</strong></td>
+</tr>
+<tr>
+<td>声称完成的准确率</td>
+<td>64%</td>
+<td>96%</td>
+</tr>
+</tbody>
+</table></div>
+<p>成绩表上的对应做法：<strong>统计人数 + 缓考 + 待核 + 重复 = 原始行数</strong>，对不上不许交。</p></div>
+<p>智能体会在它自认为完成时停下来。这个判断可能是错的。</p>
+<div class="case"><div class="ch">一项 2026 年 11 月的测量：智能体「声称完成」有多可靠<span class="lbl">真实研究</span></div><p>研究者让四家厂商的模型以智能体方式完成 13 个 CAD 建模任务，每个要求都能被程序精确检查。</p>
+<ul>
+<li><strong>之前</strong>：一次生成就交卷的智能体，在 98% 的尝试中声称完成，其中 <strong>14.1%</strong> 的结果「能打开、看着对、实际不符合要求」，作者称之为静默失败。</li>
+<li><strong>之后</strong>：强制它「先测量，再声称完成」，静默失败降到 <strong>3.2%</strong>，声称完成的准确率从 64% 提升到 96%。</li>
+<li>作者的消融实验把改善归因于「完成前必须核对」这条约定本身，而不是多给了反馈。</li>
+</ul><div class="src">来源：Rodrigues 等，<em>Done Is Not Correct</em>，arXiv 2611.10063，2026-11-06（预印本，未经同行评审）https://arxiv.org/abs/2611.10063</div></div>
+<p>换到成绩表上，「先测量再声称完成」就是一条写进任务说明里的要求：<strong>算完之后，核对统计人数 + 缓考人数 + 待核人数 + 重复行数 = 原始行数</strong>，对不上就不许交。</p>
+<div class="quiz" data-kind="quiz"><div class="qh">小测</div><div class="qq">智能体回复「报告已生成，共分析 52 名学生」。你第一件事做什么？</div><div class="opts"><button class="opt" type="button">打开报告看图表好不好看</button><button class="opt" type="button" data-right="1">用原始行数核对：58 行减去重复、缓考、待核之后，应该剩几人</button><button class="opt" type="button">让它再检查一遍</button><button class="opt" type="button">换一个更强的模型重跑</button></div><div class="exp"><p>「让它再检查一遍」有用，但它检查的依据还是它自己的理解。你手上有一个它改变不了的事实，原始行数，用它来核对成本最低。</p></div></div></div></section><section class="sec" id="s6" data-min="5"><div class="kicker">01 认知 · 工具</div><h3>你电脑上的工具归类</h3><div class="body"><div class="slide-alt" hidden><div class="tbl"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>已安装的工具</th>
+<th>今晚</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>终端里的智能体</td>
+<td>Claude Code、Qwen Code</td>
+<td><strong>Claude Code 主线</strong></td>
+</tr>
+<tr>
+<td>桌面窗口里的智能体</td>
+<td>Codex、DSH Desktop、WorkBuddy、Claude 桌面端</td>
+<td>不想用终端时的替代</td>
+</tr>
+<tr>
+<td>对话客户端</td>
+<td>Cherry Studio</td>
+<td>不用</td>
+</tr>
+<tr>
+<td>模型网关</td>
+<td>CC-Switch</td>
+<td>让 Claude Code 用 DeepSeek</td>
+</tr>
+<tr>
+<td>运行时</td>
+<td>Python、Node、uv、marimo</td>
+<td>跑智能体写的脚本</td>
+</tr>
+</tbody>
+</table></div>
+<p>Qwen Code 的免费额度已于 2026-04 关闭，今晚不依赖它。</p></div>
+<p>安装包里的工具按「在哪干活」分三类。今晚的主线是 <strong>Claude Code + CC-Switch + DeepSeek 密钥</strong>；其余工具在分流路径里出现。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>已安装的工具</th>
+<th>今晚怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>终端里的智能体</td>
+<td>Claude Code、Qwen Code</td>
+<td>Claude Code 是主线；Qwen Code 见下方说明</td>
+</tr>
+<tr>
+<td>桌面窗口里的智能体</td>
+<td>Codex（ChatGPT 程序）、DSH Desktop、WorkBuddy、Claude 桌面端</td>
+<td>不想用终端的老师用它们打开同一个文件夹；DSH 的完整走法见下方「桌面工具路径」</td>
+</tr>
+<tr>
+<td>对话客户端</td>
+<td>Cherry Studio</td>
+<td>今晚不用；它的知识库要额外配置嵌入模型</td>
+</tr>
+<tr>
+<td>模型网关</td>
+<td>CC-Switch</td>
+<td>决定 Claude Code、Codex 背后用哪家模型</td>
+</tr>
+<tr>
+<td>运行时</td>
+<td>Python 3.14、Node 24、uv、marimo</td>
+<td>智能体写的脚本靠它们运行；marimo 用在进阶任务</td>
+</tr>
+</tbody>
+</table></div>
+<details class="deep"><summary>关于 Qwen Code 的免费额度<span class="tag">2026-12 核实</span></summary><div class="inner"><p>安装教程里写的「Qwen OAuth 每天 2000 次免费请求」与现状不符。Qwen Code 官方仓库的 issue #3203 显示：2026-04-13 起免费额度降为每天 100 次，2026-04-15 关闭免费入口；当前 README 的登录方式只剩「Qwen 订阅账号」或「自己配置 API Key」。</p>
+<p>所以今晚不依赖 Qwen Code。它本身仍然免费开源，可以在 <code>/auth</code> 里配置 DeepSeek 等服务商的 API Key 使用，配置方法以 Qwen Code 官方文档为准。</p>
+<p>来源：https://github.com/QwenLM/qwen-code/issues/3203 （查看于 2026-12-03）</p></div></details>
+<details class="deep"><summary>「零代码」到底零在哪<span class="tag">概念</span></summary><div class="inner"><p>零代码指<strong>你不写代码</strong>。代码仍然存在：今晚智能体会写 Python 脚本，你能看到、能保存、下次能复用。脚本留在 <code>scripts/</code> 里，是这一讲最值钱的副产品：明年同一门课，换一张表就能重跑，而且计算过程可以给同事复查。</p></div></details></div></section><section class="sec" id="s7" data-min="8"><div class="kicker">02 演示 · 准备</div><h3>开工前体检</h3><div class="body"><div class="slide-alt" hidden><ol>
+<li>解压 <code>l5-my-lab.zip</code>，<code>my-lab</code> 放桌面</li>
+<li>在 <code>my-lab</code> 里打开终端
+   Mac：终端输入 <code>cd</code> 后把文件夹拖进来，回车　Windows：文件夹地址栏输入 <code>powershell</code>，回车</li>
+<li>CC-Switch：Claude Code → DeepSeek → <strong>启用</strong></li>
+<li>输入 <code>claude</code>，信任该文件夹</li>
+<li>输入 <code>/status</code>，看到 <code>deepseek</code> 字样</li>
+</ol>
+<p><strong>聊天区：看到了扣 1，卡住了扣 2</strong></p></div>
+<div class="lab"><div class="lab-h"><span class="badge">动手</span><span class="t">打开文件夹，启动 Claude Code</span><span class="out">做完你会得到：终端里出现 Claude Code 的输入框，并能看到当前模型名</span></div><ol>
+<li>解压 <code>l5-my-lab.zip</code>，把 <code>my-lab</code> 文件夹放到桌面。</li>
+<li>在这个文件夹里打开终端：
+   - <strong>Mac</strong>：打开「终端」，输入 <code>cd</code>（cd 后面有一个空格），把桌面上的 <code>my-lab</code> 文件夹拖进终端窗口，回车。
+   - <strong>Windows</strong>：在资源管理器里打开 <code>my-lab</code>，点一下地址栏，输入 <code>powershell</code>，回车。</li>
+<li>确认 CC-Switch 里 Claude Code 的供应商是 <strong>DeepSeek</strong> 且已点「启用」。</li>
+<li>在终端输入 <code>claude</code> 回车。第一次在这个文件夹里运行会问是否信任该文件夹，选「是」。</li>
+<li>在 Claude Code 里输入 <code>/status</code> 回车，找到模型名一行。看到 <code>deepseek</code> 字样就说明网关生效。</li>
+</ol></div>
+<div class="branches"><div class="branch fast"><div class="bh">已经会了：进阶</div><ul>
+<li>在 <code>/status</code> 里看清楚 base URL 和模型名。DeepSeek 官方给 Claude Code 的推荐模型名是 <code>deepseek-flash</code>；旧名 <code>deepseek-chat</code> 已在 2026-07-24 停用，目前请求会被路由到新模型并按 Flash 价格计费。</li>
+<li>想用更强的 <code>deepseek-v4-pro</code>：在 CC-Switch 的 DeepSeek 配置里把主模型改成它。按 DeepSeek 文档，它不处理图片，今晚的任务不受影响。</li>
+</ul></div>
+<div class="branch stuck"><div class="bh">卡住了：兜底</div><div class="tbl"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入 <code>claude</code> 提示找不到命令</td>
+<td>关掉终端重新打开；仍不行，在群里发截图，先跳到下方「桌面工具路径」</td>
+</tr>
+<tr>
+<td>启动后要求登录 Anthropic 账号</td>
+<td>CC-Switch 里没有启用 DeepSeek 供应商，回到第 3 步</td>
+</tr>
+<tr>
+<td>回复里出现 401 或 invalid api key</td>
+<td>密钥填错或余额不足，在 DeepSeek 平台检查</td>
+</tr>
+<tr>
+<td>完全不想碰终端</td>
+<td>跳到下方「桌面工具路径」，用 DSH Desktop 完成动手一；Codex、WorkBuddy 同理，界面以你本机版本为准</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="notes"><p>体检完让所有人在聊天区扣 1（看到 deepseek）或扣 2（卡住）。扣 2 的超过三成，就把演示时间压缩到 10 分钟，先处理环境。助教按兜底表逐条回复。</p></div></div></section></div><div class="part" id="p3"><div class="part-head"><div class="no">02</div><h2>演示与动手</h2><div class=sub>成绩表：从一句话到一份任务说明</div></div><section class="sec" id="s8" data-min="15"><div class="kicker">02 演示 · 对照</div><h3>模糊需求与讲清规则</h3><div class="body"><div class="slide-alt" hidden><div class="tbl"><table>
+<thead>
+<tr>
+<th>对照项</th>
+<th>一句话需求</th>
+<th>任务说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缺考</td>
+<td>由它决定（常见做法是删掉）</td>
+<td>期末按 0 分计入</td>
+</tr>
+<tr>
+<td>缓考</td>
+<td>由它决定</td>
+<td>不计入，单列</td>
+</tr>
+<tr>
+<td>105 分</td>
+<td>可能当作有效分数</td>
+<td>标「待核」，不改</td>
+</tr>
+<tr>
+<td>重复行</td>
+<td>很可能没发现</td>
+<td>保留一条并报告</td>
+</tr>
+<tr>
+<td>结果在哪</td>
+<td>对话里的一段文字</td>
+<td><code>out/</code> 里的文件 + 脚本</td>
+</tr>
+<tr>
+<td>能否复查</td>
+<td>不能</td>
+<td>打开 <code>scripts/grade.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>猜一猜</strong>：读文件时满屏乱码，它会怎么做？</p></div>
+<p>讲师用同一张表跑两遍。</p>
+<p><strong>第一遍，一句话需求：</strong></p>
+<pre><code>帮我分析一下 data 里的成绩
+</code></pre>
+<p><strong>第二遍，一份任务说明（也就是你等会儿要粘贴的内容）：</strong> 写清楚计算规则、异常怎么处理、要交哪些文件、什么时候停下来问你。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>对照项</th>
+<th>一句话需求</th>
+<th>任务说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缺考</td>
+<td>由它决定（常见做法是删掉）</td>
+<td>期末按 0 分计入</td>
+</tr>
+<tr>
+<td>缓考</td>
+<td>由它决定</td>
+<td>不计入，单列</td>
+</tr>
+<tr>
+<td>105 分</td>
+<td>可能当作有效分数</td>
+<td>标「待核」，不改</td>
+</tr>
+<tr>
+<td>重复行</td>
+<td>很可能没发现</td>
+<td>保留一条并报告</td>
+</tr>
+<tr>
+<td>结果在哪</td>
+<td>对话里的一段文字</td>
+<td><code>out/</code> 里的文件 + 脚本</td>
+</tr>
+<tr>
+<td>能否复查</td>
+<td>不能</td>
+<td>打开 <code>scripts/grade.py</code> 看</td>
+</tr>
+</tbody>
+</table></div>
+<div class="case"><div class="ch">开场那位老师的前后对照<span class="lbl">教学案例（虚构合成，数字来自本讲练习数据）</span></div><p><strong>任务</strong>：《管理统计学》1 班期末成绩分析，58 行原始数据。</p>
+<ul>
+<li><strong>之前</strong>：网页对话框，一句话需求。结果 52 人、平均 70.0、不及格 9 人。两名缺考学生被删掉，缓考与超范围分数的处理没有任何说明，无法复查。</li>
+<li><strong>第一次改进</strong>：换成 Claude Code，仍是一句话需求。它读文件时先遇到乱码，自己改用 GBK 编码读通了；但缺考仍被它当成「无效数据」剔除，结果还是 52 人。</li>
+<li><strong>之后</strong>：用任务说明重跑。它先列出 6 处异常并按规则处理，结果 54 人、平均 68.7、不及格 11 人；<code>scripts/grade.py</code> 留在文件夹里，第 6 讲直接复用。</li>
+<li><strong>踩过的坑</strong>：第一次用任务说明时没写「只用 Python 自带的库」，它试图安装 pandas，在校园网下卡了几分钟。之后任务说明里加了这一条。</li>
+</ul></div>
+<div class="quiz" data-kind="quiz"><div class="qh">猜一猜</div><div class="qq">第一遍读文件时屏幕上出现一堆「�ѧ��」这样的乱码。智能体最可能怎么做？</div><div class="opts"><button class="opt" type="button">直接报错退出，等你处理</button><button class="opt" type="button" data-right="1">判断是编码问题，换成 GBK 重新读</button><button class="opt" type="button">把乱码当作学生姓名继续算</button><button class="opt" type="button">要求你把文件另存为 Excel</button></div><div class="exp"><p>中文 Windows 下的 Excel 另存 CSV 时默认用 GBK 编码，这是国内教务数据最常见的坑。智能体能看到报错和乱码，通常会自己换编码重试，这正是「看」这一环的价值。</p></div></div>
+<div class="notes"><p>演示时让屏幕停在乱码那一步，问学员上面的题。第一遍跑完把它报的人数写在屏幕一角，第二遍跑完对比。演示中如果模型的表现和讲义不同（比如第一遍就问了缺考规则），如实说出来：这正好说明模型每次的决定不固定，所以规则要写下来。</p></div></div></section><section class="sec" id="lab1" data-min="25"><div class="kicker">02 动手 · 成绩表</div><h3>动手一：成绩分析</h3><div class="body"><div class="slide-alt" hidden><div class="lab"><div class="lab-h"><span class="badge">动手</span><span class="t">用任务说明让智能体分析 1 班成绩</span></div><ol>
+<li>Claude Code 在 <code>my-lab</code> 里运行</li>
+<li>复制讲义里的<strong>整段任务说明</strong>，粘贴，回车（手机扫码打开讲义可直接复制）</li>
+<li>它列出异常后，按任务说明回答它的问题</li>
+<li>允许它运行命令和写文件之前，看一眼命令</li>
+<li>打开 <code>out/成绩分析报告.html</code></li>
+<li>把它报的四个数填进<strong>核对器</strong>，聊天区报诊断结果</li>
+</ol></div>
+<p>卡住：打开 <code>done/</code> 里的成品，用核对器核对成品数字</p></div>
+<div class="lab"><div class="lab-h"><span class="badge">动手</span><span class="t">用任务说明让智能体分析 1 班成绩</span><span class="out">做完你会得到：out/ 里的成绩分析报告与明细表，scripts/grade.py，以及对话里报出的四个数</span></div><ol>
+<li>确认终端里的 Claude Code 已经在 <code>my-lab</code> 文件夹中运行（上一步体检的状态）。</li>
+<li>复制下面整段任务说明，粘贴进 Claude Code，回车。</li>
+</ol>
+<pre><code>请分析 data/成绩_管理统计学_2026秋_1班.csv，按下面的规则做，结果存进 out/ 文件夹。
+
+计算规则
+1. 总评 = 平时×30% + 期中×20% + 期末×50%，保留 1 位小数。
+2. 期末写「缺考」的：期末按 0 分计算总评，计入统计。
+3. 期末写「缓考」的：不算总评，不计入统计，单独列出。
+4. 任何一项为空、或不在 0 到 100 之间的：不要改，标为「待核」，不计入统计，单独列出。
+5. 学号重复的行只保留一条，并告诉我是哪个学号。
+
+要交的东西
+- out/成绩明细.csv：每个学生一行，含总评和处理说明。
+- out/成绩分析报告.html：统计人数、平均总评、最高分、最低分、不及格人数、分数段分布图，以及第 3、4 条单列的名单（只写学号，不写姓名）。
+- 在对话里直接告诉我四个数：统计人数、缺考人数、平均总评、不及格人数。
+
+做的方式
+- 先读文件，告诉我你看到了哪些异常，再动手算。
+- 用 Python 脚本计算，脚本存为 scripts/grade.py；只用 Python 自带的库，不要安装任何包；图用 SVG 直接写进 HTML。
+- 交之前核对：统计人数 + 缓考人数 + 待核人数 + 重复行数 = 原始数据行数。对不上就先找原因，不要交。
+</code></pre>
+<ol start="3">
+<li>它会先列出发现的异常。如果它问你某条规则怎么理解，按任务说明回答；任务说明没写到的，自己决定并告诉它。</li>
+<li>它请求运行命令或写文件时，会问你是否允许。看一眼命令内容，确认是在 <code>my-lab</code> 里操作，选允许。</li>
+<li>完成后，在 Finder 或资源管理器里双击打开 <code>out/成绩分析报告.html</code>。</li>
+<li>把它报出的四个数填进下面的核对器。</li>
+</ol></div>
+<div class="app" data-app="check-l5" id="app-check-l5"><div class="app-h"><span class="an">互动</span><span class="at">结果核对器</span><button class="full no-print" type="button">全屏</button></div><div class="app-b"><noscript>此互动需要浏览器开启 JavaScript。</noscript></div><div class="print-only" style="padding:0 14px 12px"><p>填入智能体报出的统计人数、缺考人数、平均总评、不及格人数，核对器会告诉你对不对；不对的话，根据数字特征判断它最可能在哪条规则上出了偏差。</p><p class="cite">（互动应用，请在网页版中操作。）</p></div></div>
+<div class="branches"><div class="branch fast"><div class="bh">已经会了：进阶</div><ul>
+<li>让它在报告里加一节「各分项与总评的相关系数」，并要求它解释为什么期末与总评的相关性最高（提示：权重 50%）。</li>
+<li>让它把规则写成脚本的命令行参数（列名、权重、不计入统计的取值都可以传入），为下一讲换一个班的表做准备。</li>
+<li>打开 <code>scripts/grade.py</code> 读一遍，找出处理「缺考」的那几行。读不懂的地方直接问它。</li>
+</ul></div>
+<div class="branch stuck"><div class="bh">卡住了：兜底</div><ul>
+<li><strong>环境没跑起来</strong>：打开 <code>done/out/</code> 里的成品报告和 <code>done/scripts/grade.py</code>，用核对器核对成品里的数字，然后读回放器 A1 理解过程。下一讲开始前环境问题在群里解决。</li>
+<li><strong>它一直在装 pandas</strong>：按 <code>Esc</code> 打断，回复「不要安装任何包，只用 Python 自带的 csv 模块」。</li>
+<li><strong>它说读不了文件</strong>：确认终端是在 <code>my-lab</code> 文件夹里启动的（输入 <code>/status</code> 看工作目录）。</li>
+<li><strong>数和核对器对不上</strong>：把核对器给出的诊断原样发给它，例如「缺考的两个人被你删掉了，按规则 2 重算」。</li>
+</ul></div></div>
+<div class="notes"><p>25 分钟里，前 3 分钟带着粘贴，然后安静。第 15 分钟在聊天区收集核对器诊断：「全对」「删了缺考」「没去重」各多少。全对率低于一半时，挑一个「删了缺考」的屏幕共享，现场演示怎么用一句话让它改。</p></div></div></section><section class="sec" id="dsh" data-min="15"><div class="kicker">02 动手 · 另一条路</div><h3>桌面工具路径：不开终端，跑同一个任务</h3><div class="body"><div class="slide-alt" hidden><p><strong>两个不同的程序，同一套做法。</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>终端（Claude Code）</th>
+<th>窗口（DSH Desktop）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>你给它的</td>
+<td>整段任务说明</td>
+<td>整段任务说明，原样粘贴</td>
+</tr>
+<tr>
+<td>它交的</td>
+<td><code>out/</code> 里的报告和脚本</td>
+<td>同一个 <code>out/</code></td>
+</tr>
+<tr>
+<td>你验收的</td>
+<td>四个数 + 打开文件核对</td>
+<td>一模一样</td>
+</tr>
+</tbody>
+</table></div>
+<p>终端进不去的人，从这里走完动手一。</p></div>
+<p>动手一在终端里完成。如果你完全不想碰终端，或者环境怎么都调不通，还有一条路：<strong>DSH Desktop</strong>。</p>
+<p>它和 Claude Code 的关系一句话说清：<strong>两个不同的程序，同一套做法。</strong> 你在终端里练的东西——怎么写任务说明、怎么定验收标准、怎么检查产出——不属于任何一个软件，换个窗口照样用。任务说明还是那份任务说明，核对还是那四个数，产出落在同一个 <code>out/</code> 文件夹里。做完这一遍的感受应该是：原来是一样的。</p>
+<div class="lab"><div class="lab-h"><span class="badge">动手</span><span class="t">用 DSH Desktop 完成动手一</span><span class="out">做完你会得到：out/ 里同一份成绩分析报告；四个数对得上核对器</span></div><ol>
+<li>打开 DSH Desktop。第一次用如果要求配置模型，按界面里的提示填 DeepSeek 的 API Key；入口在哪以你本机版本为准，找不到就在群里发截图。</li>
+<li>让它把桌面上的 <code>my-lab</code> 作为工作文件夹打开。怎么指定文件夹同样以你本机版本为准——直接问它也可以。</li>
+<li>往上翻到动手一，复制那整段任务说明，<strong>原样粘贴</strong>，回车。不要因为换了软件就顺手改写它。</li>
+<li>它运行命令、写文件之前会征求你同意。看一眼再允许，和终端里一样。</li>
+<li>打开 <code>out/成绩分析报告.html</code>，把四个数填进上面的核对器。数字不对，按核对器给的话改，和终端路径一个改法。</li>
+</ol></div>
+<div class="branches"><div class="branch fast"><div class="bh">已经会了：两边都跑一遍</div><ul>
+<li>终端跑完动手一，再在 DSH 里跑同一个任务说明。先把现在的 <code>out/</code> 复制一份留底，第二次运行会覆盖同名文件。对比两次：异常列表一致吗？四个数一致吗？步骤顺序一样吗？不一样的地方，就是「模型每次的决定不固定」的现场证据。</li>
+</ul></div>
+<div class="branch stuck"><div class="bh">卡住了：兜底</div><ul>
+<li>DSH 里也跑不通：打开 <code>done/out/</code> 里的成品报告，做核对和抽查，然后跟上「找茬」一节。今晚两个动手都有 done/ 兜底，终端和窗口都不是必需品。</li>
+</ul></div></div>
+<details class="deep"><summary>它是谁的官方软件<span class="tag">2026-12 核实</span></summary><div class="inner"><p><strong>不是 DeepSeek 的官方软件。</strong> DSH Desktop 是独立社区项目（GitHub <code>anywhere-labs/dsh-desktop</code>，MIT 协议，3.7 万星），和深度求索没有隶属、合作、授权或背书关系。它包装的上游 DSH（DeepSeek Harness）才是 DeepSeek 官方开源的智能体框架，桌面版固定跑 v0.2.3-alpha.3，还在开发者预览阶段，遇到 bug 不奇怪。你安装包里的版本是 2.0.24-next。</p>
+<p>它的设计思路是「万物皆插件」，桌面本身也是一个插件。几个你以后能对上号的能力：子智能体的执行时间线、待办清单、计划文档、侧边对话（<code>/side</code>，在主对话旁边另开一路）。</p>
+<p>哪些事它顺手，哪些事必须回终端：</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>在 DSH 里更顺</th>
+<th>必须回终端</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对着某个文件直接问话</td>
+<td>批量跑脚本、跑命令才能完成的活（今晚进阶的 marimo 就是）</td>
+</tr>
+<tr>
+<td>看它每一步做了什么（执行时间线）</td>
+<td>第 6 讲起维护 <code>.claude/skills/</code>、<code>.claude/agents/</code> 这些 Claude Code 的目录约定</td>
+</tr>
+<tr>
+<td>方向不对，随时打断</td>
+<td><code>/status</code>、<code>/clear</code> 这类斜杠命令——各家的斜杠命令不通用</td>
+</tr>
+</tbody>
+</table></div>
+<p>讲义第 5-8 讲的动手步骤都按终端写。窗口路径能带你走完今天的主线；要一直跟下去，终端这道坎值得找人带着过一次。</p></div></details>
+<div class="notes"><p>这一节服务两类人：完全不想碰终端的，和环境卡死的。前者用 DSH 走完动手一就算达标，验收动作一个不能省；后者兜完底仍要跟上「找茬」。底部那张边界表对所有人讲：窗口不是终点，第 6-8 讲的目录约定在终端那侧。界面细节一律说「以你本机版本为准」，不要现场指按钮。</p></div></div></section><section class="sec" id="s11" data-min="8"><div class="kicker">02 动手 · 验收</div><h3>找茬：一段报告摘要</h3><div class="body"><p>下面是某次运行中智能体写在报告开头的摘要。数字本身都对，有一句话没有依据。</p>
+<blockquote>
+<p>① 本班统计人数 54 人，平均总评 68.7 分，不及格 11 人。② 缺考 2 人已按 0 分计入，缓考 1 人与待核 2 人单列。③ 分数分布呈正态分布，说明试卷难度设计合理。④ 学号 2026010123 存在重复记录，已保留一条。</p>
+</blockquote>
+<div class="quiz" data-kind="quiz"><div class="qh">找茬</div><div class="qq">哪一句没有依据？</div><div class="opts"><button class="opt" type="button">①</button><button class="opt" type="button">②</button><button class="opt" type="button" data-right="1">③</button><button class="opt" type="button">④</button></div><div class="exp"><p>「呈正态分布」需要检验，智能体没有做任何检验；「试卷难度设计合理」更是从分数分布推不出来的判断。这类句子读起来顺，最容易被直接抄进正式报告。处理办法写进任务说明：<strong>报告里只写由数据直接算出的结论，判断性的话单独标注「待教师确认」</strong>。</p></div></div>
+<div class="notes"><p>这道题答对率通常很高，重点在后面那条改法：让学员把这句加进自己的任务说明末尾，第 6 讲写 Skill 时会用到。</p></div></div></section></div><div class="part" id="p4"><div class="part-head"><div class="no">03</div><h2>第二个任务</h2><div class=sub>120 条评教意见</div></div><section class="sec" id="s12" data-min="10"><div class="kicker">03 评教意见 · 方法</div><h3>文本归类的做法</h3><div class="body"><div class="slide-alt" hidden><ol>
+<li><strong>先定标准</strong>：只提议类别和判定说明，不归类。你来改。</li>
+<li><strong>再批量做</strong>：按改过的标准逐条归类，可多选。</li>
+<li><strong>最后抽查</strong>：随机 10 条，你先判断再对照。一致率不到 8 成，回到第 1 步。</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>次数</th>
+<th>做法</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>之前</td>
+<td>一句话「帮我分类」</td>
+<td>9 类，大量重叠；重跑变 7 类</td>
+</tr>
+<tr>
+<td>第一次改</td>
+<td>先定 6 类 + 其他</td>
+<td>抽查 10 条，3 条不同意</td>
+</tr>
+<tr>
+<td>第二次改</td>
+<td>补一句判定说明</td>
+<td>抽查 10 条，9 条一致</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>数字表格有唯一正确答案，文字意见没有。让智能体归类学生意见时，最常见的结果是：它自己发明出十来个互相重叠的类别，每次运行还都不一样。</p>
+<p>可复查的做法分三步：</p>
+<ol>
+<li><strong>先定标准</strong>：让它读完全部意见，只提议类别和每类的判定说明，不做归类。你来改。</li>
+<li><strong>再批量做</strong>：按你改过的标准逐条归类，一条意见涉及多个主题时允许多选。</li>
+<li><strong>最后抽查</strong>：随机抽 10 条，你自己判断，算一致率。一致率不到 8 成，回到第 1 步改标准。</li>
+</ol>
+<div class="case"><div class="ch">归类标准改了两次<span class="lbl">教学案例（虚构合成）</span></div><p><strong>任务</strong>：把一学期 120 条评教意见整理成「学生最在意的三件事」，写进教学反思。</p>
+<ul>
+<li><strong>之前</strong>：一句话「帮我把这些意见分类」。得到 9 类，其中「教学节奏」与「课程难度」、「上机实践」与「软件操作」大量重叠；再跑一次变成 7 类，类名全换了。</li>
+<li><strong>第一次改</strong>：先让它提议类别，合并成 6 类加「其他」。抽查 10 条，有 3 条不同意：都是「希望给操作录屏」这类意见，它归进了「课件」，老师认为属于「实操」。</li>
+<li><strong>第二次改</strong>：在「实操与软件」的判定说明里加上「涉及操作步骤、录屏、上机时间的都归此类」。再抽查 10 条，9 条一致。</li>
+<li><strong>结果</strong>：三件事依次是实操时间不够、期中前节奏过快、作业量与其他课程冲突，每件事都能指出是哪几条意见。</li>
+</ul></div>
+<div class="quiz" data-kind="poll"><div class="qh">投票</div><div class="qq">抽查时你和智能体对一条意见的归类不一致，你倾向于？</div><div class="opts"><button class="opt" type="button">A. 以我为准，直接改这一条</button><button class="opt" type="button">B. 回去改判定说明，再整体重跑</button><button class="opt" type="button">C. 看具体情况</button></div><div class="poll-note">直播时：在聊天区打出选项字母，讲师读数。</div><div class="exp"><p>单条改最快，但下次运行同样的错还会出现。改判定说明慢一点，改一次以后都受益。两者的区别，就是下一讲 Skill 要解决的问题：把你的判断沉淀成可复用的说明。</p></div></div></div></section><section class="sec" id="lab2" data-min="25"><div class="kicker">03 评教意见 · 动手</div><h3>动手二：评教归类与抽查</h3><div class="body"><div class="slide-alt" hidden><div class="lab"><div class="lab-h"><span class="badge">动手</span><span class="t">先定标准，再归类，再抽查</span></div><ol>
+<li><code>/clear</code> 清空上下文</li>
+<li>粘贴第一段：<strong>只要类别说明</strong>，写进 <code>out/类别说明.md</code> 后停下</li>
+<li>打开文件，按你的理解改，保存</li>
+<li>粘贴第二段：批量归类，输出 <code>out/评教归类.csv</code> 和 10 个抽查编号</li>
+<li>遮住类别列，自己判断这 10 条，再对照</li>
+<li>聊天区报：<strong>我的一致率 x/10</strong></li>
+</ol></div></div>
+<div class="lab"><div class="lab-h"><span class="badge">动手</span><span class="t">先定标准，再归类，再抽查</span><span class="out">做完你会得到：out/评教归类.csv、out/类别说明.md，以及你的抽查一致率</span></div><ol>
+<li>在 Claude Code 里输入 <code>/clear</code> 回车，清空上一个任务的上下文。</li>
+<li>粘贴第一段，<strong>只要标准</strong>：</li>
+</ol>
+<pre><code>读 data/评教意见_管理统计学_2026秋.csv 的全部 120 条意见。
+先不要归类。请提议 5 到 7 个类别，外加一个「其他」，每个类别写：类别名、一句话判定说明、2 条典型意见原文。
+写进 out/类别说明.md，然后停下来等我修改。
+</code></pre>
+<ol start="3">
+<li>打开 <code>out/类别说明.md</code>，按你的理解改：合并重叠的类、改判定说明。改完保存。</li>
+<li>粘贴第二段，<strong>批量归类</strong>：</li>
+</ol>
+<pre><code>按 out/类别说明.md（以我修改后的版本为准）给每条意见归类。
+一条意见涉及多个主题时可以填多个类别，用「;」分隔。
+输出 out/评教归类.csv，列为：编号、意见、类别、依据（一句话）。
+最后给出每个类别的条数，并从全部意见中随机抽 10 条的编号列给我，抽样用 Python 的 random 模块，种子设为 2026。
+</code></pre>
+<ol start="5">
+<li>打开 <code>out/评教归类.csv</code>，找到它给出的 10 个编号，<strong>先遮住类别列</strong>，自己判断，再对照。数一下有几条一致。</li>
+<li>在聊天区报：「我的一致率 x/10」。</li>
+</ol></div>
+<div class="branches"><div class="branch fast"><div class="bh">已经会了：进阶</div><ul>
+<li><strong>marimo 交互看板</strong>：让它把成绩分析写成 marimo 笔记本：「把 scripts/grade.py 的计算改写成 marimo 笔记本 out/dashboard.py，用滑块调整三项权重，表格和分数段统计跟着变。只用 marimo 自带组件和 Python 标准库。」然后在终端另开一个窗口，进入 <code>my-lab</code>，运行 <code>marimo edit out/dashboard.py</code>。</li>
+<li><strong>找相反意见</strong>：让它找出在同一类别里观点相反的意见对（比如有人说节奏快、有人说节奏慢），这是教学反思里最有信息量的部分。</li>
+</ul></div>
+<div class="branch stuck"><div class="bh">卡住了：兜底</div><ul>
+<li>打开 <code>done/out/类别说明.md</code> 和 <code>done/out/评教归类.csv</code>，直接做第 5 步的抽查，抽查编号用 <code>done/out/抽查编号.txt</code> 里的 10 个。抽查这一步不需要任何软件，在表格里完成即可。</li>
+<li>它没有停下来等你修改、直接全部归类了：把第一段最后一句改成「写完后只回复『已写好，等待修改』，不要做其他事」。</li>
+</ul></div></div>
+<div class="notes"><p>收一致率时同时问一句：不一致的那几条，是你对还是它对？至少找一位老师读一条两人分歧的原话。这是本讲第二次出现「验收」，让学员自己说出「我需要一个标准」。</p></div></div></section><section class="sec" id="s14" data-min="10"><div class="kicker">03 评教意见 · 边界</div><h3>哪些数据会离开你的电脑</h3><div class="body"><div class="slide-alt" hidden><p><strong>智能体读过的内容，会作为上下文发送给模型服务商。</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>会不会发出去</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>智能体打开成绩表读内容</td>
+<td>会，整张表</td>
+</tr>
+<tr>
+<td>智能体运行脚本，只看汇总输出</td>
+<td>只有命令和输出</td>
+</tr>
+<tr>
+<td>你在对话里粘贴作业原文</td>
+<td>会</td>
+</tr>
+<tr>
+<td>存在 <code>out/</code> 里、它没再读的报告</td>
+<td>不会</td>
+</tr>
+</tbody>
+</table></div>
+<p>真实学生数据：<strong>先脱敏</strong>，或者<strong>只让它读列名和前 3 行，写脚本处理</strong>。</p></div>
+<p>Claude Code 运行在你电脑上，但思考的那部分在 DeepSeek 的服务器上。规则很简单：<strong>智能体读过的内容，会作为上下文发送给模型服务商。</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>内容会不会发出去</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>智能体用读文件工具打开成绩表</td>
+<td>会，整张表的内容进入上下文</td>
+</tr>
+<tr>
+<td>智能体运行 <code>python scripts/grade.py</code>，只看汇总输出</td>
+<td>只有命令和输出会发出去，原始数据不会</td>
+</tr>
+<tr>
+<td>你在对话里粘贴学生作业原文</td>
+<td>会</td>
+</tr>
+<tr>
+<td>报告文件存在 <code>out/</code> 里，智能体没有再读</td>
+<td>不会</td>
+</tr>
+</tbody>
+</table></div>
+<p>所以处理真实学生数据时有两种做法：</p>
+<ul>
+<li><strong>先脱敏再交给它</strong>：姓名换成学号或序号，删除身份证号、手机号等列。脱敏这一步可以让智能体写脚本，但要告诉它「不要读文件内容，只看列名」。</li>
+<li><strong>让它写脚本、不读原文</strong>：任务说明里写明「不要打开原始文件查看内容，只读取前 3 行了解格式，然后写脚本处理」。</li>
+</ul>
+<div class="quiz" data-kind="quiz"><div class="qh">小测</div><div class="qq">你要分析一份真实的、含学生姓名和身份证号的成绩表。下面哪种做法发送出去的个人信息最少？</div><div class="opts"><button class="opt" type="button">让智能体直接读全表，要求它在报告里不写姓名</button><button class="opt" type="button">把表格粘贴进网页对话框，加一句「请注意保密」</button><button class="opt" type="button" data-right="1">让它只读列名和前 3 行，写一个删除姓名、身份证号列的脚本，在本地运行后再分析新文件</button><button class="opt" type="button">换成国产模型就不用担心</button></div><div class="exp"><p>「报告里不写姓名」只管输出，不管输入：它读全表时姓名已经发出去了。即使是前 3 行也会发出去，所以条件允许时，前 3 行也可以先手工替换成假数据。</p></div></div>
+<details class="deep"><summary>今晚的两个任务大概花多少钱<span class="tag">费用估算</span></summary><div class="inner"><p>DeepSeek 按 token 计费（token 是模型处理文字的计量单位，一个汉字大约算 0.6 到 1 个 token，各模型的分词方式不同）。按 2026-12-03 查看的官方价格页，<code>deepseek-flash</code> 谷时价格为：输入每百万 token 0.15 美元（未命中缓存），输出每百万 token 0.6 美元；峰时翻倍。峰时是北京时间工作日 9:00–12:00 和 14:00–18:00，晚上直播时段处于谷时。</p>
+<p>智能体每走一步都要把之前的上下文再发一遍，所以总输入量远大于文件本身的大小。像今晚这样的任务，一次完整运行通常在几十万 token 量级。按谷时价格估算，费用在几分钱人民币到几毛钱之间，以 CC-Switch 或 DeepSeek 平台显示的实际用量为准。</p>
+<p>来源：https://api-docs.deepseek.com/quick_start/pricing （查看于 2026-12-03）</p></div></details></div></section></div><div class="part" id="p5"><div class="part-head"><div class="no">04</div><h2>收尾</h2><div class=sub>把今晚的规则留下来</div></div><section class="sec" id="s15" data-min="6"><div class="kicker">04 收尾 · 清单</div><h3>你的验收清单</h3><div class="body"><div class="slide-alt" hidden><ul>
+<li>☐ 统计人数 + 不计入 + 待核 + 重复 = 原始行数</li>
+<li>☐ 每种特殊取值都有书面规则</li>
+<li>☐ 判断性语句标「待教师确认」</li>
+<li>☐ 计算脚本存在 <code>scripts/</code>，能重跑</li>
+<li>☐ 文字归类有书面标准，抽查一致率 ≥ 8/10</li>
+<li>☐ 真实学生数据先脱敏</li>
+</ul>
+<p>存成 <code>my-lab/验收清单.md</code>，第 6 讲写进 Skill。</p></div>
+<p>今晚你写过的规则和检查动作，就是这类任务的验收清单。把它存成 <code>my-lab/验收清单.md</code>，下一讲要用。</p>
+<ul>
+<li>☐ 原始行数核对过：统计人数 + 不计入人数 + 待核人数 + 重复行数 = 原始行数</li>
+<li>☐ 每条特殊取值（缺考、缓考、超范围）都有明确规则，规则写在任务说明里</li>
+<li>☐ 报告里的判断性语句已标「待教师确认」</li>
+<li>☐ 计算脚本保存在 <code>scripts/</code>，能重跑</li>
+<li>☐ 文字归类有书面标准，抽查一致率不低于 8/10</li>
+<li>☐ 真实学生数据先脱敏，或只让智能体读格式不读内容</li>
+</ul>
+<div class="quiz" data-kind="quiz"><div class="qh">退场题</div><div class="qq">下周你拿到 2 班的成绩表，列名从「平时」变成了「平时成绩」，期末还多了一个「免考」。按今晚的做法，你需要做什么？</div><div class="opts"><button class="opt" type="button">把今晚的任务说明原样粘贴，相信它能自己适应</button><button class="opt" type="button">从头再写一遍任务说明</button><button class="opt" type="button" data-right="1">复用今晚的任务说明，补一条「免考」的规则，并说明列名变化</button><button class="opt" type="button">改用 Excel</button></div><div class="exp"><p>方法对，但每次都要翻出这段任务说明、手动补规则、再粘贴。第 6 讲把这段说明写成 Skill，存进文件夹，以后用一个斜杠命令调用；遇到「免考」这种规则没写到的情况，它会停下来问你。</p></div></div></div></section><section class="sec" id="s16" data-min="3"><div class="kicker">04 收尾 · 预告</div><h3>下一讲</h3><div class="body"><p>第 6 讲把今晚的任务说明改写成一个 <strong>Skill</strong>：一份存在 <code>my-lab/.claude/skills/</code> 里的说明书，写清楚什么时候用、需要什么输入、按什么步骤做、交什么、怎么验收。你会用它处理 2 班的表，看它在遇到「免考」时会不会停下来。</p>
+<p><strong>课后可选练习</strong>：把你自己一门课的真实成绩表先脱敏，再用今晚的任务说明跑一遍。规则不同的地方（比如平时成绩占 40%），直接改任务说明里的数字。</p>
+<div class="notes"><p>最后两分钟提醒：练习包 <code>my-lab</code> 不要删，第 6 讲的练习包会覆盖解压进同一个文件夹。</p></div></div></section></div><div class="part" id="p6"><div class="part-head"><div class="no">附</div><h2>来源与说明</h2><div class=sub>本讲引用的公开资料</div></div><section class="sec" id="sources" data-deck="skip"><div class="kicker">附 · 引用</div><h3>来源</h3><div class="body"><ol class="sources">
+<li>Rodrigues, C. 等. <i>Done Is Not Correct: Measuring Silent Failures and Self-Verification Calibration When LLM Agents Take CAD Actions</i>. arXiv:2611.10063，2026-11-06（预印本）。https://arxiv.org/abs/2611.10063</li>
+<li>DeepSeek API 更新日志（含 2026-04-24 旧模型名停用公告）。https://api-docs.deepseek.com/updates/ ，查看于 2026-12-03</li>
+<li>DeepSeek：在 Claude Code 中使用 DeepSeek。https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code/ ，查看于 2026-12-03</li>
+<li>DeepSeek 模型与价格。https://api-docs.deepseek.com/quick_start/pricing ，查看于 2026-12-03</li>
+<li>Anthropic. <i>Effective context engineering for AI agents</i>. 2025-09-29。https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents</li>
+<li>QwenLM/qwen-code issue #3203《Qwen OAuth Free Tier Policy Adjustment》，2026-04-13 开启，2026-08-06 关闭。https://github.com/QwenLM/qwen-code/issues/3203</li>
+</ol>
+
+<p>练习数据为虚构；A1 回放按典型执行顺序编写，不是真实录屏。完整调研记录见交付目录中的 <code>research.md</code>。</p></div></section></div><div class="row no-print" style="margin-top:30px;justify-content:space-between"><a class="btn ghost" href="index.html">课程首页</a><a class="btn" href="l6.html">第 6 讲 →</a></div><div class="footer">雷课 · 教研大模型技术栈 · 第 5 讲 · 零代码构建 · 构建于 2026-12-03 · 练习数据中的学生姓名与成绩均为虚构。</div></main>
+<div class="deck"><div class="stage-wrap"><div class="stage"></div></div><div class="notes-pane"><div class="np-h"><b>讲师备注</b><span class="np-pos"></span><span class="np-min"></span><span class="np-time"></span></div><div class="np-b"></div></div><div class="deck-hud no-print"><button data-act="prev" aria-label="上一页">‹</button><span class="pos"></span><button data-act="next" aria-label="下一页">›</button><button data-mode="read">退出</button></div></div>
+<div class="help-ov" role="dialog"><div class="box"><b>快捷键</b>
+<p><kbd>→</kbd> / <kbd>空格</kbd> 下一步　<kbd>←</kbd> 上一步　<kbd>Home</kbd>/<kbd>End</kbd> 首尾页<br>
+<kbd>N</kbd> 讲师备注　<kbd>D</kbd> 深浅色　<kbd>F</kbd> 全屏　<kbd>R</kbd> 计时清零　<kbd>Esc</kbd> 关闭</p>
+<p>手机上左右滑动翻页。阅读模式下点「演示」从当前位置开始投影。</p>
+<button class="btn" data-act="help">知道了</button></div></div>
+<script src="assets/js/keys.js"></script>
+<script src="assets/js/course.js"></script>
+<script src="assets/js/apps/a1-loop.js"></script>
+<script src="assets/js/apps/a2-skill.js"></script>
+<script src="assets/js/apps/a3-triage.js"></script>
+<script src="assets/js/apps/a4-brief.js"></script>
+<script src="assets/js/apps/a5-system.js"></script>
+<script src="assets/js/apps/checks.js"></script>
+</body>
+</html>

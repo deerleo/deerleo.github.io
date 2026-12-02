@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>第 6 讲 · 教研智能体实战 · 第 5-8 讲</title>
+<link rel="stylesheet" href="assets/css/course.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173b2c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c3ed59'/%3E%3C/svg%3E">
+</head>
+<body class="mode-read">
+<header class="topbar"><button class="tb-btn" data-act="toc" aria-label="目录">☰</button><div class="brand">第 6 讲<small class="tb-hide-sm">第 6 讲 · 能力封装</small></div><div class="tb-group" role="group" aria-label="模式"><button class="tb-btn" data-mode="read">阅读</button><button class="tb-btn" data-mode="present">演示</button><button class="tb-btn tb-hide-sm" data-mode="slides">幻灯片</button></div><button class="tb-btn" data-act="theme">深色</button><button class="tb-btn tb-hide-sm" data-act="notes" aria-pressed="false">讲师备注</button><button class="tb-btn tb-hide-sm" data-act="print">打印</button><button class="tb-btn tb-hide-sm" data-act="help">?</button><div class="progress"></div></header>
+<nav class="toc" aria-label="目录"><b>目录</b>
+<a class="p" href="#p1">开场</a>
+<a href="#s1">第三次粘贴同一段任务说明</a>
+<a class="p" href="#p2">认知</a>
+<a href="#s2">一个文件夹装下的工作方法</a>
+<a href="#s3">平时一行，用时一份</a>
+<a href="#s4">Skill 契约</a>
+<a class="p" href="#p3">演示与动手</a>
+<a href="#s5">从任务说明到 SKILL.md</a>
+<a href="#lab1">动手一：写出并运行 grade-report</a>
+<a href="#s7">写一行好的描述</a>
+<a href="#s8">确定的事交给脚本</a>
+<a href="#lab2">动手二：你自己教研任务的 Skill</a>
+<a class="p" href="#p4">收尾</a>
+<a href="#s10">带着 Skill 去别的工具</a>
+<a href="#s11">下一讲</a>
+<a class="p" href="#p5">来源与说明</a>
+<a href="#sources">来源</a>
+<a class="p" href="#sources">来源与说明</a></nav><div class="scrim"></div><main class="wrap"><div class="hero"><div class="eyebrow">第 6 讲 · 能力封装</div><h1>把你的做法写成 Skill</h1><div class="sub">把第 5 讲那段任务说明改写成一个存在文件夹里的 Skill，用它处理列名不同、还多了「免考」的 2 班成绩表</div></div><div class="model-card"><div class="lbl">本讲要建立的心智模型</div><div class="txt">Skill 是一份按需翻开的岗位说明书：平时只占一行描述，用到时才整份读进来。写好它的关键是契约：何时用、要什么、怎么做、交什么，以及什么情况下必须停下来问你。</div></div><div class="runsheet notes"><p><strong>本讲时间轴（讲师用，不投影）</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>时段</th>
+<th>内容</th>
+<th>互动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00–0:12</td>
+<td>开场：第三次粘贴同一段话</td>
+<td>投票：上周的任务说明存在哪</td>
+</tr>
+<tr>
+<td>0:12–0:35</td>
+<td>认知：Skill、渐进式披露、存放位置</td>
+<td>小测：哪部分常驻上下文</td>
+</tr>
+<tr>
+<td>0:35–0:50</td>
+<td>契约五要素；手写试卷批改研究</td>
+<td>找茬：缺了哪一项</td>
+</tr>
+<tr>
+<td>0:50–1:05</td>
+<td>讲师演示：改写 SKILL.md，跑 2 班，遇「免考」停下</td>
+<td>猜：它会不会停</td>
+</tr>
+<tr>
+<td>1:05–1:30</td>
+<td>动手 1：A2 契约工坊 → 存盘 → 跑 2 班</td>
+<td>核对器，聊天区报结果</td>
+</tr>
+<tr>
+<td>1:30–1:40</td>
+<td>休息</td>
+<td></td>
+</tr>
+<tr>
+<td>1:40–1:55</td>
+<td>description 怎么写：触发测试</td>
+<td>小测：哪条描述最好</td>
+</tr>
+<tr>
+<td>1:55–2:05</td>
+<td>确定的事交给脚本；压力测试研究</td>
+<td>举手：你的任务里哪步能交给脚本</td>
+</tr>
+<tr>
+<td>2:05–2:35</td>
+<td>动手 2：你自己的 Skill 契约</td>
+<td>两人互查「停下来的条件」</td>
+</tr>
+<tr>
+<td>2:35–2:50</td>
+<td>展示三份契约</td>
+<td>全班找缺项</td>
+</tr>
+<tr>
+<td>2:50–3:00</td>
+<td>在其他工具里用、下讲预告</td>
+<td>退场题</td>
+</tr>
+</tbody>
+</table></div></div><div class="part" id="p1"><div class="part-head"><div class="no">00</div><h2>开场</h2><div class=sub>同一段话，第三次粘贴</div></div><section class="sec" id="s1" data-min="4"><div class="kicker">00 开场 · 情境</div><h3>第三次粘贴同一段任务说明</h3><div class="body"><div class="slide-alt" hidden><div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>1 班</th>
+<th>2 班</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>列名</td>
+<td>平时、期中、期末</td>
+<td>平时成绩、期中考试、期末考试</td>
+</tr>
+<tr>
+<td>编码</td>
+<td>GBK</td>
+<td>UTF-8（带 BOM）</td>
+</tr>
+<tr>
+<td>期末的文字取值</td>
+<td>缺考、缓考</td>
+<td>缺考、<strong>免考</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>「免考」上周的规则里没有。照原样粘贴：按 0 分算还是删掉，由它决定，平均分差 0.6 分。</p>
+<p>今晚：存成 Skill，输入 <code>/grade-report 文件名</code> 调用；遇到没写到的情况，<strong>先停下来问你</strong>。</p></div>
+<p>上周你写了一段 20 行的任务说明，让智能体按学院规则分析 1 班成绩。今天 2 班的表到了。</p>
+<p>你在聊天记录里翻了两分钟才找到那段话。粘贴进去之前，还发现 2 班的表有三处不一样：</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>1 班</th>
+<th>2 班</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>列名</td>
+<td>平时、期中、期末</td>
+<td>平时成绩、期中考试、期末考试</td>
+</tr>
+<tr>
+<td>编码</td>
+<td>GBK</td>
+<td>UTF-8（带 BOM）</td>
+</tr>
+<tr>
+<td>期末的文字取值</td>
+<td>缺考、缓考</td>
+<td>缺考、<strong>免考</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>「免考」上周的规则里没有。照原样粘贴，智能体会自己决定怎么算；它可能把免考当缺考按 0 分处理，也可能删掉。两种结果平均分差 0.6 分，报告看起来都没问题。</p>
+<p>这一讲把那段任务说明存成一个 <strong>Skill</strong>，以后输入 <code>/grade-report</code> 加文件名就能调用；遇到「免考」这种规则没写到的情况，它先停下来问你。</p>
+<div class="quiz" data-kind="poll"><div class="qh">开场投票</div><div class="qq">上周写的那段任务说明，你现在存在哪里？</div><div class="opts"><button class="opt" type="button">A. 存成了文件，马上能找到</button><button class="opt" type="button">B. 在聊天记录里，得翻</button><button class="opt" type="button">C. 没存，下次再写</button><button class="opt" type="button">D. 上周没做到那一步</button></div><div class="poll-note">直播时：在聊天区打出选项字母，讲师读数。</div><div class="exp"><p>不管选哪项，今晚结束时它都会变成 <code>my-lab/.claude/skills/</code> 下的一个文件。</p></div></div>
+<div class="notes"><p>投票后直接说：选 B 和 C 的，今晚解决的就是你的问题。练习包是 l6-my-lab.zip，覆盖解压到原来的 my-lab，上周的文件都保留。</p></div></div></section></div><div class="part" id="p2"><div class="part-head"><div class="no">01</div><h2>认知</h2><div class=sub>Skill 是什么、放在哪、为什么省上下文</div></div><section class="sec" id="s2" data-min="8"><div class="kicker">01 认知 · 定义</div><h3>一个文件夹装下的工作方法</h3><div class="body"><div class="slide-alt" hidden><pre><code>.claude/skills/grade-report/
+├── SKILL.md              ← 必需：名字、描述、做法
+├── scripts/grade.py      ← 可选：确定的计算交给脚本
+└── references/…          ← 可选：需要时才读
+</code></pre>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>规范要求（agentskills.io）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>1–64 字符；小写字母、数字、连字符；<strong>与文件夹同名</strong></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>1–1024 字符；写清做什么 + 什么时候用</td>
+</tr>
+</tbody>
+</table></div></div>
+<p><strong>Skill</strong>（技能）是一个文件夹，里面至少有一个 <code>SKILL.md</code> 文件。文件开头两行写名字和描述，后面写具体做法。可以附带脚本、参考资料和模板。</p>
+<pre><code>.claude/skills/grade-report/
+├── SKILL.md              ← 必需：名字、描述、做法
+├── scripts/grade.py      ← 可选：确定性的计算交给脚本
+└── references/学院成绩规则.md   ← 可选：需要时才读的参考资料
+</code></pre>
+<p><code>SKILL.md</code> 的开头长这样：</p>
+<pre><code>---
+name: grade-report
+description: 按学院规则分析课程期末成绩表，计算总评和不及格人数，生成成绩分析报告。用户提到成绩分析、期末成绩、总评、不及格统计，或给出成绩表文件时使用。
+---
+</code></pre>
+<p>Skill 的格式最初由 Anthropic 制定，现在作为开放标准维护在 agentskills.io，多个智能体工具都支持这一格式（各工具的支持程度和存放路径以其文档为准）。规范对两个必填字段的要求：</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>规范要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>1–64 个字符，只能用小写字母、数字和连字符，不能以连字符开头或结尾，不能连续两个连字符，<strong>必须和文件夹同名</strong></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>1–1024 个字符，要同时写清「做什么」和「什么时候用」</td>
+</tr>
+</tbody>
+</table></div>
+<details class="deep"><summary>Skill、提示词、CLAUDE.md 有什么区别<span class="tag">辨析</span></summary><div class="inner"><div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>存在哪</th>
+<th>什么时候被读</th>
+<th>适合放什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一次性提示词</td>
+<td>聊天记录</td>
+<td>你粘贴时</td>
+<td>只做一次的事</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td><code>.claude/skills/&lt;名字&gt;/SKILL.md</code></td>
+<td>任务匹配描述时，或你输入 <code>/名字</code> 时</td>
+<td>反复做、有固定做法的一类任务</td>
+</tr>
+<tr>
+<td>CLAUDE.md</td>
+<td>项目根目录</td>
+<td>每次在这个文件夹启动时都读</td>
+<td>这个项目里所有任务都要遵守的规则（第 8 讲）</td>
+</tr>
+</tbody>
+</table></div>
+<p>判断方法：这条规则是不是每个任务都要遵守？是，放 CLAUDE.md；只对某一类任务有用，放 Skill。</p></div></details>
+<div class="notes"><p>名字规则要念一遍，下午动手时最常见的错误就是 name 写成中文或者大写。顺带说一句：中文写在 description 和正文里完全没问题。</p></div></div></section><section class="sec" id="s3" data-min="10"><div class="kicker">01 认知 · 上下文预算</div><h3>平时一行，用时一份</h3><div class="body"><div class="slide-alt" hidden><div class="tbl"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>何时加载</th>
+<th>规范参考量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>名字 + 描述</td>
+<td>每次启动，全部加载</td>
+<td>约 100 tokens / 个</td>
+</tr>
+<tr>
+<td>SKILL.md 正文</td>
+<td>任务匹配上才加载</td>
+<td>&lt; 5000 tokens，&lt; 500 行</td>
+</tr>
+<tr>
+<td>scripts、references</td>
+<td>需要时才读</td>
+<td>按需</td>
+</tr>
+</tbody>
+</table></div>
+<p>装 20 个 Skill，平时常驻约 2000 tokens。
+上下文越长越容易漏看：Anthropic 称之为 context rot。</p></div>
+<p>第 5 讲说过，上下文有长度上限，越长越容易漏看前面的内容。Anthropic 在 2025 年 9 月的工程文章里把这个现象叫作 <strong>context rot</strong>（上下文腐化）：上下文里的内容越多，模型准确回忆其中某条信息的能力越差。</p>
+<p>所以 Skill 采用<strong>渐进式披露</strong>：</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>何时加载</th>
+<th>规范给的参考量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>名字 + 描述</td>
+<td>每次启动，所有 Skill 都加载</td>
+<td>约 100 tokens / 个</td>
+</tr>
+<tr>
+<td>SKILL.md 正文</td>
+<td>任务匹配上了才加载</td>
+<td>建议少于 5000 tokens，少于 500 行</td>
+</tr>
+<tr>
+<td>scripts、references 里的文件</td>
+<td>正文里让它读、它需要时才读</td>
+<td>按需</td>
+</tr>
+</tbody>
+</table></div>
+<p>装 20 个 Skill，平时常驻的只有约 2000 tokens 的描述；你今天用到哪个，才把哪个的正文读进来。如果把 20 份任务说明全写进一个大提示词，每次对话都要背着它们全部。</p>
+<div class="quiz" data-kind="quiz"><div class="qh">小测</div><div class="qq">你装了 15 个 Skill。现在你只是问它「今天几号」，下面哪些内容在上下文里？</div><div class="opts"><button class="opt" type="button">15 个 Skill 的全部内容</button><button class="opt" type="button" data-right="1">15 个 Skill 的名字和描述</button><button class="opt" type="button">什么都没有，用到才加载</button><button class="opt" type="button">只有最常用的那个 Skill</button></div><div class="exp"><p>名字和描述始终常驻，所以<strong>描述写得好不好，决定了它能不能在该用的时候被想起来</strong>。这一点后面的触发测试会练。</p></div></div>
+<details class="deep"><summary>存放位置：项目级与个人级<span class="tag">Claude Code 文档</span></summary><div class="inner"><p>按 Claude Code 官方文档：</p>
+<ul>
+<li><strong>项目级</strong> <code>my-lab/.claude/skills/&lt;名字&gt;/SKILL.md</code>：只在这个文件夹里可用，适合和同事共享（整个文件夹拷给对方即可）。</li>
+<li><strong>个人级</strong> <code>~/.claude/skills/&lt;名字&gt;/SKILL.md</code>（Windows 上是 <code>C:\Users\&lt;你的用户名&gt;\.claude\skills\</code>）：你电脑上任何文件夹里都可用。</li>
+</ul>
+<p>今晚放项目级，看得见、好调试。用顺手之后再挪到个人级。</p>
+<p>来源：https://code.claude.com/docs/en/skills.md （查看于 2026-12-03）</p></div></details></div></section><section class="sec" id="s4" data-min="12"><div class="kicker">01 认知 · 契约</div><h3>Skill 契约</h3><div class="body"><div class="slide-alt" hidden><div class="tbl"><table>
+<thead>
+<tr>
+<th>部分</th>
+<th>要回答的问题</th>
+<th>成绩分析的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>何时用</td>
+<td>用户说什么、给什么文件</td>
+<td>提到成绩分析、期末成绩，或给出成绩表</td>
+</tr>
+<tr>
+<td>要什么</td>
+<td>输入格式、必需字段</td>
+<td>CSV；学号、平时、期中、期末</td>
+</tr>
+<tr>
+<td>怎么做</td>
+<td>步骤和规则</td>
+<td>五条规则；先确认列名再跑脚本</td>
+</tr>
+<tr>
+<td>交什么</td>
+<td>文件放哪、对话里报什么</td>
+<td><code>out/</code> 报告与明细；四个数</td>
+</tr>
+<tr>
+<td><strong>何时停</strong></td>
+<td>哪些情况不许自己决定</td>
+<td>列名对不上；未覆盖的取值；行数对不上</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>真实研究</strong>（arXiv 2611.13217）：Claude Code 凭三份评分细则批改 60 份手写卷，r = 0.97，平均<strong>偏高 0.68 分</strong>；画图题、改过的选择题反复出错。</p></div>
+<p><strong>契约</strong>（contract）这个词借自软件工程：调用一个功能之前，双方先说清楚「你给我什么、我还你什么、什么情况下我拒绝」。写 Skill 时，把它拆成五个部分逐一填：</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>部分</th>
+<th>要回答的问题</th>
+<th>成绩分析的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>何时用</td>
+<td>用户说什么、给什么文件时用它</td>
+<td>提到成绩分析、期末成绩、总评，或给出成绩表</td>
+</tr>
+<tr>
+<td>要什么</td>
+<td>输入文件的格式、必须有的字段</td>
+<td>CSV；能找到学号、平时、期中、期末四类列</td>
+</tr>
+<tr>
+<td>怎么做</td>
+<td>步骤和规则</td>
+<td>五条计算规则；先确认列名，再跑脚本</td>
+</tr>
+<tr>
+<td>交什么</td>
+<td>文件放哪、对话里报什么</td>
+<td><code>out/</code> 下报告与明细；对话里报四个数</td>
+</tr>
+<tr>
+<td>何时停</td>
+<td>哪些情况不许自己决定</td>
+<td>列名对不上、出现未覆盖的取值、行数核对不上</td>
+</tr>
+</tbody>
+</table></div>
+<p>外加一条<strong>交付前检查</strong>，也就是第 5 讲的验收清单，写进 Skill 之后每次都会执行。</p>
+<div class="case"><div class="ch">一次真实的「带评分细则批改」<span class="lbl">真实研究</span></div><p>一位计算机图形学课程的教师，让 Claude Code 在一次会话里批改 60 名学生的手写期中卷（满分 20 分），给它的依据是<strong>三份评分细则文件</strong>，作用相当于 Skill 里的参考资料。</p>
+<ul>
+<li><strong>结果</strong>：与教师本人的评分相关系数 r = 0.97，平均绝对误差 0.85 分；AI 系统性地<strong>偏高 0.68 分</strong>；一周后重评，一致性 ICC = 0.96。</li>
+<li><strong>反复出现的三类错误</strong>：只匹配关键词、没判断概念是否真懂；学生改过答案的选择题，认不清最终选了哪个；手绘图题看错区域。画图题在四项指标中的三项上都是异常值。</li>
+<li><strong>作者的结论</strong>：在有结构性保障的前提下，可以辅助批改客观题和短答题，在边界分数和画图题上还不能替代教师判断。</li>
+<li><strong>局限</strong>：人工基准只有作者一人，衡量的是与这位专家的一致程度。</li>
+</ul>
+<p>放到契约里看：这三类错误正好对应三条「何时停」，例如「选择题有涂改痕迹 → 标记人工复核」「画图题 → 只给建议分，交教师定分」。</p><div class="src">来源：AlGhamdi, R. <em>Reliability of Claude Code as an Agentic AI Grading System for Handwritten University Exams</em>. arXiv 2611.13217，2026-11-09（预印本，未经同行评审）https://arxiv.org/abs/2611.13217</div></div>
+<div class="quiz" data-kind="quiz"><div class="qh">找茬</div><div class="qq">下面这份契约缺了哪一部分？「名字：paper-review；描述：评阅学生课程论文；步骤：读论文，按评分表打分，写评语；交付：out/评阅结果.md」</div><div class="opts"><button class="opt" type="button">何时用</button><button class="opt" type="button">交什么</button><button class="opt" type="button" data-right="1">何时停</button><button class="opt" type="button">怎么做</button></div><div class="exp"><p>没有任何停下来的条件，等于说论文缺参考文献、疑似 AI 代写、字数严重不足这些情况，它都会自己处理。描述也偏短，只写了做什么，没写用户会怎么说，这一点在触发测试里再练。</p></div></div>
+<div class="notes"><p>案例里的数字念慢一点，重点是「偏高 0.68 分」和「三类错误」。问学员：如果你是这位老师，会在契约里加哪条停下来的规则？收两三个回答。</p></div></div></section></div><div class="part" id="p3"><div class="part-head"><div class="no">02</div><h2>演示与动手</h2><div class=sub>grade-report：写出来、跑起来</div></div><section class="sec" id="s5" data-min="15"><div class="kicker">02 演示 · 改写</div><h3>从任务说明到 SKILL.md</h3><div class="body"><div class="slide-alt" hidden><ol>
+<li>让 Claude Code 把第 5 讲任务说明改写成 <code>.claude/skills/grade-report/SKILL.md</code></li>
+<li>对照契约，补上「何时停」</li>
+<li><code>/grade-report data/成绩_管理统计学_2026秋_2班.csv</code></li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>改了什么</th>
+<th>2 班的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>描述只写「成绩分析」</td>
+<td>换种说法就不加载</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>描述补全触发词</td>
+<td>「免考」被按 0 分算：60 人，68.7</td>
+</tr>
+<tr>
+<td>v3</td>
+<td>加「何时停」+ 脚本遇未知取值退出</td>
+<td>停下来问；59 人，69.3，不及格 16</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>讲师现场做三件事：</p>
+<ol>
+<li>在 Claude Code 里说：「把 prompts/L5-成绩分析任务说明.md 改写成一个 Skill，名字叫 grade-report，按 agentskills.io 的格式，存到 .claude/skills/grade-report/SKILL.md。计算部分改为调用 scripts/grade.py，把脚本也复制到 Skill 目录下。」</li>
+<li>打开它写出的 <code>SKILL.md</code>，逐段对照契约五部分，补上它漏掉的「何时停」。</li>
+<li>输入 <code>/grade-report data/成绩_管理统计学_2026秋_2班.csv</code>，看它遇到新列名和「免考」时的反应。</li>
+</ol>
+<div class="case"><div class="ch">grade-report 的三个版本<span class="lbl">教学案例（虚构合成，数字来自本讲练习数据）</span></div><ul>
+<li><strong>v1</strong>：直接把第 5 讲任务说明存成 SKILL.md，描述只写了「成绩分析」。用 <code>/grade-report</code> 调用没问题；但换成「帮我看看 2 班期末考得怎么样」时，它没有加载这个 Skill，自己从头写了一个新脚本。</li>
+<li><strong>v2</strong>：描述补上「期末成绩、总评、不及格统计、给出成绩表文件时使用」。这次被正确加载，列名也自己对上了；但规则第 2 条写的是「期末为文字时按缺考处理」，于是「免考」被按 0 分计入。结果 60 人、平均 68.7。</li>
+<li><strong>v3</strong>：规则第 2 条改为只认「缺考」二字，新增「何时停：出现规则没覆盖的取值」，计算交给 <code>scripts/grade.py</code>（遇到未知取值时退出并列出来）。它停下来问「免考」怎么处理，按「不计入统计」重跑：59 人、平均 69.3、不及格 16 人。</li>
+</ul></div>
+<div class="quiz" data-kind="quiz"><div class="qh">猜一猜</div><div class="qq">用 v3 处理 2 班的表，脚本报告「发现未覆盖的取值：免考（学号 2026010216）」后退出。按 Skill 的写法，Claude Code 接下来会？</div><div class="opts"><button class="opt" type="button">自动把免考当缺考处理，重新运行</button><button class="opt" type="button">跳过这个学生，继续出报告</button><button class="opt" type="button" data-right="1">把情况告诉你，问清怎么处理再继续</button><button class="opt" type="button">报错结束整个任务</button></div><div class="exp"><p>Skill 正文里写了「脚本退出码为 2 时，把未覆盖的取值原样告诉用户，问清处理方式，不要自己决定」。这句话加上脚本的硬性退出，两道保险。</p></div></div>
+<div class="notes"><p>演示中如果 v1 的描述在现场其实触发了，直接说明：是否触发由模型判断，每次可能不同；描述写全的目的是提高命中率，不是保证。演示时间超了，跳过第 1 步，直接打开练习包 done/ 里写好的 SKILL.md。</p></div></div></section><section class="sec" id="lab1" data-min="25"><div class="kicker">02 动手 · 封装</div><h3>动手一：写出并运行 grade-report</h3><div class="body"><div class="slide-alt" hidden><div class="lab"><div class="lab-h"><span class="badge">动手</span><span class="t">写出并运行 grade-report</span></div><ol>
+<li><code>l6-my-lab.zip</code> 覆盖解压到原来的 <code>my-lab</code></li>
+<li>在 <strong>A2 契约工坊</strong>选「成绩分析（第 5 讲）」，检查每条提示，补全「何时停」</li>
+<li>「生成 SKILL.md」→ 下载 → 放进 <code>my-lab/.claude/skills/grade-report/</code></li>
+<li>重启 Claude Code，输入 <code>/grade-report data/成绩_管理统计学_2026秋_2班.csv</code></li>
+<li>它问「免考」时，回答「不计入统计，单列」</li>
+<li>四个数填进核对器</li>
+</ol></div></div>
+<div class="lab"><div class="lab-h"><span class="badge">动手</span><span class="t">写出并运行 grade-report</span><span class="out">做完你会得到：my-lab/.claude/skills/grade-report/SKILL.md，以及 2 班的成绩报告</span></div><ol>
+<li>下载 <code>l6-my-lab.zip</code>，覆盖解压到原来的 <code>my-lab</code> 文件夹。会多出 2 班的成绩表、<code>.claude/skills/grade-report/scripts/grade.py</code> 和 <code>samples/</code> 文件夹。</li>
+<li>打开下方 <strong>A2 契约工坊</strong>，在「从模板开始」里选「成绩分析（第 5 讲）」。按右侧的检查提示改，至少补上一条你自己的「何时停」。</li>
+<li>点「生成 SKILL.md」，再点「下载」。把下载的 <code>SKILL.md</code> 放进 <code>my-lab/.claude/skills/grade-report/</code>（和 <code>scripts</code> 文件夹并列）。
+   - 手机上做的：点「复制」，回到电脑，让 Claude Code 帮你存：「把我接下来粘贴的内容存为 .claude/skills/grade-report/SKILL.md」，然后粘贴。</li>
+<li>Claude Code 里输入 <code>/exit</code> 退出，再输入 <code>claude</code> 重新启动，让它读到新 Skill。</li>
+<li>输入：</li>
+</ol>
+<pre><code>/grade-report data/成绩_管理统计学_2026秋_2班.csv
+</code></pre>
+<ol start="6">
+<li>它停下来问「免考」怎么处理时，回答：「免考不计入统计，单独列出」。</li>
+<li>把它报的四个数填进下面的核对器。</li>
+</ol></div>
+<div class="app" data-app="skill" id="app-skill"><div class="app-h"><span class="an">A2</span><span class="at">Skill 契约工坊</span><button class="full no-print" type="button">全屏</button></div><div class="app-b"><noscript>此互动需要浏览器开启 JavaScript。</noscript></div><div class="print-only" style="padding:0 14px 12px"><p>三个标签页：① 填契约，右侧按 agentskills.io 规范实时检查 name、description 等字段，并估算常驻上下文与正文的 token 数；② 触发测试，用 6 句不同说法测试你的描述；③ 生成可下载的 SKILL.md。内置 6 个教研场景模板。</p><p class="cite">（互动应用，请在网页版中操作。）</p></div></div>
+<div class="app" data-app="check-l6" id="app-check-l6"><div class="app-h"><span class="an">互动</span><span class="at">2 班结果核对器</span><button class="full no-print" type="button">全屏</button></div><div class="app-b"><noscript>此互动需要浏览器开启 JavaScript。</noscript></div><div class="print-only" style="padding:0 14px 12px"><p>填入统计人数、缺考人数、平均总评、不及格人数。</p><p class="cite">（互动应用，请在网页版中操作。）</p></div></div>
+<div class="branches"><div class="branch fast"><div class="bh">已经会了：进阶</div><ul>
+<li>输入「帮我看看 2 班期末考得怎么样」（不带斜杠），观察它是否自动加载了 grade-report。没加载，就改 description 再试，这是下一节的内容。</li>
+<li>在 Skill 里加 <code>references/学院成绩规则.md</code>，把五条规则挪进去，正文只写「计算规则见 references/学院成绩规则.md」。这样不同学院的老师只改这个文件。</li>
+<li>给 <code>scripts/grade.py</code> 加一个 <code>--weights</code> 参数，让平时、期中、期末的权重可以从命令行传入。</li>
+</ul></div>
+<div class="branch stuck"><div class="bh">卡住了：兜底</div><ul>
+<li><strong>不知道把文件放哪</strong>：练习包的 <code>done/.claude/skills/grade-report/SKILL.md</code> 是写好的版本，把整个 <code>grade-report</code> 文件夹复制到 <code>my-lab/.claude/skills/</code> 下。</li>
+<li><strong>输入 <code>/grade-report</code> 没反应或提示找不到</strong>：检查三件事：文件夹名和 <code>name</code> 一致；文件名是大写的 <code>SKILL.md</code>；改完之后重启过 Claude Code。</li>
+<li><strong>终端环境还没跑通</strong>：只做第 2-3 步，在 A2 里把契约写完整并下载。理解契约比跑通更重要，环境问题课后在群里解决。</li>
+<li><strong>不用终端</strong>：WorkBuddy 和 CC-Switch 都有 Skills 管理页面，可以导入 Skill 文件夹，具体按钮以你本机版本为准。</li>
+</ul></div></div>
+<div class="notes"><p>第 2 步最容易卡在 name 校验上，提醒大家看 A2 右侧的红色提示。第 4 步重启这一下很多人会漏，提前强调。收核对器结果时，重点问：它停下来问免考了吗？没停的，屏幕共享看看 SKILL.md 里写没写「何时停」。</p></div></div></section><section class="sec" id="s7" data-min="15"><div class="kicker">02 动手 · 触发</div><h3>写一行好的描述</h3><div class="body"><div class="slide-alt" hidden><p><strong>做什么 + 用户会怎么说 + 会给什么文件</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>描述</th>
+<th>问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成绩分析</td>
+<td>只有领域</td>
+</tr>
+<tr>
+<td>帮助老师处理各种教学数据，提升工作效率</td>
+<td>范围太大，什么都像</td>
+</tr>
+<tr>
+<td>按学院规则分析期末成绩表，计算总评与不及格人数……用户提到成绩分析、期末成绩、总评，或给出成绩表 CSV 时使用</td>
+<td>动作、对象、触发词、文件都有</td>
+</tr>
+</tbody>
+</table></div>
+<p>A2 第二个标签页「触发测试」：用 6 句不同说法测你的描述。</p></div>
+<p>描述（description）是 Skill 唯一常驻上下文的部分。智能体看到你的请求后，用它来判断要不要翻开这份说明书。规范给的反例是「Helps with PDFs.」，只说了领域，没说做什么、什么时候用。</p>
+<p>写法：<strong>做什么 + 用户会怎么说 + 会给什么文件</strong>。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>描述</th>
+<th>问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成绩分析</td>
+<td>只有领域，没有动作、没有触发场景</td>
+</tr>
+<tr>
+<td>帮助老师处理各种教学数据，提升工作效率</td>
+<td>范围太大，什么都像，什么都不准</td>
+</tr>
+<tr>
+<td>按学院规则分析期末成绩表，计算总评与不及格人数，生成分析报告。用户提到成绩分析、期末成绩、总评、不及格统计，或给出成绩表 CSV 时使用</td>
+<td>动作、对象、触发词、文件类型都有</td>
+</tr>
+</tbody>
+</table></div>
+<p>A2 契约工坊的第二个标签页「触发测试」，会用 6 句不同说法测试你的描述：哪些应该触发、哪些不该。它用关键词重叠做粗略模拟，真实是否触发由模型判断，但两者的方向一致：<strong>用户会说的词，描述里要有</strong>。</p>
+<div class="quiz" data-kind="quiz"><div class="qh">小测</div><div class="qq">你给「课程论文初评」写描述。下面哪一条最好？</div><div class="opts"><button class="opt" type="button">论文评阅助手</button><button class="opt" type="button">一个强大的 AI 论文批改工具，帮助教师高效完成评阅工作</button><button class="opt" type="button" data-right="1">按课程评分表对学生课程论文做初评，给出分项分数和修改建议。用户提到论文初评、课程论文打分、批改论文，或给出论文 docx/pdf 与评分表时使用</button><button class="opt" type="button">用于所有和论文有关的任务</button></div><div class="exp"><p>第二条的「强大」「高效」对判断毫无帮助；第四条会让它在你写自己的论文时也被加载。</p></div></div></div></section><section class="sec" id="s8" data-min="10"><div class="kicker">02 动手 · 脚本</div><h3>确定的事交给脚本</h3><div class="body"><div class="slide-alt" hidden><div class="tbl"><table>
+<thead>
+<tr>
+<th>交给模型</th>
+<th>交给脚本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>判断「期末考试」对应哪一列</td>
+<td>按权重计算总评</td>
+</tr>
+<tr>
+<td>把异常讲给你听</td>
+<td>遇到未知取值时退出并列出</td>
+</tr>
+<tr>
+<td>写报告里的文字说明</td>
+<td>核对统计人数与原始行数</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>真实研究</strong>（arXiv 2611.22726）：一张严重失真的速度-时间图<strong>拿到了满分</strong>。
+交付前检查写成：满分、及格线附近、不及格三段各抽 2 份交教师复核。</p></div>
+<p>Skill 里可以带脚本。规则清楚、结果唯一的事，比如按权重算总评、核对行数、检查列名，写成脚本，Skill 正文只负责告诉它「什么时候运行哪个脚本、结果不对时怎么办」。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>交给模型</th>
+<th>交给脚本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>判断列名「期末考试」对应哪一列</td>
+<td>按权重计算每个人的总评</td>
+</tr>
+<tr>
+<td>把异常情况讲给你听</td>
+<td>遇到未知取值时退出，列出取值</td>
+</tr>
+<tr>
+<td>写报告里的文字说明</td>
+<td>核对统计人数与原始行数</td>
+</tr>
+</tbody>
+</table></div>
+<p>这样做的好处：脚本每次结果一样，可以给同事审；模型的不确定性只留在需要理解语言的地方。</p>
+<div class="case"><div class="ch">满分卷也要抽查<span class="lbl">真实研究</span></div><p>研究者把运动学作图题的学生答案故意画歪、画乱，测试一个多模态评分助手。一张严重失真的速度-时间图，线条断开、分叉、零速度参考不清，<strong>拿到了满分</strong>；同样配置下另一些答案却被扣了大量分数。作者的结论是：在他们测试的配置下，不建议不经教师复核就采用这些分数，<strong>满分卷也包括在内</strong>。</p>
+<p>放进契约：交付前检查不能只抽低分卷，要写成「从满分、及格线附近、不及格三段各抽 2 份交教师复核」。</p><div class="src">来源：Zammel, O. 等. <em>Stress Testing a Multimodal Large Language Model Grading Assistant on Kinematics Graph Reading</em>. arXiv 2611.22726，2026-11-17（预印本，未经同行评审）https://arxiv.org/abs/2611.22726</div></div>
+<div class="notes"><p>问一句：你自己的任务里，哪一步是「规则清楚、结果唯一」的？举手说两个，为下一个动手环节热身。</p></div></div></section><section class="sec" id="lab2" data-min="30"><div class="kicker">02 动手 · 迁移</div><h3>动手二：你自己教研任务的 Skill</h3><div class="body"><div class="slide-alt" hidden><div class="lab"><div class="lab-h"><span class="badge">动手</span><span class="t">选一个你会反复做的任务，写出契约</span></div><ol>
+<li>A2「从模板开始」：论文初评 / 申报书形式审查 / 会议纪要 / 教学日历 / 评教归纳 / 空白</li>
+<li>改成<strong>你学校、你这门课</strong>的真实做法</li>
+<li>「何时停」至少两条：交给研究生做，你会叮嘱他遇到什么先来问你？</li>
+<li>生成、下载，放进 <code>.claude/skills/&lt;name&gt;/SKILL.md</code></li>
+<li>重启，用 <code>samples/</code> 里的样例跑一次</li>
+<li>两人交换，各找对方一条缺失的「何时停」</li>
+</ol></div></div>
+<div class="lab"><div class="lab-h"><span class="badge">动手</span><span class="t">选一个你自己会反复做的任务，写出契约</span><span class="out">做完你会得到：一份通过 A2 全部检查的 SKILL.md，以及用 samples/ 里的样例跑通一次的结果</span></div><ol>
+<li>在 A2 的「从模板开始」里，选一个最接近你工作的模板，或者选「空白」：</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>模板</th>
+<th>练习包里的样例输入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>课程论文初评</td>
+<td><code>samples/课程论文_样例.md</code> + <code>samples/课程论文评分表.md</code></td>
+</tr>
+<tr>
+<td>申报书形式审查</td>
+<td><code>samples/申报书_研究内容片段.md</code></td>
+</tr>
+<tr>
+<td>会议纪要</td>
+<td><code>samples/教研室会议_录音转写.md</code></td>
+</tr>
+<tr>
+<td>教学日历生成</td>
+<td><code>samples/教学进度要求.md</code></td>
+</tr>
+<tr>
+<td>评教意见归纳</td>
+<td>第 5 讲的 <code>data/评教意见_管理统计学_2026秋.csv</code></td>
+</tr>
+</tbody>
+</table></div>
+<ol start="2">
+<li>把模板里的内容改成<strong>你学校、你这门课</strong>的真实做法：评分表、格式要求、截止规则。</li>
+<li>「何时停」至少写两条。写不出来时问自己：这件事交给研究生做，你会叮嘱他「遇到什么情况先来问我」？</li>
+<li>生成、下载，放进 <code>my-lab/.claude/skills/&lt;你的 name&gt;/SKILL.md</code>。</li>
+<li>重启 Claude Code，用样例输入跑一次。</li>
+<li>和旁边（或群里随机配对）的老师交换契约，各找对方一条缺失的「何时停」。</li>
+</ol></div>
+<div class="branches"><div class="branch fast"><div class="bh">已经会了：进阶</div><ul>
+<li>写第二个 Skill，让它在步骤里调用第一个，例如「评教意见归纳」的最后一步调用 <code>grade-report</code> 把成绩和评教放进同一份教学反思。</li>
+<li>用 <code>context: fork</code> 字段（Claude Code 特有）让 Skill 在独立的子智能体里运行，主对话不会被它读的大量文件撑满。第 7 讲会讲为什么这很重要。</li>
+<li>把 Skill 拿到 Codex 里试：Agent Skills 是开放格式，但各工具的存放路径不同，以该工具的文档为准。</li>
+</ul></div>
+<div class="branch stuck"><div class="bh">卡住了：兜底</div><ul>
+<li><strong>想不出自己的任务</strong>：直接用「课程论文初评」模板，只改评分表那一段。</li>
+<li><strong>写完跑不起来</strong>：先确认 <code>/grade-report</code> 能跑，说明环境没问题；再对照 A2 的检查项逐条看。</li>
+<li><strong>时间不够</strong>：只做第 1-3 步。契约写清楚了，下周课前十分钟就能跑通。</li>
+</ul></div></div>
+<div class="notes"><p>互查环节给 5 分钟。展示时挑三份：一份写得好的、一份「何时停」只有一条的、一份描述太空泛的。让全班说缺什么，讲师只做总结。</p></div></div></section></div><div class="part" id="p4"><div class="part-head"><div class="no">03</div><h2>收尾</h2><div class=sub>Skill 放在哪里都能用</div></div><section class="sec" id="s10" data-min="5"><div class="kicker">03 收尾 · 迁移</div><h3>带着 Skill 去别的工具</h3><div class="body"><div class="slide-alt" hidden><ul>
+<li><strong>同事要用</strong>：整个 <code>grade-report</code> 文件夹发给对方</li>
+<li><strong>别的文件夹也要用</strong>：挪到个人级 <code>~/.claude/skills/</code></li>
+<li><strong>Codex、WorkBuddy 也要用</strong>：开放格式；CC-Switch 的 Skills 页面可同步，按钮以本机版本为准</li>
+<li><strong>装别人的 Skill</strong>：先读 <code>SKILL.md</code> 和每个脚本。Skill 能在你电脑上运行命令</li>
+</ul></div>
+<ul>
+<li><strong>同事要用</strong>：把 <code>.claude/skills/grade-report</code> 整个文件夹发给对方，放进他项目的同一位置。</li>
+<li><strong>你在别的文件夹也要用</strong>：挪到个人级目录 <code>~/.claude/skills/</code>。</li>
+<li><strong>你在 Codex、WorkBuddy 里也要用</strong>：Agent Skills 是开放格式，多个工具都支持。CC-Switch 的 Skills 页面可以把同一个 Skill 同步给它管理的多个工具，具体操作以你本机版本为准。</li>
+<li><strong>从社区装别人的 Skill</strong>：先读一遍 <code>SKILL.md</code> 和 <code>scripts/</code> 里的每个脚本再用。Skill 能让智能体在你电脑上运行命令，来源不明的 Skill 和来源不明的软件一样有风险。</li>
+</ul>
+<div class="quiz" data-kind="quiz"><div class="qh">退场题</div><div class="qq">下周你要让智能体<strong>同时</strong>做两件事：对 30 篇文献做初筛，并核对它筛得对不对。如果全放在一个对话里，你觉得会出什么问题？</div><div class="opts"><button class="opt" type="button">不会有问题，Skill 都写好了</button><button class="opt" type="button" data-right="1">30 篇摘要读进来后，上下文很长，前面的筛选标准容易被「挤」到看不清；而且自己检查自己，容易放过自己的错误</button><button class="opt" type="button">速度会变慢，但结果一样</button><button class="opt" type="button">DeepSeek 不支持这么长的上下文</button></div><div class="exp"><p>DeepSeek 当前模型的上下文有 1M tokens，装得下，但装得下不等于看得清。第 7 讲讲什么时候值得拆出第二个智能体，以及为什么「检查」最适合交给一个上下文干净的帮手。</p></div></div></div></section><section class="sec" id="s11" data-min="2"><div class="kicker">03 收尾 · 预告</div><h3>下一讲</h3><div class="body"><p>第 7 讲用 30 篇真实的 arXiv 论文做文献初筛：两个只读的筛选员分头读，一个复核员用干净的上下文抽查，结论只由主对话一个人写。你会看到多智能体在哪里有用，在哪里只是多花钱。</p>
+<p><strong>课后可选练习</strong>：把你写的 Skill 用在一份真实材料上（先脱敏），记下它停下来问你的次数和原因。停下来的次数太多，说明规则还可以写得更细；从来不停，说明「何时停」写得太少。</p></div></section></div><div class="part" id="p5"><div class="part-head"><div class="no">附</div><h2>来源与说明</h2><div class=sub>本讲引用的公开资料</div></div><section class="sec" id="sources" data-deck="skip"><div class="kicker">附 · 引用</div><h3>来源</h3><div class="body"><ol class="sources">
+<li>Agent Skills 规范。https://agentskills.io/specification ，查看于 2026-12-03</li>
+<li>Claude Code 文档：Skills。https://code.claude.com/docs/en/skills.md ，查看于 2026-12-03</li>
+<li>Anthropic. <i>Effective context engineering for AI agents</i>. 2025-09-29。https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents</li>
+<li>AlGhamdi, R. <i>Reliability of Claude Code as an Agentic AI Grading System for Handwritten University Exams</i>. arXiv:2611.13217，2026-11-09（预印本）。https://arxiv.org/abs/2611.13217</li>
+<li>Zammel, O. 等. <i>Stress Testing a Multimodal Large Language Model Grading Assistant on Kinematics Graph Reading</i>. arXiv:2611.22726，2026-11-17（预印本）。https://arxiv.org/abs/2611.22726</li>
+<li>CC-Switch 仓库 README（「manage MCP, Skills, and Prompts in one place」）。https://github.com/farion1231/cc-switch ，查看于 2026-12-03</li>
+</ol>
+
+<p>练习数据为虚构。A2 的触发测试是关键词重叠的粗略模拟，真实是否触发由模型判断。</p></div></section></div><div class="row no-print" style="margin-top:30px;justify-content:space-between"><a class="btn ghost" href="index.html">课程首页</a><a class="btn ghost" href="l5.html">← 第 5 讲</a><a class="btn" href="l7.html">第 7 讲 →</a></div><div class="footer">雷课 · 教研大模型技术栈 · 第 6 讲 · 能力封装 · 构建于 2026-12-03 · 练习数据中的学生姓名与成绩均为虚构。</div></main>
+<div class="deck"><div class="stage-wrap"><div class="stage"></div></div><div class="notes-pane"><div class="np-h"><b>讲师备注</b><span class="np-pos"></span><span class="np-min"></span><span class="np-time"></span></div><div class="np-b"></div></div><div class="deck-hud no-print"><button data-act="prev" aria-label="上一页">‹</button><span class="pos"></span><button data-act="next" aria-label="下一页">›</button><button data-mode="read">退出</button></div></div>
+<div class="help-ov" role="dialog"><div class="box"><b>快捷键</b>
+<p><kbd>→</kbd> / <kbd>空格</kbd> 下一步　<kbd>←</kbd> 上一步　<kbd>Home</kbd>/<kbd>End</kbd> 首尾页<br>
+<kbd>N</kbd> 讲师备注　<kbd>D</kbd> 深浅色　<kbd>F</kbd> 全屏　<kbd>R</kbd> 计时清零　<kbd>Esc</kbd> 关闭</p>
+<p>手机上左右滑动翻页。阅读模式下点「演示」从当前位置开始投影。</p>
+<button class="btn" data-act="help">知道了</button></div></div>
+<script src="assets/js/keys.js"></script>
+<script src="assets/js/course.js"></script>
+<script src="assets/js/apps/a1-loop.js"></script>
+<script src="assets/js/apps/a2-skill.js"></script>
+<script src="assets/js/apps/a3-triage.js"></script>
+<script src="assets/js/apps/a4-brief.js"></script>
+<script src="assets/js/apps/a5-system.js"></script>
+<script src="assets/js/apps/checks.js"></script>
+</body>
+</html>
