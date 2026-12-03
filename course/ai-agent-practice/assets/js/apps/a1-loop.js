@@ -1,6 +1,6 @@
 /* A1 智能体循环回放器：按典型执行顺序编写的示意回放，带预测题与上下文条 */
 (function () {
-  const PH = { think: ["想", "#2f6b4f"], act: ["做", "#173b2c"], see: ["看", "#5a6b3a"], tell: ["告诉你", "#9a6b4e"] };
+  const PH = { think: ["想", "#FB3C31"], act: ["做", "#1A1A1A"], see: ["看", "#E0372C"], tell: ["告诉你", "#8A8A8E"] };
   const F = "data/成绩_管理统计学_2026秋_1班.csv";
   const STEPS = [
     { ph: ["think", "act", "see"], think: "目标是分析成绩。先看看文件里有什么。",
@@ -54,17 +54,17 @@
     style.textContent = `
       .a1-stage{min-height:260px}
       .a1-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
-      .a1-ph{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:5px;padding:1px 8px;margin-right:6px}
+      .a1-ph{display:inline-block;font-size:12px;font-weight:700;color:#1A1A1A;border-radius:3px;padding:1px 8px;margin-right:6px}
       .a1-row{margin:8px 0}
       .a1-row pre{margin:6px 0 0;font-size:13.5px}
-      .a1-obs pre{background:#2a2a24;color:#f3f1e4}
+      .a1-obs pre{background:#1F1F28;color:#E8E8EC}
       .a1-ctx{min-width:160px}
       .a1-bar{height:8px;background:var(--surface-2);border-radius:5px;overflow:hidden;margin-top:3px}
       .a1-bar i{display:block;height:100%;background:var(--hl);width:0;transition:width .3s}
       .a1-dots{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
       .a1-dots span{width:14px;height:6px;border-radius:3px;background:var(--surface-2)}
       .a1-dots span.on{background:var(--accent)}
-      .a1-dots span.q{background:#e8c85a}
+      .a1-dots span.q{background:#FB3C31}
       .a1-ask .opts{display:grid;gap:6px;margin-top:8px}
       .a1-ask button{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:9px 12px;border-radius:8px;cursor:pointer;font-size:15px}
       .a1-ask button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--surface))}
@@ -98,7 +98,7 @@
       } else {
         const rows = [];
         if (s.think) rows.push(`<div class="a1-row"><span class="a1-ph" style="background:${PH.think[1]}">想</span>${s.think}</div>`);
-        if (s.tool) rows.push(`<div class="a1-row"><span class="a1-ph" style="background:${PH.act[1]}">做</span>调用工具<pre>${esc(s.tool)}</pre></div>`);
+        if (s.tool) rows.push(`<div class="a1-row"><span class="a1-ph" style="background:${PH.act[1]};color:#fff">做</span>调用工具<pre>${esc(s.tool)}</pre></div>`);
         if (s.obs) rows.push(`<div class="a1-row a1-obs"><span class="a1-ph" style="background:${PH.see[1]}">看</span>工具返回<pre>${esc(s.obs)}</pre></div>`);
         if (s.tell) rows.push(`<div class="a1-row"><span class="a1-ph" style="background:${PH.tell[1]}">告诉你</span>${s.tell}</div>`);
         if (s.end) rows.push(`<p class="cite">回放结束。注意第 8 步的报错和第 12 步的核对：前者是它自己发现并修好的，后者是任务说明要求它做的。</p>`);

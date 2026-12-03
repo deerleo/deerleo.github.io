@@ -117,18 +117,39 @@
   });
   window.addEventListener("afterprint", () => { openedForPrint.forEach(d => d.open = false); openedForPrint = []; });
 
+  /* ---------- 演示 / 幻灯片顶栏自动隐藏：进模式即隐藏；鼠标移到屏幕顶部或按 Esc 唤出；静止 2 秒自动淡出 ---------- */
+  const isDeck = () => body.classList.contains("mode-present") || body.classList.contains("mode-slides");
+  let tbTimer = null;
+  function topbarPoke() {
+    if (!isDeck()) return;
+    body.classList.add("tb-show");
+    clearTimeout(tbTimer);
+    tbTimer = setTimeout(() => body.classList.remove("tb-show"), 2000);
+  }
+  function topbarHide() { body.classList.remove("tb-show"); clearTimeout(tbTimer); }
+  // 焦点留在顶栏按钮上会让顶栏常亮（:focus-visible 在之后按键时可能被浏览器补上），把它移走
+  function topbarBlur() {
+    const a = document.activeElement;
+    if (a && a !== body && a.closest(".topbar")) a.blur();
+  }
+  document.addEventListener("mousemove", e => { if (isDeck() && e.clientY <= 56) topbarPoke(); }, { passive: true });
+  document.addEventListener("touchstart", e => { if (isDeck() && e.touches[0].clientY <= 64) topbarPoke(); }, { passive: true });
+
   /* ---------- 演示 / 幻灯片 ---------- */
   let deckBuilt = false, slides = [], cur = 0, t0 = Date.now();
   function buildDeck() {
     if (deckBuilt) return; deckBuilt = true;
     const stage = $(".stage");
     const total = [];
-    // 封面
+    // 封面（雷课结构：顶部课程名 → 红带标题+讲师名 → 副标题 → 心智模型卡）
     const hero = $(".hero");
+    const META = window.COURSE_META || {};
     if (hero) {
       const s = document.createElement("div"); s.className = "slide cover";
       const mm = $(".model-card .txt");
-      s.innerHTML = `<div class="eyebrow">${hero.querySelector(".eyebrow")?.innerHTML || ""}</div><h1>${hero.querySelector("h1")?.innerHTML || ""}</h1>` +
+      s.innerHTML = `<div class="eyebrow">${META.courseLine || hero.querySelector(".eyebrow")?.innerHTML || ""}</div>` +
+        `<h1>${hero.querySelector("h1")?.innerHTML || ""}</h1>` +
+        (META.lecturer ? `<div class="lecturer">${META.lecturer}</div>` : "") +
         `<div class="sub">${hero.querySelector(".sub")?.innerHTML || ""}</div>` + (mm ? `<div class="mm">${mm.innerHTML}</div>` : "");
       s.dataset.notes = $(".hero .notes")?.innerHTML || "";
       total.push(s);
@@ -244,6 +265,8 @@
   function setMode(m) {
     ["read", "present", "slides"].forEach(x => body.classList.toggle("mode-" + x, x === m));
     $$("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m ? "true" : "false"));
+    topbarHide();
+    if (m !== "read") topbarBlur();
     const u = new URL(location.href); u.searchParams.set("mode", m);
     if (m === "read") u.hash = "";
     history.replaceState(null, "", u.pathname + u.search + u.hash);
@@ -270,7 +293,7 @@
     if (e.target.closest("input,textarea,select,[contenteditable]")) return;
     const k = e.key;
     if (k === "?") { $(".help-ov")?.classList.toggle("on"); return; }
-    if (k === "Escape") { $(".help-ov")?.classList.remove("on"); $$(".app.fs").forEach(a => a.classList.remove("fs")); return; }
+    if (k === "Escape") { $(".help-ov")?.classList.remove("on"); $$(".app.fs").forEach(a => a.classList.remove("fs")); if (isDeck()) topbarPoke(); return; }
     if (k.toLowerCase() === "d" && !e.metaKey && !e.ctrlKey) { toggleTheme(); return; }
     if (k.toLowerCase() === "n" && !e.metaKey && !e.ctrlKey) { setNotes(!body.classList.contains("show-notes")); return; }
     if (body.classList.contains("mode-read")) return;
@@ -291,6 +314,8 @@
     else if (b.dataset.act === "prev") prev();
     else if (b.dataset.act === "print") { setMode("read"); setTimeout(() => window.print(), 50); }
     else if (b.dataset.act === "help") $(".help-ov")?.classList.toggle("on");
+    // 演示中用鼠标点顶栏其他按钮（深色 / 讲师备注）后同样移走焦点；e.detail=0 是键盘触发的 click，保留焦点不打断 Tab 导航
+    if (isDeck() && e.detail > 0) topbarBlur();
   });
 
   document.addEventListener("DOMContentLoaded", () => {
