@@ -4,6 +4,7 @@ description: "Vercel Labs 开源的 agent-desktop 走了一条和截图视觉不
 tags: [Agent, Computer Use, 桌面自动化, 开源, Vercel]
 series: ""
 status: published
+podcast: /assets/audio/agent-desktop.mp3
 ---
 
 ![agent-desktop 官方 banner：Computer Use for any agent，覆盖 Mac、Windows、Linux（图片来自项目仓库）](/assets/images/agent-desktop/banner.png)
