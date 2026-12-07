@@ -4,6 +4,7 @@ description: "同一个星期，Anthropic 主张所有前沿公司都该给独�
 tags: [Anthropic, METR, AI治理, 第三方审计]
 series: "哟哟鹿鸣"
 date: 2026-12-08
+podcast: /assets/audio/anthropic-metr-refusal.mp3
 status: published
 ---
 
