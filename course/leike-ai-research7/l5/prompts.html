@@ -13,9 +13,9 @@
 <main class="wrap">
 <div class="hero"><div class="eyebrow">附件 + 提示词 · 不用改一个字</div><h1>九套提示词</h1><div class="sub">页面内容一律走附件，不贴进提示词正文；字段定义、标签判据、输出格式写在提示词里。上传附件、贴提示词全文，直接执行。前 4 套是环境与运行，不需要附件。</div></div>
 <nav class="subnav"><a href="../l5.html">返回学员页</a><a href="formats.html">格式对照台</a><a href="practice.html">真实资料</a><a href="examples.html">可运行示例</a></nav>
-<div class="note"><b>怎么用：</b>先在下面下载该提示词对应的附件；把附件上传给 AI；再把提示词全文复制过去。每套都有「用在课堂哪一步」和「预期结果」说明。前 4 套是环境与运行，不用附件；03/04 共用 <code>student-por.csv</code>，04 还要配上一步生成的脚本与结果。</div>
+<div class="note"><b>怎么用：</b>先在下面下载该提示词对应的附件；把附件上传给 AI；再把提示词全文复制过去。每套都有「用在课堂哪一步」和「预期结果」说明。前 4 套是环境与运行，不用附件；03/04 共用 <code>student-por.csv</code>，04 还要配上一步生成的脚本与结果。<br><b>两个版本：</b>字段抽取、批量打标给了「附件上传版」和「附件内嵌版」两种，卡片里点按钮切换；内嵌版把附件内容直接写在提示词末尾，适合不能传文件的 AI 工具。</div>
 <div id="list"></div>
-<div class="card" style="margin:16px 0"><h3>整包下载</h3><p>九套提示词、附件与预期结果一次拿走：<a href="files/prompts.zip" download>prompts.zip</a>（47 KB）；完整资料包：<a href="files/第5课-授课资料包-真实资料版.zip" download>第5课-授课资料包-真实资料版.zip</a>（22 MB，已含修订版提示词）。</p></div>
+<div class="card" style="margin:16px 0"><h3>整包下载</h3><p>九套提示词、附件与预期结果一次拿走：<a href="files/prompts.zip" download>prompts.zip</a>（62 KB）；完整资料包：<a href="files/第5课-授课资料包-真实资料版.zip" download>第5课-授课资料包-真实资料版.zip</a>（22 MB，已含修订版提示词）。</p></div>
 <div class="footer">雷课 · 第 5 课 · 提示词可自由修改用于教学。</div>
 </main>
 <script src="prompts-data.js"></script>
@@ -28,12 +28,27 @@
     sec.className='card'; sec.style.margin='16px 0'; sec.id=(p.dir.indexOf('SKILL')>=0?'skill':p.id);
     var att=p.attachments.map(function(a){return '<a class="btn ghost" href="'+a.path+'" download>附件：'+a.label+'</a>'}).join(' ');
     var exp=p.expected?'<a class="btn ghost" href="'+p.expected.path+'" download>预期结果：'+p.expected.label+'</a>':'';
+    var vs=(p.variants&&p.variants.length)?p.variants:[{label:'提示词',text:p.text,file:p.file}];
+    var tabs=vs.length>1?'<div class="actions">'+vs.map(function(v,vi){return '<button class="btn'+(vi===0?'':' ghost')+'" data-variant="'+i+'-'+vi+'">'+v.label+'</button>'}).join('')+'</div>':'';
     sec.innerHTML='<h3>'+(i+1)+' · '+p.title+'</h3><p class="small">'+p.note+'</p>'+
       '<div class="actions">'+att+' '+exp+'</div>'+
+      tabs+
       '<div class="actions"><button class="btn ghost" data-copy="code-p'+(i+1)+'">复制提示词全文</button>'+
-      '<a class="btn ghost" href="'+p.file+'" download>下载提示词 .md</a></div>'+
+      '<a class="btn ghost" id="dl-p'+(i+1)+'" href="'+vs[0].file+'" download>下载提示词 .md</a></div>'+
       '<pre class="codebox small" id="code-p'+(i+1)+'"></pre>';
-    sec.querySelector('pre').textContent=p.text;
+    sec.querySelector('pre').textContent=vs[0].text;
+    if(vs.length>1){
+      sec.querySelectorAll('[data-variant]').forEach(function(b){
+        b.addEventListener('click',function(){
+          var vi=+b.getAttribute('data-variant').split('-')[1];
+          sec.querySelector('pre').textContent=vs[vi].text;
+          var dl=sec.querySelector('#dl-p'+(i+1)); if(dl)dl.href=vs[vi].file;
+          sec.querySelectorAll('[data-variant]').forEach(function(x){
+            x.className='btn'+(x===b?'':' ghost');
+          });
+        });
+      });
+    }
     host.appendChild(sec);
   });
   if(location.hash){var t=document.getElementById(decodeURIComponent(location.hash.slice(1))); if(t)t.scrollIntoView();}
