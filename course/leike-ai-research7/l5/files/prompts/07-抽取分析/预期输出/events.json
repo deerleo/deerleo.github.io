@@ -1,0 +1,50 @@
+[
+  {
+    "year": 107,
+    "year_raw": "永初元年",
+    "place_ancient": "",
+    "place_modern": "",
+    "event": "永初元年正月，大赦天下",
+    "source": "后汉书·卷五",
+    "page": 2,
+    "quote": "永初元年春正月癸酉朔，大赦天下",
+    "status": "已核",
+    "doc": "后汉书-卷五-孝安帝纪.pdf"
+  },
+  {
+    "year": 107,
+    "year_raw": "永初元年",
+    "place_ancient": "酒泉",
+    "place_modern": "酒泉",
+    "event": "永初元年夏，汉发羌骑征西域，至酒泉多散叛",
+    "source": "后汉书·卷八十七",
+    "page": 8,
+    "quote": "安帝永初元年夏，遣骑都尉王弘发金城、陇西、汉阳羌数百千骑征西域",
+    "status": "已核",
+    "doc": "后汉书-卷八十七-西羌传.pdf"
+  },
+  {
+    "year": 123,
+    "year_raw": "延光二年",
+    "place_ancient": "敦煌",
+    "place_modern": "敦煌",
+    "event": "延光二年，敦煌太守张珰上书陈经营西域三策",
+    "source": "后汉书·卷八十八",
+    "page": 3,
+    "quote": "延光二年，敦煌太守张珰上书陈三策",
+    "status": "已核",
+    "doc": "后汉书-卷八十八-西域传.pdf"
+  },
+  {
+    "year": 196,
+    "year_raw": "建安元年",
+    "place_ancient": "许",
+    "place_modern": "许昌",
+    "event": "建安元年，曹操迎献帝都许，为大将军",
+    "source": "资治通鉴·卷六十二",
+    "page": 4,
+    "quote": "庚申，车驾出轘辕而东，遂迁都许",
+    "status": "已核",
+    "doc": "资治通鉴-卷六十二-汉纪五十四.pdf"
+  }
+]
