@@ -20,15 +20,15 @@
 </div>
 <nav class="subnav">
   <a href="#outcomes">本讲产出</a><a href="#chapters">八章结构</a><a href="#tasks">三条动手任务</a><a href="#downloads">下载</a>
-  <a href="prompts.html">提示词</a><a href="formats.html">格式对照台</a><a href="practice.html">真实资料</a><a href="examples.html">可运行示例</a><a href="courseware/">在线课件</a>
+  <a href="l5/prompts.html">提示词</a><a href="l5/formats.html">格式对照台</a><a href="l5/practice.html">真实资料</a><a href="l5/examples.html">可运行示例</a><a href="l5/courseware/">在线课件</a>
 </nav>
 <div class="model-card"><div class="lbl">一句话</div><div class="txt">AI 写出来的不是“答案”，是一个能反复运行的文件；文件能不能用，由你的验收标准说了算。</div></div>
 
 <h2 id="outcomes">本讲产出</h2>
 <div class="cards">
-  <div class="card"><h3>一个能跑的成绩分析脚本</h3><p>读真实成绩 CSV，算平均分、及格率、分数段；命令行能复算，结果和图对得上。</p><div class="actions"><a class="btn ghost" href="examples/grade.html">看运行结果</a></div></div>
-  <div class="card"><h3>一份可回原文的字段表</h3><p>从真实论文和统计报告里抽字段，每条带 quote 与页码；匹配不上就标“待核”。</p><div class="actions"><a class="btn ghost" href="examples/pdf-extract.html">看字段抽取</a></div></div>
-  <div class="card"><h3>一个可验收的互动应用</h3><p>正态分布演示：滑块改 μ、σ，曲线、面积、数值三处同步；规则逐条验收。</p><div class="actions"><a class="btn ghost" href="examples/normal.html">打开演示</a></div></div>
+  <div class="card"><h3>一个能跑的成绩分析脚本</h3><p>读真实成绩 CSV，算平均分、及格率、分数段；命令行能复算，结果和图对得上。</p><div class="actions"><a class="btn ghost" href="l5/examples/grade.html">看运行结果</a></div></div>
+  <div class="card"><h3>一份可回原文的字段表</h3><p>从真实论文和统计报告里抽字段，每条带 quote 与页码；匹配不上就标“待核”。</p><div class="actions"><a class="btn ghost" href="l5/examples/pdf-extract.html">看字段抽取</a></div></div>
+  <div class="card"><h3>一个可验收的互动应用</h3><p>正态分布演示：滑块改 μ、σ，曲线、面积、数值三处同步；规则逐条验收。</p><div class="actions"><a class="btn ghost" href="l5/examples/normal.html">打开演示</a></div></div>
 </div>
 
 <h2 id="chapters">八章结构</h2>
@@ -40,22 +40,22 @@
 
 <section class="sec" id="ch2"><h3>02 · AI 编程工具与必要技术基础</h3>
 <p>Python 与 JavaScript 各管什么、四种文件格式怎么选、前端后端怎么分、API 和执行循环是什么。不需要先学完编程，但要知道每个词大概指什么。</p>
-<div class="card"><h3>格式速览：代码与数据怎么交接</h3><p>Python 写脚本处理数据，JavaScript 在页面里读同一份数据画图；两边最常见的交接文件是 CSV 和 JSON。</p><div class="actions"><span class="badge csv">CSV</span><span class="badge json">JSON</span><a class="btn ghost" href="formats.html#json">打开格式对照台</a><a class="btn ghost" href="examples/grade.html">运行 Python vs JS</a></div></div>
+<div class="card"><h3>格式速览：代码与数据怎么交接</h3><p>Python 写脚本处理数据，JavaScript 在页面里读同一份数据画图；两边最常见的交接文件是 CSV 和 JSON。</p><div class="actions"><span class="badge csv">CSV</span><span class="badge json">JSON</span><a class="btn ghost" href="l5/formats.html#json">打开格式对照台</a><a class="btn ghost" href="l5/examples/grade.html">运行 Python vs JS</a></div></div>
 </section>
 
 <section class="sec" id="ch3"><h3>03 · 第一个互动应用：正态分布演示</h3>
 <p>从教学点筛到需求五项，再生成第一版 HTML：滑块、曲线、概率面积。先跑起来，再一处一处改。</p>
-<div class="actions"><a class="btn ghost" href="examples/normal.html">打开正态分布演示</a></div>
+<div class="actions"><a class="btn ghost" href="l5/examples/normal.html">打开正态分布演示</a></div>
 </section>
 
 <section class="sec" id="ch4"><h3>04 · AI 辅助文档与数据处理</h3>
 <p>PDF 有三种形态：电子版、扫描版、图片。能抽文本的先抽文本，不能抽的先 OCR；字段设计、批量抽取、清洗、标准化、打标、抽样复核，一环扣一环。</p>
-<div class="card"><h3>格式速览：文档处理的四种常见格式</h3><p>PDF 负责“版式不变”，TXT 负责“纯文本”，Markdown 负责“结构可读”，CSV 负责“一行一条记录”。</p><div class="actions"><span class="badge pdf">PDF</span><span class="badge txt">TXT</span><span class="badge md">Markdown</span><span class="badge csv">CSV</span><a class="btn ghost" href="formats.html#pdf">打开对照台</a><a class="btn ghost" href="practice.html#docs">用真实 PDF 练习</a></div></div>
+<div class="card"><h3>格式速览：文档处理的四种常见格式</h3><p>PDF 负责“版式不变”，TXT 负责“纯文本”，Markdown 负责“结构可读”，CSV 负责“一行一条记录”。</p><div class="actions"><span class="badge pdf">PDF</span><span class="badge txt">TXT</span><span class="badge md">Markdown</span><span class="badge csv">CSV</span><a class="btn ghost" href="l5/formats.html#pdf">打开对照台</a><a class="btn ghost" href="l5/practice.html#docs">用真实 PDF 练习</a></div></div>
 </section>
 
 <section class="sec" id="ch5"><h3>05 · 数据驱动型应用：江山时序</h3>
 <p>从古籍扫描件到可检索文本，再到人物、时间、地点、事件、出处五件信息；CSV 存记录，JSON 给页面读；改一处数据，验证页面真的读取了它。</p>
-<div class="card"><h3>格式速览：一条记录用 CSV 还是 JSON</h3><p>CSV 适合“很多条、字段固定、要给别人打开看”；JSON 适合“有嵌套、要给程序读、要带类型”。</p><div class="actions"><span class="badge csv">CSV</span><span class="badge json">JSON</span><span class="badge txt">古籍 TXT</span><a class="btn ghost" href="formats.html#csv">打开对照台</a><a class="btn ghost" href="examples/json-timeline.html">运行 JSON 时间轴</a></div></div>
+<div class="card"><h3>格式速览：一条记录用 CSV 还是 JSON</h3><p>CSV 适合“很多条、字段固定、要给别人打开看”；JSON 适合“有嵌套、要给程序读、要带类型”。</p><div class="actions"><span class="badge csv">CSV</span><span class="badge json">JSON</span><span class="badge txt">古籍 TXT</span><a class="btn ghost" href="l5/formats.html#csv">打开对照台</a><a class="btn ghost" href="l5/examples/json-timeline.html">运行 JSON 时间轴</a></div></div>
 </section>
 
 <section class="sec" id="ch6"><h3>06 · 3D 互动教学应用：显微镜实验台</h3>
@@ -64,27 +64,27 @@
 
 <section class="sec" id="ch7"><h3>07 · AI 应用开发通用方法</h3>
 <p>需求六要素、项目结构、MVP、调试、三层验证、运行部署、数据安全与许可、交付前验收清单、失败归因。</p>
-<div class="card"><h3>格式速览：清洗与验收时看什么格式</h3><p>CSV 看表头、行数、空值；XLSX 看公式与合并单元格；JSON 看嵌套与类型；PDF 看有没有文本层。</p><div class="actions"><span class="badge csv">CSV</span><span class="badge xlsx">XLSX</span><span class="badge json">JSON</span><span class="badge pdf">PDF</span><a class="btn ghost" href="formats.html#xlsx">打开对照台</a><a class="btn ghost" href="examples/clean.html">运行数据清洗</a></div></div>
+<div class="card"><h3>格式速览：清洗与验收时看什么格式</h3><p>CSV 看表头、行数、空值；XLSX 看公式与合并单元格；JSON 看嵌套与类型；PDF 看有没有文本层。</p><div class="actions"><span class="badge csv">CSV</span><span class="badge xlsx">XLSX</span><span class="badge json">JSON</span><span class="badge pdf">PDF</span><a class="btn ghost" href="l5/formats.html#xlsx">打开对照台</a><a class="btn ghost" href="l5/examples/clean.html">运行数据清洗</a></div></div>
 </section>
 
 <section class="sec" id="ch8"><h3>08 · 从应用开发到可复用智能体</h3>
 <p>一次性程序、工具、智能体是三种交付形态；工具化要写清参数、输出、异常与试运行；Skill 把流程写成可复用的说明；工作流把多个工具接起来。</p>
-<div class="actions"><a class="btn ghost" href="examples/agent-loop.html">看一次真实执行回放</a><a class="btn ghost" href="prompts.html#skill">看 Skill 骨架</a></div>
+<div class="actions"><a class="btn ghost" href="l5/examples/agent-loop.html">看一次真实执行回放</a><a class="btn ghost" href="l5/prompts.html#skill">看 Skill 骨架</a></div>
 </section>
 
 <h2 id="tasks">三条动手任务</h2>
 <div class="cards">
-  <div class="card"><h3>任务一 · 文档解析与 OCR</h3><p>用「短文档-真实通知.pdf」抽发文机关、文号、日期；再用「扫描件-真实图片型.pdf」跑 OCR，比较电子版与扫描件的差异。</p><div class="actions"><a class="btn ghost" href="practice.html#docs">取真实文档</a><a class="btn ghost" href="examples/pdf-extract.html">看抽取示例</a></div></div>
-  <div class="card"><h3>任务二 · 字段抽取与回原文</h3><p>用「研究论文-真实样本.pdf」抽作者、单位、方法、样本量、结论；每条必须有 quote 和页码，脚本回原文匹配。</p><div class="actions"><a class="btn ghost" href="practice.html#docs">取论文</a><a class="btn ghost" href="examples/pdf-extract.html">看字段表</a></div></div>
-  <div class="card"><h3>任务三 · 批量打标 + 数据清洗</h3><p>用 THUCNews 2,000 条练打标；用 UCI 成绩表练缺失/异常/分组统计；用教育部十年统计画趋势。</p><div class="actions"><a class="btn ghost" href="practice.html#datasets">取数据集</a><a class="btn ghost" href="examples/classify.html">跑分类</a><a class="btn ghost" href="examples/clean.html">跑清洗</a></div></div>
+  <div class="card"><h3>任务一 · 文档解析与 OCR</h3><p>用「短文档-真实通知.pdf」抽发文机关、文号、日期；再用「扫描件-真实图片型.pdf」跑 OCR，比较电子版与扫描件的差异。</p><div class="actions"><a class="btn ghost" href="l5/practice.html#docs">取真实文档</a><a class="btn ghost" href="l5/examples/pdf-extract.html">看抽取示例</a></div></div>
+  <div class="card"><h3>任务二 · 字段抽取与回原文</h3><p>用「研究论文-真实样本.pdf」抽作者、单位、方法、样本量、结论；每条必须有 quote 和页码，脚本回原文匹配。</p><div class="actions"><a class="btn ghost" href="l5/practice.html#docs">取论文</a><a class="btn ghost" href="l5/examples/pdf-extract.html">看字段表</a></div></div>
+  <div class="card"><h3>任务三 · 批量打标 + 数据清洗</h3><p>用 THUCNews 2,000 条练打标；用 UCI 成绩表练缺失/异常/分组统计；用教育部十年统计画趋势。</p><div class="actions"><a class="btn ghost" href="l5/practice.html#datasets">取数据集</a><a class="btn ghost" href="l5/examples/classify.html">跑分类</a><a class="btn ghost" href="l5/examples/clean.html">跑清洗</a></div></div>
 </div>
 
 <h2 id="downloads">下载</h2>
 <ul class="dl-list">
-  <li><a href="files/第5课-授课资料包-真实资料版.zip" download>第5课-授课资料包-真实资料版.zip</a> <span class="cite">22 MB · 真实 PDF、数据集、提示词、对照表、课件</span></li>
-  <li><a href="files/classics.zip" download>classics.zip（典籍原文包）</a> <span class="cite">15 MB · 四部古籍全本 + 156 个卷次 + 对照表</span></li>
-  <li><a href="files/第5课-授课版-v2.3.pptx" download>第5课-授课版-v2.3.pptx</a> <span class="cite">9.8 MB</span></li>
-  <li><a href="files/prompts.zip" download>prompts.zip</a> <span class="cite">五份提示词</span></li>
+  <li><a href="l5/files/第5课-授课资料包-真实资料版.zip" download>第5课-授课资料包-真实资料版.zip</a> <span class="cite">22 MB · 真实 PDF、数据集、提示词、对照表、课件</span></li>
+  <li><a href="l5/files/classics.zip" download>classics.zip（典籍原文包）</a> <span class="cite">15 MB · 四部古籍全本 + 156 个卷次 + 对照表</span></li>
+  <li><a href="l5/files/第5课-授课版-v2.3.pptx" download>第5课-授课版-v2.3.pptx</a> <span class="cite">9.8 MB</span></li>
+  <li><a href="l5/files/prompts.zip" download>prompts.zip</a> <span class="cite">五份提示词</span></li>
 </ul>
 <div class="note"><b>打印：</b>浏览器「打印 → 另存为 PDF」，折叠与交互块会自动展开；手机上直接往下读即可。</div>
 <div class="footer">雷课 · 第 5 课 · 2026-12 · 所有资料均标来源与许可，详见资料页。</div>
