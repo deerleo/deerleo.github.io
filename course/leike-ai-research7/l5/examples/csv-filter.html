@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>示例 2 · CSV 解析、筛选与排序</title>
+<link rel="stylesheet" href="../../assets/css/course.css"><link rel="stylesheet" href="../../assets/css/extra.css">
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">示例 2 · CSV 筛选与排序</div><button class="tb-btn" data-act="theme">深色</button></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">真实成绩数据 · 649 行</div><h1>CSV 解析、筛选、排序</h1><div class="sub">读同一份 student-por.csv，按分数段筛选、按成绩排序，统计人数和平均分。</div></div>
+<nav class="subnav"><a href="../examples.html">返回示例中心</a><a href="../formats.html#csv">CSV 格式</a></nav>
+<div class="runbar">
+  <label>分数段 <select id="band"><option value="all">全部</option><option value="0-9">0–9</option><option value="10-13">10–13</option><option value="14-16">14–16</option><option value="17-20">17–20</option></select></label>
+  <label>排序 <select id="sort"><option value="g3desc">G3 从高到低</option><option value="g3asc">G3 从低到高</option><option value="absdesc">缺勤从多到少</option></select></label>
+  <label>最少缺勤 <input id="abs" type="number" min="0" value="0" style="width:70px"></label>
+  <button class="btn" id="run">应用筛选</button>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="table-scroll"><table id="table"></table></div>
+<p class="small" id="more"></p>
+<h2>代码</h2>
+<pre class="codebox small">const rows = DEMO.csv(text, ';');
+const out = rows
+  .filter(r =&gt; band === 'all' || (+r.G3 &gt;= lo &amp;&amp; +r.G3 &lt;= hi))
+  .filter(r =&gt; +r.absences &gt;= minAbs)
+  .sort((a,b) =&gt; sort === 'g3desc' ? b.G3 - a.G3 : a.G3 - b.G3);
+DEMO.table(table, ['school','sex','age','absences','G3'], out.slice(0,20));
+</pre>
+<div class="note"><b>想让大家看到：</b>CSV 不是“只能看的表”，它就是一份可以被程序逐行筛选、排序、统计的数据；字段名就是列头。</div>
+<div class="footer">雷课 · 第 5 课 · 示例 2</div>
+</main>
+<script src="../examples/demo-utils.js"></script>
+<script src="../../assets/js/common.js"></script>
+<script>
+(function(){
+  var all=[];
+  function apply(){
+    var band=document.getElementById('band').value;
+    var sort=document.getElementById('sort').value;
+    var minAbs=+document.getElementById('abs').value||0;
+    var out=all.filter(function(r){
+      var g=+r.G3;
+      if(band==='0-9'&&!(g>=0&&g<=9))return false;
+      if(band==='10-13'&&!(g>=10&&g<=13))return false;
+      if(band==='14-16'&&!(g>=14&&g<=16))return false;
+      if(band==='17-20'&&!(g>=17&&g<=20))return false;
+      return (+r.absences)>=minAbs;
+    });
+    out.sort(function(a,b){
+      if(sort==='g3desc')return (+b.G3)-(+a.G3);
+      if(sort==='g3asc')return (+a.G3)-(+b.G3);
+      return (+b.absences)-(+a.absences);
+    });
+    var avg=out.length?out.reduce(function(s,r){return s+(+r.G3)},0)/out.length:0;
+    var pass=out.length?out.filter(function(r){return +r.G3>=10}).length/out.length*100:0;
+    document.getElementById('kpis').innerHTML=
+      '<div class="kpi"><b>筛出</b><span>'+out.length+'</span></div>'+
+      '<div class="kpi"><b>平均分</b><span>'+avg.toFixed(2)+'</span></div>'+
+      '<div class="kpi"><b>及格率</b><span>'+pass.toFixed(1)+'%</span></div>';
+    DEMO.table(document.getElementById('table'),['school','sex','age','absences','G3'],out.slice(0,20));
+    document.getElementById('more').textContent='只显示前 20 条，共 '+out.length+' 条。';
+  }
+  fetch('../data/student-por.csv').then(function(r){return r.text()}).then(function(t){
+    all=DEMO.csv(t,';'); apply();
+    document.getElementById('run').addEventListener('click',apply);
+    ['band','sort','abs'].forEach(function(id){document.getElementById(id).addEventListener('change',apply)});
+  }).catch(function(){document.getElementById('more').textContent='（需要 HTTP 打开才能读取 CSV）'});
+})();
+</script>
+</body>
+</html>

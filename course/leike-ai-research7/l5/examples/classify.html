@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>示例 7 · 用真实新闻练文本分类</title>
+<link rel="stylesheet" href="../../assets/css/course.css"><link rel="stylesheet" href="../../assets/css/extra.css">
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">示例 7 · 文本分类：规则 vs 真实标签</div><button class="tb-btn" data-act="theme">深色</button></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">THUCNews 真实新闻 · 教育 / 科技 / 社会</div><h1>关键词规则能打多准</h1><div class="sub">用几条关键词规则给真实新闻标题分类，再和真实标签比：覆盖率、准确率、各类精确率/召回率。</div></div>
+<nav class="subnav"><a href="../examples.html">返回示例中心</a><a href="../formats.html#txt">TXT 格式</a><a href="../practice.html#datasets">取数据</a></nav>
+<div class="runbar"><button class="btn" id="run">运行分类</button><span class="small" id="status">等待运行</span></div>
+<div class="kpis" id="kpis"></div>
+<div class="table-scroll"><table id="table"></table></div>
+<h2>Python 端：真实运行输出</h2>
+<pre class="out" id="py-out">加载中…</pre>
+<h2>代码</h2>
+<pre class="codebox small">const RULES = { 教育: /学校|学院|大学|高考|考研|学生|教师/, 科技: /科技|手机|互联网|网站|软件|芯片|智能/, 社会: /老太|女童|男子|女子|记者|警方|事故|救援/ };
+function predict(text){
+  for (const [label, re] of Object.entries(RULES))
+    if (re.test(text)) return label;
+  return '其他';
+}
+const covered = rows.filter(r =&gt; predict(r.text) !== '其他');
+const acc = covered.filter(r =&gt; predict(r.text) === r.true).length / covered.length;</pre>
+<div class="note"><b>想让大家看到：</b>简单规则精确率不低（命中时多半对），但覆盖率有限（很多标题没命中）；这就是为什么需要标签体系、抽样复核和更系统的打标流程。</div>
+<div class="footer">雷课 · 第 5 课 · 示例 7</div>
+</main>
+<script src="../examples/demo-utils.js"></script>
+<script src="../../assets/js/common.js"></script>
+<script>
+(function(){
+  var LABELS={'3':'教育','4':'科技','5':'社会'};
+  var RULES={'教育':/学校|学院|大学|高考|考研|学生|教师|课程|招生|培训|本科|四六级|考试|留学|教育|课堂/,
+             '科技':/科技|技术|手机|互联网|网站|软件|芯片|智能|AI|数码|网络|电脑|应用|系统|机器人/,
+             '社会':/老太|女童|男子|女子|记者|市民|警方|事故|救援|医院|社区|老人|孩子|地铁|公交|村民|家庭/};
+  function predict(t){for(var k in RULES){if(RULES[k].test(t))return k}return '其他'}
+  fetch('../data/results/classify-stdout.txt').then(function(r){return r.text()}).then(function(t){document.getElementById('py-out').textContent=t}).catch(function(){});
+  document.getElementById('run').addEventListener('click',function(){
+    document.getElementById('status').textContent='运行中…';
+    fetch('../data/thucnews-sample-2000.txt').then(function(r){return r.text()}).then(function(text){
+      var rows=text.trim().split(/\r?\n/).map(function(l){var p=l.split('\t');return p.length>=2&&LABELS[p[p.length-1]]?{text:p[0],true:LABELS[p[p.length-1]]}:null}).filter(Boolean);
+      var preds=rows.map(function(r){return {text:r.text,true:r.true,pred:predict(r.text)}});
+      var covered=preds.filter(function(r){return r.pred!=='其他'});
+      var accCov=covered.length?covered.filter(function(r){return r.pred===r.true}).length/covered.length*100:0;
+      var acc=preds.filter(function(r){return r.pred===r.true}).length/preds.length*100;
+      document.getElementById('kpis').innerHTML=
+        '<div class="kpi"><b>样本</b><span>'+preds.length+'</span></div>'+
+        '<div class="kpi"><b>覆盖率</b><span>'+(covered.length/preds.length*100).toFixed(1)+'%</span></div>'+
+        '<div class="kpi"><b>覆盖样本准确率</b><span>'+accCov.toFixed(1)+'%</span></div>'+
+        '<div class="kpi"><b>整体准确率</b><span>'+acc.toFixed(1)+'%</span></div>';
+      DEMO.table(document.getElementById('table'),['text','true','pred'],preds.slice(0,15));
+      document.getElementById('status').textContent='完成：'+preds.length+' 条';
+    }).catch(function(e){document.getElementById('status').textContent='读取失败：'+e.message});
+  });
+  document.getElementById('run').click();
+})();
+</script>
+</body>
+</html>

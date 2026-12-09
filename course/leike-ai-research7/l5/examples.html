@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>可运行示例中心 · 第5课</title>
+<link rel="stylesheet" href="../assets/css/course.css"><link rel="stylesheet" href="../assets/css/extra.css">
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../assets/img/leike-logo.png" alt="雷课"><div class="brand">第5课 · 可运行示例中心</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">8 个例子 · 都能点开跑</div><h1>可运行示例中心</h1><div class="sub">每个例子用真实数据，代码短、结果直观。JavaScript 例子点按钮就在页面里执行；Python 例子展示本机真实运行的命令、输出与产物。</div></div>
+<nav class="subnav"><a href="../l5.html">返回学员页</a><a href="formats.html">格式对照台</a><a href="practice.html">真实资料</a><a href="prompts.html">提示词</a></nav>
+<div class="note"><b>运行约定：</b>所有数据在 <code>l5/data/</code>，脚本在 <code>l5/examples/python/</code>；页面不加载任何外部 CDN。命令行示例可直接复制到本机重跑。</div>
+
+<div class="cards">
+  <div class="card"><h3>1 · 同一份成绩 CSV，Python vs JS</h3><p class="meta">对应课件第 12 页 · Python 与 JavaScript</p><p>两边读 <code>student-por.csv</code>，算平均分、及格率、分数段；Python 输出终端表，JS 画柱状图。</p><div class="actions"><span class="badge csv">CSV</span><a class="btn" href="examples/grade.html">打开例子</a><a class="btn ghost" href="../practice.html#datasets">取数据</a></div></div>
+  <div class="card"><h3>2 · CSV 解析与筛选</h3><p class="meta">对应文档处理 / 通用方法</p><p>按分数段筛选、按成绩排序、按缺勤过滤；表格与统计数实时更新。</p><div class="actions"><span class="badge csv">CSV</span><a class="btn" href="examples/csv-filter.html">打开例子</a></div></div>
+  <div class="card"><h3>3 · JSON 渲染成时间轴</h3><p class="meta">对应江山章（s46–s57）</p><p>读 30 条真实史料事件 JSON，按书名筛选，渲染成时间轴；Python 端做结构校验。</p><div class="actions"><span class="badge json">JSON</span><span class="badge txt">TXT</span><a class="btn" href="examples/json-timeline.html">打开例子</a></div></div>
+  <div class="card"><h3>4 · PDF 抽取对照</h3><p class="meta">对应文档处理章（s31–s45）</p><p>真实论文 PDF 页面 + 抽出的 7 个字段，每条带 quote 和页码。</p><div class="actions"><span class="badge pdf">PDF</span><a class="btn" href="examples/pdf-extract.html">打开例子</a></div></div>
+  <div class="card"><h3>5 · 数据清洗前后</h3><p class="meta">对应数据清洗（s41）/ 验收（s78）</p><p>真实成绩表的重复、空值、异常值统计；一键清洗，前后行数与平均缺勤对比。</p><div class="actions"><span class="badge csv">CSV</span><a class="btn" href="examples/clean.html">打开例子</a></div></div>
+  <div class="card"><h3>6 · 正态分布：滑块调 μ、σ</h3><p class="meta">对应第 23–30 页 · 第一个互动应用</p><p>曲线、概率面积、数值三处同步；代码可见，可当场改。</p><div class="actions"><a class="btn" href="examples/normal.html">打开例子</a></div></div>
+  <div class="card"><h3>7 · 文本分类：规则 vs 真实标签</h3><p class="meta">对应批量打标（s40–s44）</p><p>2,000 条真实新闻标题，关键词规则分类；显示覆盖率、准确率、各类精确率/召回率。</p><div class="actions"><span class="badge txt">TXT</span><a class="btn" href="examples/classify.html">打开例子</a></div></div>
+  <div class="card"><h3>8 · Agent 执行循环回放</h3><p class="meta">对应智能体章（s83–s87）</p><p>一次真实终端执行的命令、输出、退出码、耗时，逐步展开；配 Skill 文件节选。</p><div class="actions"><a class="btn" href="examples/agent-loop.html">打开例子</a></div></div>
+</div>
+
+<h2>Python 示例怎么重跑</h2>
+<pre class="codebox small">cd l5/examples/python
+python3 -I grade_stats.py ../data/student-por.csv ../data/results/grade-stats.json
+python3 -I classify.py ../data/thucnews-sample-2000.txt ../data/results/classify-result.json
+python3 -I clean_uci.py ../data/student-mat.csv ../data/results/student-mat-clean.csv ../data/results/clean-stats.json
+python3 -I pdf_extract.py ../data/pdf-pages-1-3.json ../data/results/pdf-fields.json
+python3 -I json_build.py ../data/classics-events.json ../data/results/classics-stats.json</pre>
+<div class="note"><b>验收口径：</b>JS 例子点击运行无报错、输出可见；Python 例子有真实 stdout 与产物文件；手机宽度可用、无外部 CDN。</div>
+<div class="footer">雷课 · 第 5 课 · 示例中心 · 2026-12</div>
+</main>
+<script src="../assets/js/common.js"></script>
+</body>
+</html>

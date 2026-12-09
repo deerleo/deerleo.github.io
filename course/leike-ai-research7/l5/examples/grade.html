@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>示例 1 · 同一份成绩 CSV，Python 与 JS 各算一遍</title>
+<link rel="stylesheet" href="../../assets/css/course.css"><link rel="stylesheet" href="../../assets/css/extra.css">
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">示例 1 · 成绩统计：Python vs JavaScript</div><button class="tb-btn" data-act="theme">深色</button></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">真实数据 · UCI student-por.csv（649 行 × 33 列）</div><h1>同一份成绩 CSV，两边各算一遍</h1><div class="sub">Python 在终端输出表格；JavaScript 在页面画柱状图。两边读的是同一个文件，算的是同一件事。</div></div>
+<nav class="subnav"><a href="../examples.html">返回示例中心</a><a href="../practice.html#datasets">取数据</a><a href="../formats.html#csv">CSV 格式</a></nav>
+
+<h2>先看运行结果</h2>
+<div class="grid2">
+  <div class="card">
+    <h3>Python（真实运行）</h3>
+    <p class="small">命令：<code>python3 -I grade_stats.py student-por.csv grade-stats.json</code></p>
+    <pre class="out" id="py-out">运行中…</pre>
+  </div>
+  <div class="card">
+    <h3>JavaScript（点一下跑）</h3>
+    <div class="runbar"><button class="btn" id="run">运行 JavaScript</button><span class="small" id="status">等待运行</span></div>
+    <div class="kpis" id="kpis"></div>
+    <div id="chart"></div>
+  </div>
+</div>
+
+<h2>代码对照</h2>
+<div class="grid2">
+  <div><h3>Python</h3><pre class="codebox small">import csv, statistics
+rows = list(csv.DictReader(open('student-por.csv'), delimiter=';'))
+scores = [int(r['G3']) for r in rows]
+print('平均分', round(statistics.mean(scores), 2))
+print('及格率', round(sum(s>=10 for s in scores)/len(scores)*100, 1))
+bins = [('0–9',0,9),('10–13',10,13),('14–16',14,16),('17–20',17,20)]
+for name, lo, hi in bins:
+    n = sum(1 for s in scores if lo <= s <= hi)
+    print(name, n)</pre></div>
+  <div><h3>JavaScript</h3><pre class="codebox small">const rows = DEMO.csv(text, ';');
+const scores = rows.map(r =&gt; +r.G3);
+const avg = scores.reduce((a,b)=&gt;a+b,0) / scores.length;
+const pass = scores.filter(s =&gt; s &gt;= 10).length / scores.length;
+const bins = [['0–9',0,9],['10–13',10,13],['14–16',14,16],['17–20',17,20]];
+DEMO.bars(chart, bins.map(([k,lo,hi]) =&gt; ({k, v: scores.filter(s =&gt; s&gt;=lo &amp;&amp; s&lt;=hi).length})));</pre></div>
+</div>
+<div class="note"><b>想让大家看到：</b>同一个 CSV，两边读法不同但结果一致；Python 适合批量与复算，JavaScript 适合把结果直接变成可交互的图。</div>
+<div class="footer">雷课 · 第 5 课 · 示例 1</div>
+</main>
+<script src="../examples/demo-utils.js"></script>
+<script src="../../assets/js/common.js"></script>
+<script>
+(function(){
+  var status=document.getElementById('status');
+  fetch('../data/results/grade-stdout.txt').then(function(r){return r.text()}).then(function(t){document.getElementById('py-out').textContent=t}).catch(function(){document.getElementById('py-out').textContent='（需要 HTTP 打开才能读取运行结果）'});
+  document.getElementById('run').addEventListener('click',function(){
+    status.textContent='运行中…';
+    fetch('../data/student-por.csv').then(function(r){return r.text()}).then(function(text){
+      var rows=DEMO.csv(text,';');
+      var scores=rows.map(function(r){return +r.G3}).filter(function(n){return !isNaN(n)});
+      var avg=scores.reduce(function(a,b){return a+b},0)/scores.length;
+      var pass=scores.filter(function(s){return s>=10}).length/scores.length*100;
+      var max=Math.max.apply(null,scores), min=Math.min.apply(null,scores);
+      var bins=[['0–9',0,9],['10–13',10,13],['14–16',14,16],['17–20',17,20]];
+      var data=bins.map(function(b){return {k:b[0],v:scores.filter(function(s){return s>=b[1]&&s<=b[2]}).length}});
+      document.getElementById('kpis').innerHTML=
+        '<div class="kpi"><b>样本</b><span>'+scores.length+'</span></div>'+
+        '<div class="kpi"><b>平均分</b><span>'+avg.toFixed(2)+'</span></div>'+
+        '<div class="kpi"><b>及格率</b><span>'+pass.toFixed(1)+'%</span></div>'+
+        '<div class="kpi"><b>最高 / 最低</b><span>'+max+' / '+min+'</span></div>';
+      DEMO.bars(document.getElementById('chart'),data,{color:'#FB3C31'});
+      status.textContent='完成：'+scores.length+' 条';
+    }).catch(function(e){status.textContent='读取失败：'+e.message});
+  });
+  document.getElementById('run').click();
+})();
+</script>
+</body>
+</html>

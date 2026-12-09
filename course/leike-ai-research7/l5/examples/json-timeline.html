@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>示例 3 · 把真实 JSON 渲染成时间轴</title>
+<link rel="stylesheet" href="../../assets/css/course.css"><link rel="stylesheet" href="../../assets/css/extra.css">
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">示例 3 · JSON → 时间轴</div><button class="tb-btn" data-act="theme">深色</button></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">30 条真实史料事件 · 来自典籍对照表</div><h1>把 JSON 渲染成时间轴</h1><div class="sub">页面不写死内容，只读 JSON；换一份 JSON，时间轴就换一批事件。</div></div>
+<nav class="subnav"><a href="../examples.html">返回示例中心</a><a href="../formats.html#json">JSON 格式</a><a href="../practice.html#classics">典籍原文</a></nav>
+<div class="runbar"><label>书名 <select id="book"><option value="all">全部</option></select></label><span class="small" id="count"></span></div>
+<div class="timeline" id="timeline"></div>
+<h2>Python 端：结构校验（真实运行）</h2>
+<pre class="out" id="py-out">加载中…</pre>
+<h2>代码</h2>
+<div class="grid2">
+<div><h3>Python 生成/校验</h3><pre class="codebox small">rows = json.load(open('classics-events.json'))
+required = {'dynasty','event_id','title','book','volume','quote','file'}
+bad = [r for r in rows if not required.issubset(r)]
+json.dump({'n': len(rows), 'ok': not bad}, open('stats.json','w'))</pre></div>
+<div><h3>JavaScript 渲染</h3><pre class="codebox small">const rows = await (await fetch('classics-events.json')).json();
+rows.filter(r =&gt; book === 'all' || r.book === book)
+  .forEach(r =&gt; timeline.insertAdjacentHTML('beforeend',
+    `&lt;div class="tl-item"&gt;&lt;div class="yr"&gt;${r.dynasty}&lt;/div&gt;
+     &lt;h4&gt;${r.title}&lt;/h4&gt;&lt;div&gt;${r.book} 卷${r.volume}&lt;/div&gt;
+     &lt;blockquote&gt;${r.quote}&lt;/blockquote&gt;&lt;/div&gt;`));</pre></div>
+</div>
+<div class="note"><b>想让大家看到：</b>JSON 是“给程序读”的结构；页面只负责把字段放到该放的位置，不把史料写死在 HTML 里。</div>
+<div class="footer">雷课 · 第 5 课 · 示例 3</div>
+</main>
+<script src="../examples/demo-utils.js"></script>
+<script src="../../assets/js/common.js"></script>
+<script>
+(function(){
+  var rows=[];
+  fetch('../data/results/json-stdout.txt').then(function(r){return r.text()}).then(function(t){document.getElementById('py-out').textContent=t}).catch(function(){});
+  function render(){
+    var b=document.getElementById('book').value;
+    var list=rows.filter(function(r){return b==='all'||r.book===b});
+    var html=list.map(function(r){
+      return '<div class="tl-item"><div class="yr">'+DEMO.esc(r.dynasty)+' · '+DEMO.esc(r.event_id)+'</div>'+
+        '<h4>'+DEMO.esc(r.title)+'</h4><div class="small">'+DEMO.esc(r.book)+' 卷'+DEMO.esc(r.volume)+'</div>'+
+        '<blockquote>'+DEMO.esc(r.quote)+'</blockquote></div>';
+    }).join('');
+    document.getElementById('timeline').innerHTML=html;
+    document.getElementById('count').textContent='显示 '+list.length+' / '+rows.length+' 条';
+  }
+  fetch('../data/classics-events.json').then(function(r){return r.json()}).then(function(a){
+    rows=a;
+    var books=[]; a.forEach(function(r){if(books.indexOf(r.book)<0)books.push(r.book)});
+    var sel=document.getElementById('book');
+    books.forEach(function(b){var o=document.createElement('option');o.value=b;o.textContent=b;sel.appendChild(o)});
+    render(); sel.addEventListener('change',render);
+  }).catch(function(){document.getElementById('timeline').innerHTML='<p class="small">（需要 HTTP 打开才能读取 JSON）</p>'});
+})();
+</script>
+</body>
+</html>

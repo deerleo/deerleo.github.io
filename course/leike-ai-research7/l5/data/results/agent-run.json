@@ -1,0 +1,34 @@
+[
+ {
+  "step": "查看数据目录",
+  "command": "bash -lc ls ../../data | head",
+  "exit": 0,
+  "seconds": 0.01,
+  "stdout": "classics-events.json\nmoe-higher-ed-2015-2024.csv\nmoe-higher-ed-2015-2024.xlsx\npdf-page-1.png\npdf-page-1.txt\npdf-pages-1-3.json\nresults\nstudent-mat.csv\nstudent-por.csv\nthucnews-sample-2000.txt\n",
+  "stderr": ""
+ },
+ {
+  "step": "跑关键词分类",
+  "command": "python3 -I classify.py ../../data/thucnews-sample-2000.txt ../../data/results/classify-result.json",
+  "exit": 0,
+  "seconds": 0.02,
+  "stdout": "样本：599 条（真实新闻标题）\n规则覆盖率：44.4%（命中关键词的条数）\n覆盖样本准确率：88.0%\n整体准确率（未覆盖计为错）：39.1%\n\n类别      真实数   预测数   命中数   精确率   召回率\n教育         191      148     126    85.1%    66.0%\n科技         191       41      36    87.8%    18.8%\n社会         217       77      72    93.5%    33.2%\n\n随机 5 条预测：\n  教育→社会  中华女子学院：本科层次仅1专业招男生\n  科技→科技  两天价网站背后重重迷雾：做个网站究竟要多少钱\n  社会→社会  82岁老太为学生做饭扫地44年获授港大荣誉院士\n  社会→社会  记者回访地震中可乐男孩：将受邀赴美国参观\n  科技→科技  “手机钱包”亮相科博会\n\n已写入 classify-result.json\n",
+  "stderr": ""
+ },
+ {
+  "step": "校验典籍 JSON",
+  "command": "python3 -I json_build.py ../../data/classics-events.json ../../data/results/classics-stats.json",
+  "exit": 0,
+  "seconds": 0.01,
+  "stdout": "记录数：30\n缺字段记录：0\n引文超过 80 字：0\n重复事件 ID：0\n\n按书名统计：\n  资治通鉴: 23 条\n  史记: 5 条\n  后汉书: 2 条\n\n按朝代统计：\n  zhanguo: 3 条\n  qin: 3 条\n  xihan: 3 条\n  donghan: 3 条\n  sanguo: 3 条\n  xijin: 3 条\n  dongjin: 3 条\n  nanbei: 3 条\n  sui: 3 条\n  tang: 3 条\n\n前 3 条：\n  [史记 卷33] 楚考烈王废鲁顷公为家人，鲁国绝祀；秦吕不韦灭东周置三川郡\n    顷公二年，秦拔楚之郢，楚顷王东徙于陈。十九年，楚伐我，取徐州。二十四年，楚考烈王伐灭鲁。顷公亡，…\n  [资治通鉴 卷5] 长平之战：赵纳韩上党、易将赵括“纸上谈兵”，白起坑杀赵卒四十\n    ●卷第五【周纪五】起屠维赤奋若，尽旃蒙大荒落，凡十七年。赧王下四十三年楚以左徒黄歇侍太子完为质于…\n  [史记 卷68] 马陵之战孙膑破庞涓；前340年商鞅俘公子卬，收河西部分失地\n    卷六十八商君列传第八商君者，卫之诸庶孽公子也，名鞅，姓公孙氏，其祖本姬姓也。鞅少好刑名之学，事魏…\n\n结构校验：通过\n已写入 classics-stats.json\n",
+  "stderr": ""
+ },
+ {
+  "step": "检查产物",
+  "command": "bash -lc ls -lh ../../data/results | tail -6",
+  "exit": 0,
+  "seconds": 0.01,
+  "stdout": "-rw-r--r--@ 1 leo  staff   287B Dec  9 17:57 grade-stats.json\n-rw-r--r--@ 1 leo  staff   253B Dec  9 17:57 grade-stdout.txt\n-rw-r--r--@ 1 leo  staff   1.1K Dec  9 17:57 json-stdout.txt\n-rw-r--r--@ 1 leo  staff   1.3K Dec  9 17:57 pdf-fields.json\n-rw-r--r--@ 1 leo  staff   1.2K Dec  9 17:57 pdf-stdout.txt\n-rw-r--r--@ 1 leo  staff    41K Dec  9 17:57 student-mat-clean.csv\n",
+  "stderr": ""
+ }
+]

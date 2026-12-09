@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>示例 5 · 真实成绩数据的清洗前后</title>
+<link rel="stylesheet" href="../../assets/css/course.css"><link rel="stylesheet" href="../../assets/css/extra.css">
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">示例 5 · 数据清洗前后</div><button class="tb-btn" data-act="theme">深色</button></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">真实成绩数据 · student-mat.csv（395 行）</div><h1>清洗前后，差在哪</h1><div class="sub">重复行、空值、异常值先数清楚，再决定删不删；每一步都给出前后数字。</div></div>
+<nav class="subnav"><a href="../examples.html">返回示例中心</a><a href="../formats.html#csv">CSV 格式</a><a href="../practice.html#datasets">取数据</a></nav>
+<div class="runbar"><button class="btn" id="run">运行清洗</button><span class="small" id="status">等待运行</span></div>
+<div class="kpis" id="kpis"></div>
+<div class="grid2">
+  <div class="card"><h3>被移除的异常行</h3><div class="table-scroll"><table id="removed"></table></div></div>
+  <div class="card"><h3>Python 真实运行输出</h3><pre class="out" id="py-out">加载中…</pre></div>
+</div>
+<h2>代码</h2>
+<pre class="codebox small">const rows = DEMO.csv(text, ';');
+const clean = rows.filter(r =&gt;
+  +r.G3 &gt;= 0 &amp;&amp; +r.G3 &lt;= 20 &amp;&amp;
+  +r.absences &lt;= 50 &amp;&amp;
+  +r.age &lt;= 22
+);
+console.log(rows.length, '→', clean.length);</pre>
+<div class="note"><b>想让大家看到：</b>清洗不是“跑个函数”，是先定义什么算异常，再让每一步可复算；真实数据里异常往往只有几条，但足够改变平均值。</div>
+<div class="footer">雷课 · 第 5 课 · 示例 5</div>
+</main>
+<script src="../examples/demo-utils.js"></script>
+<script src="../../assets/js/common.js"></script>
+<script>
+(function(){
+  fetch('../data/results/clean-stdout.txt').then(function(r){return r.text()}).then(function(t){document.getElementById('py-out').textContent=t}).catch(function(){});
+  document.getElementById('run').addEventListener('click',function(){
+    document.getElementById('status').textContent='运行中…';
+    fetch('../data/student-mat.csv').then(function(r){return r.text()}).then(function(text){
+      var rows=DEMO.csv(text,';');
+      var seen={},dups=0;
+      rows.forEach(function(r){var k=JSON.stringify(r); if(seen[k])dups++; seen[k]=1});
+      var missing=0;
+      rows.forEach(function(r){Object.keys(r).forEach(function(k){if(!r[k])missing++})});
+      var removed=rows.filter(function(r){return !(+r.G3>=0&&+r.G3<=20)||+r.absences>50||+r.age>22});
+      var clean=rows.filter(function(r){return (+r.G3>=0&&+r.G3<=20)&&(+r.absences<=50)&&(+r.age<=22)});
+      var avg=function(a){return a.length?a.reduce(function(s,r){return s+(+r.absences)},0)/a.length:0};
+      document.getElementById('kpis').innerHTML=
+        '<div class="kpi"><b>原始</b><span>'+rows.length+'</span></div>'+
+        '<div class="kpi"><b>重复</b><span>'+dups+'</span></div>'+
+        '<div class="kpi"><b>空值</b><span>'+missing+'</span></div>'+
+        '<div class="kpi"><b>异常</b><span>'+removed.length+'</span></div>'+
+        '<div class="kpi"><b>清洗后</b><span>'+clean.length+'</span></div>'+
+        '<div class="kpi"><b>平均缺勤</b><span>'+avg(rows).toFixed(2)+' → '+avg(clean).toFixed(2)+'</span></div>';
+      DEMO.table(document.getElementById('removed'),['school','sex','age','absences','G3'],removed);
+      document.getElementById('status').textContent='完成：'+rows.length+' → '+clean.length;
+    }).catch(function(e){document.getElementById('status').textContent='读取失败：'+e.message});
+  });
+  document.getElementById('run').click();
+})();
+</script>
+</body>
+</html>

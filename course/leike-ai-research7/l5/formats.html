@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>数据格式对照台 · 第5课</title>
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/extra.css">
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../assets/img/leike-logo.png" alt="雷课"><div class="brand">第5课 · 数据格式对照台</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">同一份真实数据 · 六种格式</div><h1>数据格式对照台</h1><div class="sub">CSV、JSON、Markdown、TXT、PDF、XLSX 各自解决什么问题，什么时候该用哪一种。</div></div>
+<nav class="subnav"><a href="../l5.html">返回学员页</a><a href="practice.html">真实资料</a><a href="examples.html">可运行示例</a><a href="prompts.html">提示词</a></nav>
+
+<div class="fmt-tabs" role="tablist" aria-label="数据格式">
+  <button role="tab" aria-selected="true" data-tab="csv">CSV</button>
+  <button role="tab" aria-selected="false" data-tab="json">JSON</button>
+  <button role="tab" aria-selected="false" data-tab="md">Markdown</button>
+  <button role="tab" aria-selected="false" data-tab="txt">TXT</button>
+  <button role="tab" aria-selected="false" data-tab="pdf">PDF</button>
+  <button role="tab" aria-selected="false" data-tab="xlsx">XLSX</button>
+</div>
+
+<section class="fmt-panel active" id="panel-csv">
+  <h3>CSV · 逗号/分号分隔的表格</h3>
+  <div class="fmt-facts">
+    <div class="fmt-fact"><b>一句话</b>一行一条记录，字段用分隔符隔开。</div>
+    <div class="fmt-fact"><b>谁读谁写</b>Excel、Python csv、JavaScript 都能读；人也能直接看。</div>
+    <div class="fmt-fact"><b>擅长</b>大量结构固定的记录、导入导出、分组统计。</div>
+    <div class="fmt-fact"><b>常见坑</b>逗号转义、分号/制表符不统一、GBK 乱码、空行。</div>
+  </div>
+  <p class="small">真实数据：UCI Student Performance（葡萄牙两所中学，649 行 × 33 列，分号分隔）。下面只显示前 5 行。</p>
+  <div class="table-scroll"><table id="csv-preview"><thead></thead><tbody></tbody></table></div>
+  <div class="actions"><a class="btn ghost" href="data/student-por.csv" download>下载 CSV</a><a class="btn ghost" href="examples/csv-filter.html">用这份数据跑筛选</a></div>
+</section>
+
+<section class="fmt-panel" id="panel-json">
+  <h3>JSON · 带结构的键值数据</h3>
+  <div class="fmt-facts">
+    <div class="fmt-fact"><b>一句话</b>用键值、数组和嵌套表达一条记录或一棵树。</div>
+    <div class="fmt-fact"><b>谁读谁写</b>程序读写最方便；人读稍累，但结构清楚。</div>
+    <div class="fmt-fact"><b>擅长</b>嵌套结构、配置、前后端交接、带类型的字段。</div>
+    <div class="fmt-fact"><b>常见坑</b>多一个逗号、引号没转义、层级太深、把注释写进去（标准 JSON 不支持注释）。</div>
+  </div>
+  <p class="small">真实数据：从「江山时序」典籍对照表抽出的 30 条事件，每条含朝代、事件 ID、书名、卷次、引文。</p>
+  <pre class="codebox small" id="json-preview">加载中…</pre>
+  <div class="actions"><a class="btn ghost" href="data/classics-events.json" download>下载 JSON</a><a class="btn ghost" href="examples/json-timeline.html">把 JSON 渲染成时间轴</a></div>
+</section>
+
+<section class="fmt-panel" id="panel-md">
+  <h3>Markdown · 用符号写结构</h3>
+  <div class="fmt-facts">
+    <div class="fmt-fact"><b>一句话</b>用 #、-、| 写标题、列表和表格，源文件仍是纯文本。</div>
+    <div class="fmt-fact"><b>谁读谁写</b>人写最舒服；GitHub、飞书、课件都能渲染。</div>
+    <div class="fmt-fact"><b>擅长</b>说明文档、提示词、Skill、课堂讲义。</div>
+    <div class="fmt-fact"><b>常见坑</b>不同渲染器表格语法略不同；复杂排版不如 HTML/PDF 稳。</div>
+  </div>
+  <p class="small">真实片段：字段表说明文档的 Markdown 源文。</p>
+  <pre class="codebox small"># 字段表与打标样例说明
+
+`fields-sample.csv` 的每一行都能回到原文：`原文引句` 是 PDF 中连续出现的片段，`页码` 是 PDF 物理页。
+
+| 字段 | 值 | 页码 |
+|---|---|---|
+| 研究方法 | 混合研究（问卷 + 访谈） | 2 |
+| 样本量 | 8850 位教师问卷；23 位教师访谈 | 1 |</pre>
+  <p class="small">渲染后就是上方的标题、段落和表格；源文件用记事本也能打开。</p>
+</section>
+
+<section class="fmt-panel" id="panel-txt">
+  <h3>TXT · 纯文本</h3>
+  <div class="fmt-facts">
+    <div class="fmt-fact"><b>一句话</b>只有字符，没有结构、没有样式。</div>
+    <div class="fmt-fact"><b>谁读谁写</b>所有系统都能读；适合日志、古籍、语料。</div>
+    <div class="fmt-fact"><b>擅长</b>全文检索、分词、OCR 后的原始文本、版本对比。</div>
+    <div class="fmt-fact"><b>常见坑</b>编码（UTF-8/GBK）、换行符、没有字段边界，后续要自己切。</div>
+  </div>
+  <p class="small">真实片段：《资治通鉴》卷第一开头（古籍 TXT）。</p>
+  <pre class="codebox small" id="txt-preview">加载中…</pre>
+  <div class="actions"><a class="btn ghost" href="practice.html#classics">看典籍原文包</a></div>
+</section>
+
+<section class="fmt-panel" id="panel-pdf">
+  <h3>PDF · 版式固定的文档</h3>
+  <div class="fmt-facts">
+    <div class="fmt-fact"><b>一句话</b>把页面按最终样子固定下来，谁打开都一样。</div>
+    <div class="fmt-fact"><b>谁读谁写</b>人读最放心；程序读要先判断有没有文本层。</div>
+    <div class="fmt-fact"><b>擅长</b>论文、报告、通知、扫描件、打印交付。</div>
+    <div class="fmt-fact"><b>常见坑</b>扫描件没有文本层、双栏顺序乱、页眉页脚混进正文、公式变图片。</div>
+  </div>
+  <div class="grid2">
+    <div><img class="pdf-preview" src="data/pdf-page-1.png" alt="真实论文 PDF 第 1 页"><p class="small">真实论文第 1 页（华东师范大学学报，2021）。</p></div>
+    <div><p class="small">`pdftotext` 抽出的同一页文本（节选）：</p><pre class="codebox small" id="pdf-text">加载中…</pre><div class="actions"><a class="btn ghost" href="files/研究论文-真实样本.pdf" download>下载 PDF</a><a class="btn ghost" href="examples/pdf-extract.html">看字段抽取</a></div></div>
+  </div>
+</section>
+
+<section class="fmt-panel" id="panel-xlsx">
+  <h3>XLSX · 带公式和样式的表格</h3>
+  <div class="fmt-facts">
+    <div class="fmt-fact"><b>一句话</b>Excel 工作簿，能存多个工作表、公式、格式和批注。</div>
+    <div class="fmt-fact"><b>谁读谁写</b>人用 Excel/WPS 读写；程序读要装库（openpyxl 等）。</div>
+    <div class="fmt-fact"><b>擅长</b>需要公式、合并单元格、颜色标注、给非技术同事看的表。</div>
+    <div class="fmt-fact"><b>常见坑</b>公式结果不是值、合并单元格打乱行、日期存成数字、版本多容易覆盖。</div>
+  </div>
+  <p class="small">真实数据：教育部 2015–2024 高等教育在校生统计，由 CSV 转成 XLSX。下面显示前 4 行。</p>
+  <div class="table-scroll"><table id="xlsx-preview"><thead></thead><tbody></tbody></table></div>
+  <div class="actions"><a class="btn ghost" href="data/moe-higher-ed-2015-2024.xlsx" download>下载 XLSX</a><a class="btn ghost" href="data/moe-higher-ed-2015-2024.csv" download>下载 CSV 对照</a></div>
+</section>
+
+<h2>什么场景用哪种</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>场景</th><th>首选</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>几百条成绩、要分组统计</td><td><span class="badge csv">CSV</span></td><td>结构固定、Excel 和脚本都能读</td></tr>
+<tr><td>页面要读的事件列表、带嵌套</td><td><span class="badge json">JSON</span></td><td>程序直接解析，字段类型清楚</td></tr>
+<tr><td>写给学生看的讲义、提示词、Skill</td><td><span class="badge md">Markdown</span></td><td>人写快、能渲染、版本对比清楚</td></tr>
+<tr><td>古籍全文、日志、OCR 原始文本</td><td><span class="badge txt">TXT</span></td><td>无结构负担，检索和分词方便</td></tr>
+<tr><td>论文、通知、扫描件、要打印的交付物</td><td><span class="badge pdf">PDF</span></td><td>版式固定；扫描件先 OCR</td></tr>
+<tr><td>要给同事用公式和颜色标注的表</td><td><span class="badge xlsx">XLSX</span></td><td>公式、样式、多工作表</td></tr>
+</tbody></table></div>
+<div class="note"><b>一句话判断：</b>给程序读优先 JSON/CSV；给人读优先 Markdown/PDF；要固定版式用 PDF；要公式和样式用 XLSX。</div>
+<div class="footer">雷课 · 第 5 课 · 格式对照台 · 所有预览都是真实数据。</div>
+</main>
+<script src="../assets/js/common.js"></script>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.fmt-tabs button');
+  function show(name){
+    tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===name?'true':'false')});
+    document.querySelectorAll('.fmt-panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+name)});
+    if(history.replaceState) history.replaceState(null,'','#'+name);
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});
+  if(location.hash){var h=location.hash.slice(1); if(document.getElementById('panel-'+h)) show(h)}
+
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  fetch('data/student-por.csv').then(function(r){return r.text()}).then(function(t){
+    var lines=t.trim().split(/\r?\n/).slice(0,6), rows=lines.map(function(l){return l.split(';')});
+    var thead=document.querySelector('#csv-preview thead'), tbody=document.querySelector('#csv-preview tbody');
+    thead.innerHTML='<tr>'+rows[0].map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr>';
+    tbody.innerHTML=rows.slice(1).map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('');
+  }).catch(function(){document.querySelector('#csv-preview').outerHTML='<p class="small">（需要 HTTP 打开才能读取 CSV；下载后可用 Excel 查看）</p>'});
+
+  fetch('data/classics-events.json').then(function(r){return r.json()}).then(function(a){
+    document.getElementById('json-preview').textContent=JSON.stringify(a.slice(0,2),null,2);
+  }).catch(function(){document.getElementById('json-preview').textContent='（需要 HTTP 打开才能读取 JSON）'});
+
+  fetch('data/pdf-page-1.txt').then(function(r){return r.text()}).then(function(t){
+    document.getElementById('pdf-text').textContent=t.slice(0,420)+'…';
+  }).catch(function(){});
+
+  fetch('data/moe-higher-ed-2015-2024.csv').then(function(r){return r.text()}).then(function(t){
+    var lines=t.trim().split(/\r?\n/).slice(0,5), rows=lines.map(function(l){return l.split(',')});
+    var thead=document.querySelector('#xlsx-preview thead'), tbody=document.querySelector('#xlsx-preview tbody');
+    thead.innerHTML='<tr>'+rows[0].slice(0,5).map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr>';
+    tbody.innerHTML=rows.slice(1).map(function(r){return '<tr>'+r.slice(0,5).map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('');
+  }).catch(function(){});
+
+  fetch('data/classics-events.json').then(function(r){return r.json()}).then(function(a){
+    var q=a[0]?a[0].quote:'';
+    document.getElementById('txt-preview').textContent='●卷第一\n　　【周纪一】　起著雍摄提格，尽玄黓困敦，凡三十五年。\n　　威烈王二十三年\n　　初命晋大夫魏斯、赵籍、韩虔为诸侯。\n\n（示例事件引文：'+q.slice(0,40)+'…）';
+  }).catch(function(){document.getElementById('txt-preview').textContent='（需要 HTTP 打开才能读取）'});
+})();
+</script>
+</body>
+</html>

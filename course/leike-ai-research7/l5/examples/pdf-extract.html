@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>示例 4 · 真实 PDF 的字段抽取对照</title>
+<link rel="stylesheet" href="../../assets/css/course.css"><link rel="stylesheet" href="../../assets/css/extra.css">
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">示例 4 · PDF 字段抽取</div><button class="tb-btn" data-act="theme">深色</button></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">真实论文 · 12 页 · 华东师范大学学报（教育科学版）</div><h1>PDF 原文 → 字段表</h1><div class="sub">左边是 PDF 的页面，右边是从文本里抽出来的字段；每条字段都带 quote 和页码，能回到原文。</div></div>
+<nav class="subnav"><a href="../examples.html">返回示例中心</a><a href="../formats.html#pdf">PDF 格式</a><a href="../practice.html#docs">取论文</a></nav>
+<div class="grid2">
+  <div class="card"><h3>PDF 第 1 页</h3><img class="pdf-preview" src="../data/pdf-page-1.png" alt="论文第 1 页"><p class="small">真实论文页面。第 2 页有“研究方法”一节。</p></div>
+  <div class="card"><h3>抽出的字段</h3><div class="table-scroll"><table id="fields"></table></div><p class="small" id="cmd"></p></div>
+</div>
+<h2>真实运行输出</h2>
+<pre class="out" id="py-out">加载中…</pre>
+<h2>代码</h2>
+<pre class="codebox small">pages = json.load(open('pdf-pages-1-3.json'))
+flat = {p: re.sub(r'\s+', '', t) for p, t in pages.items()}
+for name, pattern in FIELDS:
+    for p in ('1','2','3'):
+        m = re.search(pattern, flat[p])
+        if m:
+            out.append({'field': name, 'quote': m.group(0), 'page': int(p)})
+            break
+</pre>
+<div class="note"><b>想让大家看到：</b>PDF 抽字段的难点不是“抽”，是“回得去”——quote 必须能在原文找到，页码必须对；找不到就留空标待核。</div>
+<div class="footer">雷课 · 第 5 课 · 示例 4</div>
+</main>
+<script src="../examples/demo-utils.js"></script>
+<script src="../../assets/js/common.js"></script>
+<script>
+(function(){
+  fetch('../data/results/pdf-stdout.txt').then(function(r){return r.text()}).then(function(t){document.getElementById('py-out').textContent=t}).catch(function(){});
+  document.getElementById('cmd').textContent='命令：python3 -I pdf_extract.py pdf-pages-1-3.json pdf-fields.json';
+  fetch('../data/results/pdf-fields.json').then(function(r){return r.json()}).then(function(rows){
+    var html='<thead><tr><th>字段</th><th>值</th><th>页码</th><th>原文引句</th></tr></thead><tbody>';
+    html+=rows.map(function(r){return '<tr><td>'+DEMO.esc(r.field)+'</td><td>'+DEMO.esc(r.value)+'</td><td>p.'+r.page+'</td><td><span class="hl">'+DEMO.esc(r.quote)+'</span></td></tr>'}).join('');
+    document.getElementById('fields').innerHTML=html+'</tbody>';
+  }).catch(function(){document.getElementById('fields').innerHTML='<tr><td>（需要 HTTP 打开才能读取抽取结果）</td></tr>'});
+})();
+</script>
+</body>
+</html>

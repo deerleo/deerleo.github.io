@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>示例 8 · Agent 执行循环回放（真实终端记录）</title>
+<link rel="stylesheet" href="../../assets/css/course.css"><link rel="stylesheet" href="../../assets/css/extra.css">
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">示例 8 · Agent 执行循环回放</div><button class="tb-btn" data-act="theme">深色</button></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">真实终端记录 · 不是流程图</div><h1>一次执行循环，逐步展开</h1><div class="sub">下面是一次真实运行：每一步的命令、输出、退出码、耗时都来自实际执行。点开看它做了什么。</div></div>
+<nav class="subnav"><a href="../examples.html">返回示例中心</a><a href="../prompts.html#skill">Skill 骨架</a></nav>
+<div class="runbar"><button class="btn" id="all">展开全部</button><span class="small" id="meta"></span></div>
+<div class="steps" id="steps">加载中…</div>
+<h2>Skill 文件（节选）</h2>
+<pre class="codebox small"># 评教文本批量打标
+
+## 适用场景
+高校评教主观留言、开放题答案、论文摘要的关注点打标。
+
+## 输入参数
+--input 目录或 CSV；--labels 标签表；--output 输出目录；--sample 抽检比例。
+
+## 执行步骤
+1. 读取文本并编号；2. 按标签判据打标；3. 校验每条标签都有 quote；
+4. 抽样人工复核；5. 输出结果与异常清单。
+
+## 质量门槛
+抽样 20 条，标签一致率低于 80% 时停止，先问人调整判据。</pre>
+<div class="note"><b>想让大家看到：</b>“智能体执行”不是一段神秘动画，就是一串可记录的步骤：命令、输出、退出码、耗时、产物；出了问题能定位到哪一步。</div>
+<div class="footer">雷课 · 第 5 课 · 示例 8</div>
+</main>
+<script src="../examples/demo-utils.js"></script>
+<script src="../../assets/js/common.js"></script>
+<script>
+(function(){
+  function render(list){
+    var html=list.map(function(s,i){
+      return '<details class="step"'+(i===0?' open':'')+'><summary>'+DEMO.esc(s.step)+'　<span class="small">exit '+s.exit+' · '+s.seconds+'s</span></summary>'+
+        '<pre class="codebox small">$ '+DEMO.esc(s.command)+'\n\n'+DEMO.esc(s.stdout||'')+(s.stderr?'\n[stderr] '+DEMO.esc(s.stderr):'')+'</pre></details>';
+    }).join('');
+    document.getElementById('steps').innerHTML=html;
+    document.getElementById('meta').textContent='共 '+list.length+' 步，全部 exit 0';
+  }
+  fetch('../data/results/agent-run.json').then(function(r){return r.json()}).then(function(a){
+    render(a);
+    document.getElementById('all').addEventListener('click',function(){
+      document.querySelectorAll('#steps details').forEach(function(d){d.open=true});
+    });
+  }).catch(function(){document.getElementById('steps').textContent='（需要 HTTP 打开才能读取执行记录）'});
+})();
+</script>
+</body>
+</html>

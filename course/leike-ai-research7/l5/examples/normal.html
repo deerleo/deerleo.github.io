@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>示例 6 · 正态分布：滑块调 μ、σ</title>
+<link rel="stylesheet" href="../../assets/css/course.css"><link rel="stylesheet" href="../../assets/css/extra.css">
+<style>canvas{width:100%;max-width:720px;background:var(--surface);border:1px solid var(--line);border-radius:4px}label{display:block;margin:8px 0;font-size:15px}input[type=range]{width:100%;max-width:520px}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">示例 6 · 正态分布</div><button class="tb-btn" data-act="theme">深色</button></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">一个能拖的公式 · 不写死数字</div><h1>正态分布：μ 和 σ 改变什么</h1><div class="sub">拖动滑块，曲线、概率面积、数值三处同步变化。这个例子用来练“公式与交互”。</div></div>
+<nav class="subnav"><a href="../examples.html">返回示例中心</a><a href="../formats.html#json">格式对照台</a></nav>
+<canvas id="cv" width="720" height="320"></canvas>
+<div class="kpis">
+  <div class="kpi"><b>μ</b><span id="mu-v">0.0</span></div>
+  <div class="kpi"><b>σ</b><span id="sd-v">1.0</span></div>
+  <div class="kpi"><b>P(-1 &lt; x &lt; 1)</b><span id="p-v">0.6827</span></div>
+</div>
+<label>均值 μ：<input id="mu" type="range" min="-4" max="4" step="0.1" value="0"></label>
+<label>标准差 σ：<input id="sd" type="range" min="0.3" max="4" step="0.1" value="1"></label>
+<h2>代码</h2>
+<pre class="codebox small">function pdf(x, mu, sd){ return Math.exp(-((x-mu)**2)/(2*sd*sd)) / (sd*Math.sqrt(2*Math.PI)); }
+function cdf(x, mu, sd){ return 0.5 * (1 + erf((x-mu)/(sd*Math.SQRT2))); }
+// 画曲线
+for (let x = -8; x &lt;= 8; x += 0.02) ctx.lineTo(px(x), py(pdf(x, mu, sd)));
+// 概率 = CDF 上界 - CDF 下界
+const p = cdf(1, mu, sd) - cdf(-1, mu, sd);</pre>
+<div class="note"><b>想让大家看到：</b>交互不是“加个滑块”，是滑块一变，公式、图形、读数必须同时变；验收时可以拿独立脚本复算概率。</div>
+<div class="footer">雷课 · 第 5 课 · 示例 6</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+<script>
+(function(){
+  var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  var W=cv.width, H=cv.height, pad=36;
+  function erf(x){
+    var s=x<0?-1:1; x=Math.abs(x);
+    var t=1/(1+0.3275911*x);
+    var poly=((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t;
+    return s*(1-poly*Math.exp(-x*x));
+  }
+  function pdf(x,mu,sd){return Math.exp(-((x-mu)*(x-mu))/(2*sd*sd))/(sd*Math.sqrt(2*Math.PI))}
+  function cdf(x,mu,sd){return 0.5*(1+erf((x-mu)/(sd*Math.SQRT2)))}
+  function draw(){
+    var mu=+document.getElementById('mu').value, sd=+document.getElementById('sd').value;
+    document.getElementById('mu-v').textContent=mu.toFixed(1);
+    document.getElementById('sd-v').textContent=sd.toFixed(1);
+    var p=cdf(1,mu,sd)-cdf(-1,mu,sd);
+    document.getElementById('p-v').textContent=p.toFixed(4);
+    ctx.clearRect(0,0,W,H);
+    var xmin=-8,xmax=8,ymax=pdf(mu,mu,sd)*1.15;
+    function px(x){return pad+(x-xmin)/(xmax-xmin)*(W-pad*2)}
+    function py(y){return H-pad-(y/ymax)*(H-pad*1.6)}
+    // shaded area -1..1 (clipped by x range)
+    ctx.beginPath(); ctx.moveTo(px(-1),py(0));
+    for(var x=-1;x<=1;x+=0.02){ctx.lineTo(px(x),py(pdf(x,mu,sd)))}
+    ctx.lineTo(px(1),py(0)); ctx.closePath();
+    ctx.fillStyle='rgba(251,60,49,.22)'; ctx.fill();
+    // curve
+    ctx.beginPath();
+    for(var x2=xmin;x2<=xmax;x2+=0.02){var y=pdf(x2,mu,sd); if(x2===xmin)ctx.moveTo(px(x2),py(y)); else ctx.lineTo(px(x2),py(y))}
+    ctx.strokeStyle='#FB3C31'; ctx.lineWidth=2.5; ctx.stroke();
+    // axes
+    ctx.strokeStyle='#DCDCE0'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(pad,H-pad); ctx.lineTo(W-pad,H-pad); ctx.stroke();
+    ctx.fillStyle='#8A8A8E'; ctx.font='12px sans-serif';
+    [-8,-4,0,4,8].forEach(function(t){ctx.fillText(t,px(t)-6,H-pad+16)});
+  }
+  document.getElementById('mu').addEventListener('input',draw);
+  document.getElementById('sd').addEventListener('input',draw);
+  draw();
+})();
+</script>
+</body>
+</html>
