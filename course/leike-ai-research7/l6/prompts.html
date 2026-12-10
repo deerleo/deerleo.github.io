@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>环境与工具提示词 · 第6课</title>
+<link rel="stylesheet" href="../assets/css/course.css"><link rel="stylesheet" href="../assets/css/extra.css">
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 环境与工具提示词</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">给方向，不给死命令</div><h1>环境与工具提示词</h1><div class="sub">每条只写目标、边界和仓库地址，具体版本和命令让 AI 现场探测。这样换系统、换版本都不容易卡住。</div></div>
+<nav class="subnav"><a href="../index.html">课程主页</a><a href="../demos.html">互动演示</a><a href="../materials.html">教学资料</a><a href="../exercises.html">学员练习</a><a href="../courseware/">在线课件</a></nav>
+<div class="note"><b>怎么用：</b>整段复制给能执行命令的 AI（Claude Code、Codex、WorkBuddy 等），让它自己看系统、装依赖、跑验证。跑不通时把报错原样贴回去，不要手工改成另一套版本。</div>
+<div class="cards">
+<div class="card"><h3>1 · Python 实验环境</h3><p class="meta">做课程练习用，不限定版本</p>
+<pre class="codebox small" id="p1">帮我在这台电脑上准备一个 Python 实验环境：先检查系统已有的 Python，建一个独立虚拟环境，装 pandas、scikit-learn、joblib、matplotlib；最后写一段小脚本读一个 CSV、训练一个逻辑回归，确认能跑通。版本用本机可安装的稳定版即可，不要指定版本号；遇到权限或系统差异先告诉我，再决定怎么改。</pre>
+<div class="actions"><button class="btn ghost" data-copy="p1">复制提示词</button></div></div>
+<div class="card"><h3>2 · 本地模型运行（Ollama）</h3><p class="meta">装完断网能对话</p>
+<pre class="codebox small" id="p2">按官方仓库 https://github.com/ollama/ollama 在这台电脑装好 Ollama；根据本机内存拉一个合适的小模型（4B 以下优先），然后断网跑一次对话，确认本地可用。安装步骤以仓库当前说明为准，不要照抄固定命令。</pre>
+<div class="actions"><button class="btn ghost" data-copy="p2">复制提示词</button></div></div>
+<div class="card"><h3>3 · 开源项目复现</h3><p class="meta">给一个仓库地址就够</p>
+<pre class="codebox small" id="p3">这是我找到的开源项目：<在这里贴 GitHub 链接>。帮我读 README、确认许可证、安装依赖、跑通仓库里最小的示例；记录实际执行的命令、报错和解决方式。不要改项目源码，跑不通就告诉我卡在哪一层。</pre>
+<div class="actions"><button class="btn ghost" data-copy="p3">复制提示词</button></div></div>
+<div class="card"><h3>4 · 训练与评测脚本</h3><p class="meta">用课程脚本跑一遍</p>
+<pre class="codebox small" id="p4">用课程资料里的 train_eval_main.py 和样例数据训练一次情感分类，输出准确率、P/R/F1 和混淆矩阵；再换一个随机种子复跑，比较两次结果。依赖用当前 Python 环境，版本不指定，按脚本实际要求装。</pre>
+<div class="actions"><button class="btn ghost" data-copy="p4">复制提示词</button></div></div>
+<div class="card"><h3>5 · 把判断接成接口</h3><p class="meta">本地起服务，一进一出</p>
+<pre class="codebox small" id="p5">把训练好的模型包成一个本地 HTTP 接口：输入一句话，返回标签和置信度；低于阈值时返回「待复核」。先用 curl 验证一次，再写一个最小网页调用它。技术栈不限，选这台电脑上最容易跑起来的。</pre>
+<div class="actions"><button class="btn ghost" data-copy="p5">复制提示词</button></div></div>
+</div>
+<div class="note"><b>说明：</b>这些提示词不含固定版本号，也没有把安装命令写死；仓库地址以官方当前地址为准。课程演示和资料包不依赖这些环境，装不上也不影响听课。</div>
+<div class="footer">雷课 · 第 6 课 · 2026-12 · 提示词可自由修改用于教学。</div>
+</main>
+<script src="../assets/js/common.js"></script>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-copy')); if(!el)return;
+    var t=el.textContent, old=b.textContent;
+    function ok(){b.textContent='已复制';setTimeout(function(){b.textContent=old},1200)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok).catch(fb)}else fb();
+    function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}
+  });
+});
+</script>
+</body>
+</html>
