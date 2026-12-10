@@ -3,6 +3,7 @@ title: "加速的是开工，不是交稿"
 description: "MIT Sloan 出资、Anthropic 只出账号和额度，做了首个针对编程智能体能否加速科研的预注册随机对照试验。六个月后，随机拿到工具的 400 人新开项目多了 14%，论文数与对照组没有统计差别。可免费期一结束，31% 的人自己掏钱续了。觉得有用是真的，没多出活也是真的。"
 tags: [AI Agent, 科研, 随机对照试验, Anthropic, 生产力]
 series: "哟哟鹿鸣"
+podcast: /assets/audio/2026-12-11-coding-agents-start-not-finish.mp3
 status: published
 ---
 
