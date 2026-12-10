@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>D9 规则词表挑战｜照着做</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 规则词表挑战</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l6.html">课程主页</a><a href="../materials.html">教学资料</a><a href="../demos.html">互动演示</a><a href="../exercises.html">学员练习</a></nav>
+<div class="doc">
+<h1 id="d9-规则词表挑战照着做">D9 规则词表挑战｜照着做</h1>
+<p><strong>这个演示教什么</strong>：最简单的方法（关键词规则）是所有复杂方法的及格线；调词表只能在验证集上调，测试集只看一次；加词可能没用，也可能帮倒忙。（第六章）</p>
+<h2 id="一规则是什么">一、规则是什么</h2>
+<p>一句话里，正面词出现的个数比负面词多 → 正向；负面词多 → 负向；一样多 → 中性。原始词表（课程包 <code>compare_routes.py</code>）：</p>
+<ul>
+<li>正面 15 个：实用、清楚、积极、省、顺、看得清、有底、不错、合理、丰富、快、好用、愿意、提升、有效</li>
+<li>负面 15 个：卡、慢、掉链子、压力、不兼容、不敢、没解决、对不上、讲不完、看不清、太紧、太多、问题、差、难</li>
+</ul>
+<h2 id="二提示词让-ai-编程工具做一个同样的页面">二、提示词（让 AI 编程工具做一个同样的页面）</h2>
+<p>数据：课程把 <code>训练数据-社交媒体-1500.csv</code> 去重后（1,274 条）按 70/15/15 分层切成训练、验证、测试三份。验证集与测试集已经打包在课上页面里；想自己切，让 AI 按 <code>数据/train_eval_main.py</code> 里的切分代码（随机种子 20261207）切即可。</p>
+<pre class="text"><code>请做一个单文件 HTML 网页「规则词表挑战」，不引用外部链接，手机能看。我会给你验证集和测试集（每条有 text 和 sentiment）。
+- 两个可编辑的词表：正面词、负面词，每个词有删除按钮，有输入框可以加词；初始词表如下：[粘贴上面的 15 + 15 个词]。
+- 规则：句子里出现的正面词个数 &gt; 负面词个数判「正向」，&lt; 判「负向」，相等判「中性」（同一个词只算一次）。
+- 每次改词表，立刻在验证集上算准确率和 Macro-F1，并显示比原始词表高或低多少个百分点。
+- 下方列出验证集上判错的句子，把命中的正面词标黄、负面词标红。
+- 一个「看测试集」按钮：第一次点显示测试集准确率，作为「正式成绩」；之后再点，仍然显示第一次的正式成绩，并把新的分数标红，写「已经看过测试集再改，这个数不能当正式成绩」。
+- 一个「恢复原始词表」按钮。</code></pre>
+<h2 id="三复现步骤">三、复现步骤</h2>
+<ol type="1">
+<li>打开 <code>../互动演示/D9-规则词表挑战.html</code>，记下原始词表在验证集上的准确率。</li>
+<li>先自己猜几个词加进去，看准确率变不变。</li>
+<li>再去看「判错的句子」，从里面找词。</li>
+<li>满意了，点一次「看测试集」，记下正式成绩。</li>
+</ol>
+<h2 id="四验收点课程包数据的真实结果">四、验收点（课程包数据的真实结果）</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />原始词表：验证集 69.11%；测试集 73.44%（与课程包 <code>comparison.json</code> 的规则组一致）。</label></li>
+<li><label><input type="checkbox" />加正面词「上手」：验证集不变（69.11%）——含「上手」的句子里本来就有「清楚」。</label></li>
+<li><label><input type="checkbox" />加正面词「能用」：验证集降到 61.26%——「功能能用，细节还要再调」其实是中性。</label></li>
+<li><label><input type="checkbox" />从判错句里找词：正面加「压到几分钟」，负面加「影响上课」「连不上」→ 验证集 81.68%，测试集 80.21%。</label></li>
+<li><label><input type="checkbox" />能说出为什么规则到不了 100%：数据里有 5% 故意标错的标签；而且规则只看词，不懂「说不上好也说不上差」这样的句子。</label></li>
+<li><label><input type="checkbox" />对照：同一测试集上逻辑回归 95.31%；大模型零样本 / 少样本只测了 30 条（66.67% / 70.00%），样本数不同，不排名次。</label></li>
+</ul>
+
+</div>
+<div class="footer">雷课 · 第 6 课 · 2026-12 · 本页内容来自第 6 课授课资料包。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

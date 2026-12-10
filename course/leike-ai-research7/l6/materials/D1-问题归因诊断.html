@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>D1 问题归因诊断｜照着做</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 问题归因诊断</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l6.html">课程主页</a><a href="../materials.html">教学资料</a><a href="../demos.html">互动演示</a><a href="../exercises.html">学员练习</a></nav>
+<div class="doc">
+<h1 id="d1-问题归因诊断照着做">D1 问题归因诊断｜照着做</h1>
+<p><strong>这个演示教什么</strong>：AI 做错了，先按四步排查找到错在哪一层，别先换模型。（第一章）</p>
+<h2 id="一提示词交给-ai-编程工具生成一个单文件网页">一、提示词（交给 AI 编程工具，生成一个单文件网页）</h2>
+<pre class="text"><code>请做一个单文件 HTML 网页（所有代码写在一个文件里，不引用任何外部链接，手机上也能看），名字叫「AI 又做错了？先别换模型」。
+
+功能 1：四步排查向导，每步只有「是 / 否」两个按钮，按顺序问：
+  第 1 步：问它一个原文里有的事实，它能引对吗？  否 → 诊断「知识不足」；是 → 第 2 步
+  第 2 步：把规则重新贴一遍，结果是不是立刻变稳了？  是 → 诊断「上下文不足」；否 → 第 3 步
+  第 3 步：换一批同类数据，它还会漏步骤吗？  是 → 诊断「流程不稳定」；否 → 第 4 步
+  第 4 步：以上都排除了，同一批数据前后两次判得不一样吗？  是 → 诊断「专业判断不足」；否 → 显示「四步都没问题」
+每个诊断显示：典型表现、优先动的部件、对应第几章。页面上方显示走到第几步，下方显示已回答的路径，有「重新排查」按钮。
+
+功能 2：三个「直接对号」按钮：工具能力不足、数据不能出门、开发经验不足。
+
+功能 3：一张七类问题对照表，诊断结果或直接对号时，对应那一行高亮。七行内容如下：
+| 问题类型 | 典型表现 | 优先动的部件 | 位置 |
+| 知识不足 | 术语解释错、找不到最新资料、引不出原文 | 知识库、检索、联网 | 第二、三章 |
+| 上下文不足 | 忘记前面定过的规则，越做越偏 | 上下文工程 | 第二章 |
+| 流程不稳定 | 跳步、漏检查、做完不验证 | 工作流、质检门控 | 第二章 |
+| 工具能力不足 | 读不了文件、连不上系统、算不对 | 脚本、API、MCP | 第二、七章 |
+| 专业判断不足 | 同一批数据今天判 A、明天判 B | 标签体系、专用模型 | 第五、六章 |
+| 数据不能出门 | 原始材料不敢上传云端 | 本地模型、私有部署 | 第四章 |
+| 开发经验不足 | 不知道成熟软件怎么实现 | 软件研究、REA | 第三章 |
+
+页面底部写一行来源：「规则来自第 6 课内容源 P04、P05」。</code></pre>
+<h2 id="二复现步骤">二、复现步骤</h2>
+<ol type="1">
+<li>把上面整段提示词交给 AI 编程工具，让它保存成 <code>我的归因诊断.html</code>。</li>
+<li>双击打开。按下面的「验收点」逐条点一遍。</li>
+<li>想改成你自己的版本：把第 1–4 步的问题换成你所在学科常见的情况（例如「问它一篇论文里的数据，能引对吗？」），表格第四列换成你自己的处理办法。</li>
+</ol>
+<h2 id="三验收点">三、验收点</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />第 1 步点「否」→ 显示「知识不足」，表格第 1 行高亮。</label></li>
+<li><label><input type="checkbox" />是 → 是 → 显示「上下文不足」，路径显示「第1步『是』→ 第2步『是』」。</label></li>
+<li><label><input type="checkbox" />是 → 否 → 否 → 是 → 显示「专业判断不足」，位置「第五、六章」。</label></li>
+<li><label><input type="checkbox" />是 → 否 → 否 → 否 → 显示「四步都没问题」。</label></li>
+<li><label><input type="checkbox" />点「数据不能出门」→ 表格第 6 行高亮。</label></li>
+<li><label><input type="checkbox" />断网后仍能打开、能点；手机浏览器打开不需要左右拖动。</label></li>
+</ul>
+
+</div>
+<div class="footer">雷课 · 第 6 课 · 2026-12 · 本页内容来自第 6 课授课资料包。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

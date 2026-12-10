@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>第6课 · 科研智能体能力工程化</title>
+<link rel="stylesheet" href="assets/css/course.css">
+<link rel="stylesheet" href="assets/css/extra.css">
+<link rel="icon" href="assets/img/leike-logo.png">
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 科研智能体能力工程化</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<div class="hero">
+  <div class="eyebrow">雷课 AI 赋能科研 · 第 7 期 · 第 6 课</div>
+  <h1>科研智能体能力工程化</h1>
+  <div class="lecturer">主讲 · 卢章</div>
+  <div class="sub">同一份数据、同一个模型、同一台电脑：第一次测准确率 100%，第二次 35.52%，只改了一行代码。这一课讲怎么让 AI 不是「这次做对」，而是「每次都做对」。</div>
+</div>
+<nav class="subnav"><a href="#outcomes">本讲产出</a><a href="#chapters">八章结构</a><a href="#tasks">五个练习</a><a href="#downloads">下载</a><a href="l6/demos.html">互动演示</a><a href="l6/materials.html">教学资料</a><a href="l6/exercises.html">学员练习</a><a href="l6/courseware/">在线课件</a></nav>
+<div class="model-card"><div class="lbl">一句话</div><div class="txt">一次成功靠运气，能复跑才是能力。</div></div>
+
+<h2 id="outcomes">本讲产出</h2>
+<div class="cards">
+  <div class="card"><h3>一个稳定执行的 Harness 工作流</h3><p>上下文分层、流程画成图、四道质检门、重试有上限；同一件事跑两遍，结果对得上。</p><div class="actions"><a class="btn ghost" href="l6/demos/D2-反馈分析质检门.html">看质检门</a><a class="btn ghost" href="l6/demos/D3-文字画流程图.html">画流程图</a></div></div>
+  <div class="card"><h3>一个能交给别人用的判断工具</h3><p>一句话进、三类概率出；低于阈值转人工，接口返回可复查的 JSON。</p><div class="actions"><a class="btn ghost" href="l6/demos/D7-一句话判别器.html">试判别器</a><a class="btn ghost" href="l6/demos/D8-阈值与复核台.html">调阈值</a></div></div>
+  <div class="card"><h3>一套可复跑的评测方法</h3><p>先查数据泄漏，再看混淆矩阵与 P/R/F1，阈值按每天能复核多少条来定。</p><div class="actions"><a class="btn ghost" href="l6/demos/D6-数据泄漏实验.html">查泄漏</a><a class="btn ghost" href="l6/demos/D8-阈值与复核台.html">看评测</a></div></div>
+</div>
+
+<h2 id="chapters">八章结构</h2>
+<section class="sec" id="ch1"><h3>01 · 工程化认知 <span class="cite">10′</span></h3>
+<p>AI 做错了，先别换模型，先问错在哪一层。七类问题、五种工程方法各管一段。</p>
+<div class="actions"><a class="btn ghost" href="l6/demos/D1-问题归因诊断.html">D1 问题归因诊断</a></div>
+</section>
+<section class="sec" id="ch2"><h3>02 · Harness Engineering <span class="cite">45′</span></h3>
+<p>让 AI 稳定地按你的要求做事：上下文管理、流程控制、结果质检，最后固化成 SKILL。</p>
+<div class="actions"><a class="btn ghost" href="l6/demos/D2-反馈分析质检门.html">D2 质检门 · D3 流程图</a></div>
+</section>
+<section class="sec" id="ch3"><h3>03 · REA 逆向 <span class="cite">25′</span></h3>
+<p>站在巨人的肩膀上：先看清成熟软件怎么做的，再写能力卡；证据分四档，不把猜测写成结论。</p>
+<div class="actions"><a class="btn ghost" href="l6/demos/D4-证据分级与能力卡.html">D4 证据分级与能力卡</a></div>
+</section>
+<section class="sec" id="ch4"><h3>04 · 模型与本地部署 <span class="cite">30′</span></h3>
+<p>参数、精度、显存怎么算；断网还能跑，才算真本地。</p>
+<div class="actions"><a class="btn ghost" href="l6/demos/D5-显存计算器.html">D5 显存计算器</a></div>
+</section>
+<section class="sec" id="ch5"><h3>05 · 专用模型与数据 <span class="cite">25′</span></h3>
+<p>哪些判断值得训专用模型；训练/验证/测试集怎么切；看到 100% 先查数据泄漏。</p>
+<div class="actions"><a class="btn ghost" href="l6/demos/D6-数据泄漏实验.html">D6 数据泄漏 · D7 判别器</a></div>
+</section>
+<section class="sec" id="ch6"><h3>06 · 训练与评测 <span class="cite">35′</span></h3>
+<p>混淆矩阵、P/R/F1、阈值、校准、错误分析：先别怪模型，先看答案对不对。</p>
+<div class="actions"><a class="btn ghost" href="l6/demos/D8-阈值与复核台.html">D8 阈值台 · D9 词表挑战</a></div>
+</section>
+<section class="sec" id="ch7"><h3>07 · 集成 <span class="cite">20′</span></h3>
+<p>工具在本地，不等于链路在本地；一进一出的 JSON 怎么把判断接进业务。</p>
+<div class="actions"><a class="btn ghost" href="l6/demos/D7-一句话判别器.html">D7 一句话判别器</a></div>
+</section>
+<section class="sec" id="ch8"><h3>08 · 综合与收尾 <span class="cite">10′</span></h3>
+<p>一次成功靠运气，能复跑才是能力；四个方法和练习包带走。</p>
+<div class="actions"><a class="btn ghost" href="l6/demos/D2-反馈分析质检门.html">D2 质检门回放</a></div>
+</section>
+
+
+<h2 id="tasks">五个动手任务</h2>
+<div class="cards">
+  <div class="card"><h3>任务 1–5</h3><p>写口径和质检清单、给网页结论分四档、算显存选型、写标签卡查泄漏、读懂评测定阈值。每个都写了交什么、怎么算做对。</p><div class="actions"><a class="btn" href="l6/exercises.html">打开练习包</a></div></div>
+</div>
+
+<h2 id="downloads">下载</h2>
+<ul class="dl-list">
+  <li><a href="l6/files/第6课-授课资料包.zip" download>第6课-授课资料包.zip</a> <span class="cite">九个互动演示、九份教学资料、学员练习包（不含答案）、课件</span> <span class="cite">· macOS 用 <a href="l6/files/utf8/第6课-授课资料包.zip" download>UTF-8 版</a></span></li>
+  <li><a href="l6/demos.html">互动演示（九个 HTML，可单独下载）</a> <span class="cite">双击即开，离线，手机可读</span></li>
+  <li><a href="l6/courseware/">第6课在线课件</a> <span class="cite">91 页，浏览器直接翻页</span></li>
+</ul>
+<div class="note"><b>解压：</b>压缩包同时提供 Windows（GBK 文件名）和 macOS（UTF-8）两个版本；Windows 直接右键解压，macOS 用 UTF-8 版或 Keka / 7-Zip。</div>
+<div class="note"><b>说明：</b>练习包的示例答案课后发；讲师逐字稿与运行记录属于讲师资料，不放在公开页面。</div>
+
+<div class="footer">雷课 · 第 6 课 · 2026-12 · 所有演示离线可用，不加载任何外部 CDN。</div>
+</main>
+<script src="assets/js/common.js"></script>
+</body>
+</html>

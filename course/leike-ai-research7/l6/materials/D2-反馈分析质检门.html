@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>D2 反馈分析质检门｜照着做</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 反馈分析质检门</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l6.html">课程主页</a><a href="../materials.html">教学资料</a><a href="../demos.html">互动演示</a><a href="../exercises.html">学员练习</a></nav>
+<div class="doc">
+<h1 id="d2-反馈分析质检门照着做">D2 反馈分析质检门｜照着做</h1>
+<p><strong>这个演示教什么</strong>：口径要写下来（同一句「去重」能删 0 条也能删 173 条）；检查要嵌进流程（四道门），一定不能错的交给脚本。（第二章）</p>
+<h2 id="一提示词">一、提示词</h2>
+<p>把 <code>数据/课程反馈-200条-预置分类结果.csv</code>、<code>数据/评教-20条.csv</code>、<code>../学员练习包/数据/预置分析报告.md</code> 三个文件一起交给 AI 编程工具，再给它这段话：</p>
+<pre class="text"><code>请用我给的三个文件做一个单文件 HTML 网页「反馈分析质检门」，把 CSV 和报告的内容直接写进网页里，不引用任何外部链接，手机能看。
+
+第一块「数据与口径」：
+- 下拉框选数据：「课程反馈 200 条」或「评教 20 条」。
+- 下拉框选「重复按什么算」：不去重 / 学号相同 / 原文+课程+提交日期都相同 / 原文+课程相同 / 只要原文相同。
+- 先把原文为空的行记为「空文本」，再按选中的口径去重（保留第一次出现的）。
+- 显示四个数：输入总条数、空文本、删掉的重复、剩余有效。
+- 用 label 列画五类横向条形图，标条数和占比（分母 = 剩余有效）。
+
+第二块「四道质检门」，有「运行全部质检」按钮，每道门可以单独开关：
+- 输入门：检查是否有 id、course、text、submitted_at 四列（缺了就拦下，并写出这批数据实际的列名）；数空文本；用正则查邮箱和手机号。
+- 过程门：标签是否都属于「作业负担、教学节奏、平台工具、课程内容、其他」；数量守恒：分类条数 + 空文本 + 重复 = 输入总数。
+- 输出门：图表数字是否等于分类表；把预置报告里写的数字（有效反馈、异常条数、五类条数、「空文本 X 条」、占比的分母）和当前计算结果逐项对比，对不上就列出来。
+- 判断门：置信度低于阈值（滑块，默认 0.70）的条目转人工，显示条数和清单。
+- 三个「注入错误」勾选框：把 3 条标签改成「教学方法」；丢掉 5 行；作业负担在图表上多算 10 条。
+- 同一组设置连续运行 3 次都不通过，显示「停止重试，转人工」。某道门被关掉而对应的错误存在时，显示「有错误没被发现」。
+
+页面底部写清三个数据文件的来源和行数。</code></pre>
+<h2 id="二复现步骤">二、复现步骤</h2>
+<ol type="1">
+<li>把三个文件和提示词交给 AI，保存成 <code>我的质检门.html</code>，双击打开。</li>
+<li>先不点运行，依次切换五种「重复」口径，把四个数抄下来，和下面的验收点比。</li>
+<li>选回「学号相同」，点「运行全部质检」，看输出门。</li>
+<li>依次试三个「注入错误」和关门开关，各运行一次。</li>
+<li>切到「评教 20 条」，运行，看输入门。</li>
+<li>想用到自己的数据：把你的反馈表换进去，把五类标签和必填列改成你的。</li>
+</ol>
+<h2 id="三验收点课程包数据算出来的真实结果">三、验收点（课程包数据算出来的真实结果）</h2>
+<table>
+<thead>
+<tr>
+<th>口径</th>
+<th style="text-align: right;">删掉的重复</th>
+<th style="text-align: right;">剩余有效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不去重 / 学号相同</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">193</td>
+</tr>
+<tr>
+<td>原文 + 课程 + 提交日期</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">186</td>
+</tr>
+<tr>
+<td>原文 + 课程</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr>
+<td>只要原文相同</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">20</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li><label><input type="checkbox" />输入 200、空文本 7，上表四种口径的数字一致。</label></li>
+<li><label><input type="checkbox" />学号口径下五类：作业负担 52（26.9%）、教学节奏 51（26.4%）、平台工具 44（22.8%）、课程内容 29（15.0%）、其他 17（8.8%）。</label></li>
+<li><label><input type="checkbox" />运行全部质检：输出门拦下，指出报告写「空文本 10 条」而原表是 7 条；并提醒报告的占比分母是 200、本页是 193。</label></li>
+<li><label><input type="checkbox" />注入「教学方法」：过程门拦下「3 条标签不在五类之内」。</label></li>
+<li><label><input type="checkbox" />注入「丢 5 行」：过程门显示 188 + 7 + 0 = 195 ≠ 200。</label></li>
+<li><label><input type="checkbox" />注入「图表手改」：输出门显示作业负担图上与表里差 10。</label></li>
+<li><label><input type="checkbox" />关掉过程门再注入「教学方法」：显示「有错误没被发现」。</label></li>
+<li><label><input type="checkbox" />判断门阈值 0.70 → 37 条转人工；0.80 → 94 条。</label></li>
+<li><label><input type="checkbox" />评教 20 条：输入门拦下，列名是「id、课程、反馈原文」，并查出 1 条含邮箱。</label></li>
+</ul>
+
+</div>
+<div class="footer">雷课 · 第 6 课 · 2026-12 · 本页内容来自第 6 课授课资料包。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

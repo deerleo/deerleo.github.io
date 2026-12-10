@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>任务 4　写一张标签卡，查一次数据泄漏（第五章）</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 写一张标签卡，查一次数据泄漏</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l6.html">课程主页</a><a href="../exercises.html">学员练习</a><a href="../materials.html">教学资料</a><a href="../demos.html">互动演示</a></nav>
+<div class="doc">
+<h1 id="任务-4-写一张标签卡查一次数据泄漏第五章">任务 4　写一张标签卡，查一次数据泄漏（第五章）</h1>
+<h2 id="a-部分为你自己的一个判断任务写标签卡">A 部分：为你自己的一个判断任务写标签卡</h2>
+<p>从你的工作里挑一个<strong>反复出现</strong>的判断任务（例：问卷开放题归类、文献纳入/排除、学生作业问题类型、评审意见归类）。写一张标签卡：</p>
+<table>
+<thead>
+<tr>
+<th>标签</th>
+<th>定义（一句可操作的话）</th>
+<th>正例（至少 2 条）</th>
+<th>边界例（至少 2 条）</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>可以参考 <code>数据/情感标签卡.md</code> 的格式。</p>
+<h2 id="b-部分查两份数据有没有重复">B 部分：查两份数据有没有「重复」</h2>
+<p>用 Excel/WPS 打开下面两份数据，回答问题。<strong>不需要编程</strong>：「数据 → 删除重复项」，只勾 <code>text</code> 这一列。</p>
+<ol type="1">
+<li><code>数据/社交媒体样例-1200条.csv</code>：一共多少行？<code>text</code> 列去重后剩多少种不同的句子？</li>
+<li><code>数据/社交媒体训练数据-1500条.csv</code>：一共多少行？<code>text</code> 去重后剩多少条？</li>
+<li>如果把第 1 份数据<strong>随机</strong>切成 70% 训练、30% 测试，测试集里的句子在训练集里见过的大概有多少？这时候测出 100% 准确率，能说明模型好吗？</li>
+<li>你会怎样切这份数据，才能避免第 3 题的问题？</li>
+</ol>
+<h2 id="验收标准">验收标准</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />A 部分标签卡满足课上四条要求：</label>
+<ul>
+<li>每个标签有一句能操作的定义，没有「比较积极」这类形容词；</li>
+<li>每个标签至少 2 个正例、2 个边界例；</li>
+<li>写了「一条文本同时命中两个标签」怎么办；</li>
+<li>有「待复核 / 无法判断」这一行，写了谁来处理。</li>
+</ul></li>
+<li><label><input type="checkbox" />B 部分第 1、2 题的条数与示例答案一致。</label></li>
+<li><label><input type="checkbox" />第 3 题说出「同一句话同时出现在训练和测试里，等于提前看了答案」。</label></li>
+<li><label><input type="checkbox" />第 4 题提出「按句子（文本）分组切」或等价做法。</label></li>
+</ul>
+
+</div>
+<div class="footer">雷课 · 第 6 课 · 2026-12 · 本页内容来自第 6 课授课资料包。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

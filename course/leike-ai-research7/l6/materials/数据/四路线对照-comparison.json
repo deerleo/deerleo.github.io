@@ -1,0 +1,32 @@
+{
+  "n_test": 192,
+  "n_llm": 30,
+  "rule_full": {
+    "accuracy": 0.7344,
+    "macro_f1": 0.7376
+  },
+  "lr_full": {
+    "accuracy": 0.9531,
+    "macro_f1": 0.9516
+  },
+  "rule_30": {
+    "accuracy": 0.7333,
+    "macro_f1": 0.7286
+  },
+  "lr_30": {
+    "accuracy": 0.8667,
+    "macro_f1": 0.8507
+  },
+  "zero_30": {
+    "accuracy": 0.6667,
+    "macro_f1": 0.6564
+  },
+  "few_30": {
+    "accuracy": 0.7,
+    "macro_f1": 0.6807
+  },
+  "zero_seconds": 108.1,
+  "few_seconds": 133.6,
+  "model": "qwen3:1.7b (Ollama 0.40.11)",
+  "note": "教学模拟数据；LLM 组仅 30 条，用于课堂对照，不作排名"
+}

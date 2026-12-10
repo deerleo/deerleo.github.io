@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D5 显存计算器：你的电脑能跑多大的模型</title>
+<style>
+:root{--red:#FB3C31;--ink:#17181C;--mute:#5C626C;--line:#D9DAE0;--bg:#F4F4F6;--ok:#1F8A4C;--warn:#9A5B00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:21px;margin:4px 0 2px}.sub{color:var(--mute);margin:0 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.card h2{font-size:16.5px;margin:0 0 8px}
+.ctl{display:grid;grid-template-columns:150px 1fr;gap:10px 12px;align-items:center}
+@media (max-width:600px){.ctl{grid-template-columns:1fr}}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:#fff;border-radius:16px;cursor:pointer}
+.seg button.on{background:#17181C;color:#fff;border-color:#17181C}
+input[type=range]{width:100%}
+.big{font-size:30px;font-weight:700}
+.meter{height:26px;background:#EEF0F3;border-radius:6px;position:relative;overflow:hidden;margin:8px 0}
+.meter .w{position:absolute;left:0;top:0;bottom:0;background:#5C626C}
+.meter .r{position:absolute;top:0;bottom:0;background:#A9ADB6}
+.meter .cap{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--red)}
+.legend{font-size:13px;color:var(--mute)}
+.verdict{padding:10px 12px;border-radius:8px;font-weight:600;margin-top:6px}
+.v-ok{background:#EFF8F2;color:var(--ok)}.v-mid{background:#FFF6E5;color:var(--warn)}.v-bad{background:#FFF6F5;color:#B3261E}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left}th{background:#F8F8FA}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:#FFF1EF}
+.small{font-size:13px;color:var(--mute)}
+textarea{width:100%;min-height:190px;font:13.5px/1.5 Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;padding:8px}
+button.act{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--red);background:#fff;color:var(--red);padding:6px 12px}
+footer{font-size:12.5px;color:var(--mute);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>显存计算器</h1>
+<p class="sub">权重大小（GB）≈ 参数量（B）× 每个参数的字节数。拖一下，看你的电脑装不装得下。</p>
+
+<div class="card">
+  <div class="ctl">
+    <b>你的电脑内存</b><div class="seg" id="mem"></div>
+    <b>用途</b><div class="seg" id="mode"></div>
+    <b>参数量</b><div><input type="range" id="p" min="0" max="15" step="1"><div><span id="pv" class="big"></span> <span class="small">（B = 十亿个参数）</span></div></div>
+    <b>精度</b><div class="seg" id="prec"></div>
+    <b id="resLabel">预留内存</b><div><input type="range" id="res" min="0" max="12" step="0.5" value="4"><span id="resv"></span> <span class="small">给上下文缓存、推理程序和操作系统留的内存。这是你自己设的预留量，不是测量值。</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>结果</h2>
+  <div>理论权重：<span class="big" id="wv"></span></div>
+  <div class="meter" id="meter"><div class="w" id="mw"></div><div class="r" id="mr"></div><div class="cap" id="mc"></div></div>
+  <div class="legend">深灰 = 理论权重　浅灰 = 你设的预留　红线 = 你的内存</div>
+  <div class="verdict" id="verdict"></div>
+  <p class="small" id="tier"></p>
+  <div id="trainBox" hidden></div>
+</div>
+
+<div class="card">
+  <h2>真实型号对照：公式 vs 实际</h2>
+  <table><thead><tr><th>型号</th><th>参数量</th><th>按 INT4 公式</th><th>实际大小</th><th>出处</th></tr></thead><tbody id="real"></tbody></table>
+  <p class="small">实际文件通常比公式大：量化文件里还有缩放信息，部分权重用更高精度保存（内容源 P40「实际部署还要加什么」）。公式用来估数量级，不用来精算。</p>
+</div>
+
+<div class="card">
+  <h2>课件 P40 对照表（理论值）</h2>
+  <table><thead><tr><th>精度</th><th>每参数字节</th><th>7B</th><th>14B</th><th>70B</th></tr></thead><tbody id="p40"></tbody></table>
+</div>
+
+<div class="card">
+  <h2>本地运行记录模板（跑过之后照着填）</h2>
+  <textarea id="tpl" readonly>本地模型运行记录
+- 日期：
+- 电脑：（型号 / 内存 GB / 系统）
+- 运行工具与版本：（例：Ollama，运行 ollama --version 查看）
+- 模型名与大小：（运行 ollama list 查看）
+- 量化格式：（例：Q4_K_M，运行 ollama show <模型名> 查看）
+- 命令或接口：
+- 输入样例：（可以用脱敏后的样例）
+- 输出：
+- 用时：（首次加载 / 再次运行）
+- 是否联网：（推理时是否断网仍能运行；是否有外部请求）
+- 备注：</textarea>
+  <button class="act" id="copy">复制模板</button>
+  <span class="small">字段取自内容源 P46「记录要留什么」。</span>
+</div>
+
+<footer>
+数据来源：公式、精度字节数与 7B/14B/70B 理论值取自《第6课 内容源 v2.2》P38、P40；内存档位建议取自 P43；<code>qwen3:1.7b</code> 实际 1.4 GB 为讲师电脑 <code>ollama list</code> 实测（技术核验 2026-12-07 第 4 项）；<code>qwen3.5:9b</code> 9.7B、约 7.6 GB 取自内容源 P43；<code>qwen3.5:4b</code> Q4_K_M 约 2.6 GB 为 Ollama 模型库页面标注（讲师电脑未拉取成功）；AgentJev 0.6B 全参训练峰值约 34 GB 为公开复现口径（内容源 P69、技术核验第 7 项，未在本机重跑）。本页不含样本数据。离线单文件，手机可打开。
+</footer>
+</div>
+
+<script>
+const MEMS = [8,16,24,32,48,64];
+const PARAMS = [0.6,1.7,3,4,7,8,9.7,14,27,32,35,70,72,110,122,235];
+const PREC = {FP16:2, INT8:1, INT4:0.5};
+// 内容源 P43：设备内存 → 建议优先尝试
+const TIER = {8:'0.5B–2B 量化模型（简单分类、短文本）',16:'3B–4B 量化模型（摘要、提取、分类）',24:'4B–8B 量化模型（常规文件处理、基础智能体）',32:'7B–14B，或经验证的高效 MoE（更复杂分析）',48:'更大模型与长上下文（复杂科研任务、部分微调）',64:'更大模型与长上下文（复杂科研任务、部分微调）'};
+const REAL = [
+  {name:'qwen3:1.7b', p:1.7, real:'1.4 GB', src:'讲师电脑 ollama list 实测（2026-12-07）'},
+  {name:'qwen3.5:4b', p:4, real:'约 2.6 GB（Q4_K_M）', src:'Ollama 模型库标注；讲师电脑拉取超时，未实测'},
+  {name:'qwen3.5:9b', p:9.7, real:'约 7.6 GB', src:'内容源 P43（讲师电脑已装并实测运行）'}
+];
+let st = {mem:16, mode:'推理', pi:4, prec:'FP16'};
+const $ = s => document.querySelector(s);
+function seg(el, items, key, fmt){
+  el.innerHTML = items.map(v=>`<button data-v="${v}" class="${st[key]==v?'on':''}">${fmt?fmt(v):v}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{ st[key] = isNaN(+b.dataset.v)? b.dataset.v : +b.dataset.v; render(); });
+}
+const gb = x => (x>=10? x.toFixed(1) : x.toFixed(2)).replace(/\.?0+$/,'') + ' GB';
+function render(){
+  seg($('#mem'), MEMS, 'mem', v=>v+' GB');
+  seg($('#mode'), ['推理','训练'], 'mode');
+  seg($('#prec'), Object.keys(PREC), 'prec', v=>`${v}（${PREC[v]} 字节）`);
+  $('#p').value = st.pi;
+  const P = PARAMS[st.pi], bytes = PREC[st.prec], W = P*bytes, R = +$('#res').value;
+  $('#pv').textContent = P + 'B';
+  $('#resv').textContent = ' ' + R + ' GB';
+  $('#wv').textContent = gb(W);
+  const total = W + (st.mode==='推理'? R : 0);
+  const scale = Math.max(total, st.mem) * 1.08;
+  $('#mw').style.width = (W/scale*100)+'%';
+  $('#mr').style.left = (W/scale*100)+'%'; $('#mr').style.width = (st.mode==='推理'? R/scale*100 : 0)+'%';
+  $('#mc').style.left = `calc(${st.mem/scale*100}% - 1px)`;
+  $('#resLabel').style.opacity = $('#res').style.opacity = st.mode==='推理'? 1 : .35;
+  const v = $('#verdict');
+  if (st.mode==='推理'){
+    if (W + R <= st.mem){ v.className='verdict v-ok'; v.textContent = `装得下：权重 ${gb(W)} + 预留 ${R} GB = ${gb(W+R)} ≤ ${st.mem} GB`; }
+    else if (W <= st.mem){ v.className='verdict v-mid'; v.textContent = `勉强：权重 ${gb(W)} 放得下，但加上预留 ${R} GB 就超过 ${st.mem} GB，跑起来容易卡或崩`; }
+    else { v.className='verdict v-bad'; v.textContent = `装不下：光权重就要 ${gb(W)}，超过 ${st.mem} GB。换更低精度，或换更小的模型`; }
+  } else {
+    v.className='verdict v-bad';
+    v.textContent = `训练要的内存远大于权重 ${gb(W)}：除了权重，还要存梯度、优化器状态和中间结果（内容源 P38：通常是推理的数倍）`;
+  }
+  $('#tier').textContent = `内容源 P43 对 ${st.mem} GB 内存的建议：${TIER[st.mem]}。能跑、够快、够用，比参数最大更重要。`;
+  const tb = $('#trainBox');
+  tb.hidden = st.mode!=='训练';
+  if (st.mode==='训练'){
+    const w06 = 0.6*2;
+    tb.innerHTML = `<table style="margin-top:8px"><tr><th>真实对照：AgentJev（Qwen3-0.6B 骨干）</th><th>数值</th></tr>
+      <tr><td>FP16 理论权重（0.6 × 2）</td><td class="num">${gb(w06)}</td></tr>
+      <tr class="hl"><td>全参训练峰值（公开复现口径：600 步约 49 分钟，DGX Spark 统一内存）</td><td class="num">约 34 GB</td></tr>
+      <tr><td>两者之比</td><td class="num">约 ${(34/w06).toFixed(0)} 倍</td></tr></table>
+      <p class="small">34 GB 是公开复现记录，课程没有在本机重跑（讲师电脑 24 GB 不够）。不同训练设置差别很大，本页不用这个倍数去推算别的模型。个人电脑优先做推理；训练先跑传统机器学习基线，深度模型训练放到有 GPU 的环境（内容源 P38）。</p>`;
+  }
+  $('#real').innerHTML = REAL.map(r=>`<tr><td>${r.name}</td><td>${r.p}B</td><td class="num">${gb(r.p*0.5)}</td><td>${r.real}</td><td class="small">${r.src}</td></tr>`).join('');
+  $('#p40').innerHTML = Object.entries(PREC).map(([k,b])=>`<tr class="${k===st.prec?'hl':''}"><td>${k}</td><td>${b}</td>${[7,14,70].map(x=>`<td class="num">${gb(x*b)}</td>`).join('')}</tr>`).join('');
+}
+$('#p').oninput = ()=>{ st.pi = +$('#p').value; render(); };
+$('#res').oninput = render;
+$('#copy').onclick = ()=>{ const t=$('#tpl'); t.removeAttribute('readonly'); t.select(); document.execCommand('copy'); t.setAttribute('readonly',''); $('#copy').textContent='已复制'; setTimeout(()=>$('#copy').textContent='复制模板',1200); };
+render();
+</script>
+</body>
+</html>

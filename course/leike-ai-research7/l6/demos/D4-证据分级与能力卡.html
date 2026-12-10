@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D4 证据分级与能力卡：从研究一个网页，到做出自己的最小版</title>
+<style>
+:root{--red:#FB3C31;--ink:#17181C;--mute:#5C626C;--line:#D9DAE0;--bg:#F4F4F6;--ok:#1F8A4C;--warn:#9A5B00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:16px}
+h1{font-size:21px;margin:4px 0 2px}.sub{color:var(--mute);margin:0 0 12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{flex:1;min-width:150px;font:inherit;padding:9px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--mute)}
+.tabs button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.card h2{font-size:16.5px;margin:0 0 8px}
+.small{font-size:13px;color:var(--mute)}
+.req{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.req span{background:#F1F2F5;border-radius:6px;padding:3px 9px;font-size:13.5px}
+.claim{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:8px 0}
+.claim .t{font-weight:600}
+.claim .ev{font-size:13.5px;color:var(--mute);margin:2px 0 6px}
+.lv button{font:inherit;font-size:14px;padding:4px 12px;margin:2px 4px 2px 0;border-radius:16px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.lv button.sel{background:#17181C;color:#fff;border-color:#17181C}
+.claim.right{border-color:var(--ok);background:#F3FAF5}.claim.wrong{border-color:var(--red);background:#FFF6F5}
+.fb{font-size:13.5px;margin-top:6px}
+button.act{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--red);background:#fff;color:var(--red);padding:7px 14px;margin:4px 6px 4px 0}
+button.act.primary{background:var(--red);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{background:#F8F8FA;width:118px}
+.tag{display:inline-block;font-size:12px;padding:0 7px;border-radius:10px;margin-right:4px}
+.t-obs{background:#E3F4EA;color:var(--ok)}.t-der{background:#E6EEFB;color:#2457A6}.t-inf{background:#FFF1D6;color:var(--warn)}.t-unk{background:#EEF0F3;color:var(--mute)}
+.alert{background:#FFF6F5;border-left:5px solid var(--red);padding:8px 10px;border-radius:6px;font-size:14px;margin:8px 0}
+/* 最小应用 */
+.stage{text-align:center}
+.scene{position:relative;height:330px;overflow:hidden;border-radius:8px;background:linear-gradient(#EEF2F8,#FBFBFC 70%,#E8E9EC 70%,#E8E9EC)}
+.rocket{width:80px;height:200px;position:absolute;left:calc(50% - 40px);bottom:8px;transition:transform .7s}
+.rbody{width:40px;height:150px;background:#E8E9EC;border:2px solid #5C626C;margin:0 auto;border-radius:20px 20px 4px 4px;position:relative}
+.booster{position:absolute;bottom:0;width:14px;height:60px;background:#D3D5DA;border:2px solid #5C626C;border-radius:8px 8px 2px 2px;transition:all .6s}
+.booster.l{left:-18px}.booster.r{right:-18px}
+.flame{width:24px;height:36px;background:var(--red);margin:0 auto;border-radius:0 0 50% 50%;opacity:0;transition:.3s}
+.rocket.s1{transform:translateY(-50px)}.rocket.s1 .flame,.rocket.s2 .flame{opacity:1}
+.rocket.s2{transform:translateY(-95px)}.rocket.s2 .booster{opacity:0;transform:translateY(60px)}
+.rocket.s3{transform:translate(70px,-120px) rotate(60deg)}.rocket.s3 .booster{opacity:0}.rocket.s3 .flame{opacity:.4}
+.btns button{font:inherit;padding:9px 16px;margin:4px;border:1px solid var(--red);background:#fff;color:var(--red);cursor:pointer;border-radius:8px}
+.btns button:disabled{border-color:var(--line);color:#9A9DA5;cursor:not-allowed}
+#desc{font-size:17px;margin:10px 0;min-height:28px}
+.checks li{list-style:none;margin:3px 0}.checks{padding-left:0}
+.checks li.ok::before{content:"✔ ";color:var(--ok);font-weight:700}.checks li.no::before{content:"○ ";color:var(--mute)}
+footer{font-size:12.5px;color:var(--mute);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>证据分级与能力卡</h1>
+<p class="sub">研究对象：lu.wiki/edulab/rocket/（神舟发射与返回 3D 教学页）。先分证据 → 再写能力卡 → 最后做出一个最小版。</p>
+<div class="tabs">
+  <button class="on" data-tab="t1">① 给结论分档</button>
+  <button data-tab="t2">② 能力卡</button>
+  <button data-tab="t3">③ 最小应用</button>
+</div>
+
+<section id="t1">
+  <div class="card">
+    <h2>实测证据（2026-12-07，浏览器自动化实测）</h2>
+    <div class="req"><span>请求 32 个</span><span>网页 1</span><span>样式 3</span><span>脚本 17</span><span>图片 11</span><span>外部请求 0</span><span>主脚本 2,526,575 字节（混淆）</span><span>WebGL 2.0</span><span>章节 13 个</span></div>
+    <p class="small">四档：<span class="tag t-obs">观察</span>直接看到的　<span class="tag t-der">推导</span>从看到的算出来的　<span class="tag t-inf">推断</span>合理但没证实　<span class="tag t-unk">未知</span>现在查不到</p>
+  </div>
+  <div class="card">
+    <h2>下面 7 条结论，各属于哪一档？</h2>
+    <div id="claims"></div>
+    <button class="act primary" id="check">对答案</button>
+    <button class="act" id="clear">清空重来</button>
+    <span id="score" style="font-weight:600"></span>
+  </div>
+</section>
+
+<section id="t2" hidden>
+  <div class="card">
+    <h2>研究结论怎样进入能力卡</h2>
+    <p class="small">按你在 ① 里分的档自动分流：观察、推导 → 可以直接写进「技术实现」；推断 → 写成「开发时验证」；未知 → 不写死，「留接口或做实验」。改 ① 里的分档，这里立刻跟着变。</p>
+    <div id="flow"></div>
+  </div>
+  <div class="card">
+    <h2>能力卡：三阶段火箭演示（最小版）</h2>
+    <table id="capcard"></table>
+  </div>
+</section>
+
+<section id="t3" hidden>
+  <div class="card stage">
+    <h2>三阶段火箭演示（按能力卡做出来的最小版）</h2>
+    <div class="scene"><div class="rocket" id="rk"><div class="rbody"><div class="booster l"></div><div class="booster r"></div></div><div class="flame"></div></div></div>
+    <div class="btns"><button data-n="1">1 点火起飞</button><button data-n="2">2 助推分离</button><button data-n="3">3 进入轨道</button></div>
+    <div id="desc">当前阶段：待命。按顺序点击三个阶段。</div>
+    <button class="act" id="again">重来（等同刷新）</button>
+  </div>
+  <div class="card">
+    <h2>验收（能力卡最后一格，自动打勾）</h2>
+    <ul class="checks" id="acc"></ul>
+  </div>
+</section>
+
+<footer>
+数据来源（课程包 <code>input/04-实操案例/</code> 与技术核验记录，原样引用）：<br>
+· 7 条结论、分档与依据：<code>02-火箭页研究/证据表.md</code>（7 行，2026-12-07 实测）。<br>
+· 请求构成、主脚本大小、WebGL、章节数：<code>02-内容源/技术核验-20261207.md</code> 第 2 项（Playwright Chromium 实测）。<br>
+· 能力卡八格：<code>02-火箭页研究/能力卡.md</code>（9 行）；最小应用的规则与 <code>02-火箭页研究/done/最小火箭演示.html</code> 相同（三阶段、不许跳级、刷新可重来），本页重写了画面。<br>
+研究对象为讲师自有站点，授权清楚。他人站点先取得授权；涉及登录、个人信息的系统不研究。离线单文件，手机可打开。
+</footer>
+</div>
+
+<script>
+// 7 条结论：原样取自 02-火箭页研究/证据表.md
+const CLAIMS = [
+  {t:'页面为纯前端单页，无业务接口', ev:'32 个请求全部同源，无 XHR/Fetch 业务请求', ans:'观察'},
+  {t:'使用 three.js 与后处理模块', ev:'importmap + 17 个脚本请求', ans:'观察'},
+  {t:'WebGL 2.0 可用', ev:'浏览器上下文返回 WebGL 2.0', ans:'观察'},
+  {t:'主脚本约 2.53 MB，代码混淆', ev:'文件大小与代码形态', ans:'观察'},
+  {t:'项目采用模块化打包', ev:'17 个脚本、three.js addons 分模块加载', ans:'推导'},
+  {t:'章节切换可能由统一状态管理', ev:'场景、遥测、知识点同步变化', ans:'推断'},
+  {t:'物理积分步长与阻尼系数', ev:'混淆代码中未读到，运行观察不足', ans:'未知'}
+];
+const LV = ['观察','推导','推断','未知'];
+const CLS = {'观察':'t-obs','推导':'t-der','推断':'t-inf','未知':'t-unk'};
+const pick = new Array(CLAIMS.length).fill(null);
+let checked = false;
+const $ = s => document.querySelector(s);
+
+function renderClaims(){
+  $('#claims').innerHTML = CLAIMS.map((c,i)=>{
+    const st = checked && pick[i] ? (pick[i]===c.ans?'right':'wrong') : '';
+    const fb = checked ? (pick[i]? (pick[i]===c.ans? `✔ 实测证据表也是「${c.ans}」` : `✘ 实测证据表是「${c.ans}」。${hint(c.ans)}`) : `（未选）证据表是「${c.ans}」`) : '';
+    return `<div class="claim ${st}"><div class="t">${i+1}. ${c.t}</div><div class="ev">依据：${c.ev}</div>
+      <div class="lv">${LV.map(l=>`<button data-i="${i}" data-l="${l}" class="${pick[i]===l?'sel':''}">${l}</button>`).join('')}</div>
+      ${fb?`<div class="fb">${fb}</div>`:''}</div>`;
+  }).join('');
+  document.querySelectorAll('.lv button').forEach(b=>b.onclick=()=>{ pick[+b.dataset.i]=b.dataset.l; renderAll(); });
+}
+function hint(a){ return {
+  '观察':'依据是直接看到的东西，不需要再推。',
+  '推导':'它不是直接看到的，而是从看到的现象算出来、推出来的。',
+  '推断':'看到的只是「同时变化」，背后的机制没被证实，要写「可能」。',
+  '未知':'现有证据读不到，就写未知，不用常识补。'}[a]; }
+function renderScore(){
+  if (!checked){ $('#score').textContent=''; return; }
+  const n = pick.filter((p,i)=>p===CLAIMS[i].ans).length;
+  $('#score').textContent = `与实测证据表一致：${n} / ${CLAIMS.length}`;
+}
+function renderFlow(){
+  const groups = {direct:[], verify:[], open:[], none:[]};
+  CLAIMS.forEach((c,i)=>{ const p=pick[i]; if(!p) groups.none.push(i); else if(p==='观察'||p==='推导') groups.direct.push(i); else if(p==='推断') groups.verify.push(i); else groups.open.push(i); });
+  const li = arr => arr.length? arr.map(i=>`<li><span class="tag ${CLS[pick[i]]||''}">${pick[i]||'未选'}</span>${CLAIMS[i].t}</li>`).join('') : '<li class="small">（暂无）</li>';
+  let warn = '';
+  const risky = CLAIMS.map((c,i)=>i).filter(i=>pick[i] && (pick[i]==='观察'||pick[i]==='推导') && (CLAIMS[i].ans==='推断'||CLAIMS[i].ans==='未知'));
+  if (risky.length) warn = `<div class="alert">注意：${risky.map(i=>`「${CLAIMS[i].t}」`).join('、')} 在实测证据表里是「${risky.map(i=>CLAIMS[i].ans).join('、')}」，你把它当成了能直接用的结论——这等于把猜测写死进了开发输入。</div>`;
+  $('#flow').innerHTML = `${warn}<table>
+    <tr><th>直接写进技术实现</th><td><ul style="margin:0;padding-left:18px">${li(groups.direct)}</ul></td></tr>
+    <tr><th>写成「开发时验证」</th><td><ul style="margin:0;padding-left:18px">${li(groups.verify)}</ul></td></tr>
+    <tr><th>不写死，留接口或做实验</th><td><ul style="margin:0;padding-left:18px">${li(groups.open)}</ul></td></tr>
+    ${groups.none.length?`<tr><th>还没分档</th><td><ul style="margin:0;padding-left:18px">${li(groups.none)}</ul></td></tr>`:''}
+  </table>`;
+}
+// 能力卡：原样取自 02-火箭页研究/能力卡.md
+const CARD = [
+  ['教学目标','理解发射、分离、入轨三个阶段及状态转换。'],
+  ['使用者','教师、学生。'],
+  ['输入','三个阶段按钮。'],
+  ['核心规则','状态只能按 1→2→3 推进，不允许跳级；刷新回到初始。'],
+  ['数据与素材','简化箭体、三张阶段说明卡。'],
+  ['技术实现','HTML + CSS + JavaScript，无后端。'],
+  ['输出','场景变化 + 阶段说明。'],
+  ['验收','三次点击走完三阶段；跳级被阻止；刷新可重来。']
+];
+function renderCard(){
+  const unk = CLAIMS.map((c,i)=>i).filter(i=>pick[i]==='未知').map(i=>CLAIMS[i].t);
+  const inf = CLAIMS.map((c,i)=>i).filter(i=>pick[i]==='推断').map(i=>CLAIMS[i].t);
+  $('#capcard').innerHTML = CARD.map(([k,v])=>{
+    let extra='';
+    if (k==='核心规则' && inf.length) extra = `<div class="small">开发时验证：${inf.join('；')}</div>`;
+    if (k==='数据与素材' && unk.length) extra = `<div class="small">不写死、留参数：${unk.join('；')}</div>`;
+    return `<tr><th>${k}</th><td>${v}${extra}</td></tr>`;
+  }).join('');
+}
+function renderAll(){ renderClaims(); renderScore(); renderFlow(); renderCard(); }
+$('#check').onclick = ()=>{ checked=true; renderAll(); };
+$('#clear').onclick = ()=>{ pick.fill(null); checked=false; renderAll(); };
+
+// 最小应用：规则同 done/最小火箭演示.html
+const D = ['待命。按顺序点击三个阶段。','点火起飞：火箭离开发射台，速度与高度上升。','助推分离：助推器耗尽分离，箭体变轻。','进入轨道：到达预定轨道，演示结束。'];
+let s = 0; const acc = {done:false, blocked:false, reset:false};
+function go(n){
+  if (n !== s+1){ $('#desc').textContent = '不能跳级：请先完成第 '+(s+1)+' 阶段。'; acc.blocked = true; renderAcc(); return; }
+  s = n; $('#rk').className = 'rocket s'+s; $('#desc').textContent = D[s];
+  document.querySelectorAll('.btns button').forEach((b,i)=>b.disabled = i < s);
+  if (s===3) acc.done = true; renderAcc();
+}
+function restart(){ if (s>0) acc.reset = true; s=0; $('#rk').className='rocket'; $('#desc').textContent='当前阶段：'+D[0]; document.querySelectorAll('.btns button').forEach(b=>b.disabled=false); renderAcc(); }
+function renderAcc(){
+  $('#acc').innerHTML = [['done','三次点击走完三阶段'],['blocked','跳级被阻止（试着先点第 3 个）'],['reset','走过之后能重来']].map(([k,t])=>`<li class="${acc[k]?'ok':'no'}">${t}</li>`).join('');
+}
+document.querySelectorAll('.btns button').forEach(b=>b.onclick=()=>go(+b.dataset.n));
+$('#again').onclick = restart;
+
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on', x===b));
+  ['t1','t2','t3'].forEach(id=>document.getElementById(id).hidden = id!==b.dataset.tab);
+});
+renderAll(); renderAcc();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>D4 证据分级与能力卡｜照着做</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 证据分级与能力卡</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l6.html">课程主页</a><a href="../materials.html">教学资料</a><a href="../demos.html">互动演示</a><a href="../exercises.html">学员练习</a></nav>
+<div class="doc">
+<h1 id="d4-证据分级与能力卡照着做">D4 证据分级与能力卡｜照着做</h1>
+<p><strong>这个演示教什么</strong>：研究一个软件时，把结论分成「观察、推导、推断、未知」四档；能直接用的写进能力卡，猜的标「开发时验证」，查不到的「留接口」；然后只做一个最小版。（第三章）</p>
+<h2 id="一操作流程研究你自己选的一个网页">一、操作流程（研究你自己选的一个网页）</h2>
+<ol type="1">
+<li><strong>先当一回用户</strong>：把网页完整用一遍，记下「做了什么操作 → 看到什么变化」。</li>
+<li><strong>F12 看四个面板</strong>：Elements（页面由几块组成）→ Network（刷新一次，数请求、看有没有外部地址和接口）→ Sources（加载了哪些脚本、代码能不能读）→ Console（操作时有没有报错）。</li>
+<li><strong>写证据表</strong>：每条结论一行，后面写档位和依据。格式见 <code>数据/火箭页-证据表.md</code>。</li>
+<li><strong>写能力卡</strong>：八格（教学目标、使用者、输入、核心规则、数据与素材、技术实现、输出、验收），格式见 <code>数据/火箭页-能力卡.md</code>。</li>
+<li><strong>只做最小版</strong>：交给 AI 编程工具做。</li>
+</ol>
+<h2 id="二提示词">二、提示词</h2>
+<p><strong>让 AI 帮你给结论分档</strong>（把你的观察记录一起贴给它）：</p>
+<pre class="text"><code>下面是我研究一个网页时记下的观察。请帮我整理成证据表，每条结论单独一行，三列：结论｜档位｜依据。
+档位只能是四种：观察（直接看到的）、推导（从看到的东西算出来的）、推断（合理但没证实，必须写「可能……，因为看到了……」）、未知（现有证据查不到，写「要确认需要……」）。
+不要补充我没写到的信息；拿不准的一律归「推断」或「未知」，不要归「观察」。</code></pre>
+<p><strong>让 AI 按能力卡做最小版</strong>（把你的能力卡贴给它）：</p>
+<pre class="text"><code>请按下面这张能力卡做一个单文件 HTML（不引用外部链接，手机能看）。只实现「核心规则」和「验收」里写到的功能，其他都不要做。
+页面下方放一个验收清单，用户每完成一项就自动打勾。
+[在这里粘贴你的能力卡]</code></pre>
+<h2 id="三复现步骤用课程包里的火箭页材料先练一遍">三、复现步骤（用课程包里的火箭页材料先练一遍）</h2>
+<ol type="1">
+<li>打开 <code>../互动演示/D4-证据分级与能力卡.html</code>，在第 ① 页签把 7 条结论分完档，点「对答案」。</li>
+<li>第 ② 页签看你的分档怎样进入能力卡。</li>
+<li>把 <code>数据/火箭页-能力卡.md</code> 的内容和上面第二段提示词交给 AI，做出你自己的三阶段火箭页，和 <code>数据/最小火箭演示.html</code> 对比。</li>
+</ol>
+<h2 id="四验收点">四、验收点</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />火箭页 7 条：与实测证据表一致 7/7（观察 4 条、推导 1 条、推断 1 条、未知 1 条）。</label></li>
+<li><label><input type="checkbox" />你自己的证据表：四个档位都有；每条「推断」写了「可能……因为……」；每条「未知」写了要怎么查。</label></li>
+<li><label><input type="checkbox" />能力卡八格都填了，「验收」一格写的是能点出来、看得见的标准（例如「三次点击走完三阶段」）。</label></li>
+<li><label><input type="checkbox" />最小版能通过你自己写的验收：火箭页的例子是「先点第 3 个按钮被拦下」「按 1→2→3 走完」「能重来」。</label></li>
+<li><label><input type="checkbox" />没有研究需要登录、含个人信息的系统；研究别人的网站先取得授权。</label></li>
+</ul>
+
+</div>
+<div class="footer">雷课 · 第 6 课 · 2026-12 · 本页内容来自第 6 课授课资料包。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

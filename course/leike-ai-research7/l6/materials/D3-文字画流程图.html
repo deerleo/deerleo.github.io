@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>D3 文字画流程图｜照着做</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 文字画流程图</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l6.html">课程主页</a><a href="../materials.html">教学资料</a><a href="../demos.html">互动演示</a><a href="../exercises.html">学员练习</a></nav>
+<div class="doc">
+<h1 id="d3-文字画流程图照着做">D3 文字画流程图｜照着做</h1>
+<p><strong>这个演示教什么</strong>：用几行文字（Mermaid 写法）写出流程，图跟着文字变；一张有用的流程图要能回答「下一步是谁、输入从哪来、失败往哪走、什么时候停」。（第二章）</p>
+<h2 id="一最快的做法不用做网页直接用-mermaid-live-editor">一、最快的做法：不用做网页，直接用 Mermaid Live Editor</h2>
+<ol type="1">
+<li>浏览器打开 mermaid.live。</li>
+<li>把左边原有内容删掉，粘贴下面这段（课件 s20 同款）：</li>
+</ol>
+<pre class="text"><code>flowchart TD
+  A[读取 feedback.csv] --&gt; B{字段是否完整}
+  B -- 否 --&gt; X[写入异常表]
+  B -- 是 --&gt; C[清洗与去重]
+  C --&gt; D[按五类标签分类]
+  D --&gt; E{低置信条目?}
+  E -- 是 --&gt; F[转人工复核]
+  E -- 否 --&gt; G[统计与图表]
+  F --&gt; G
+  G --&gt; H[生成报告]</code></pre>
+<ol start="3" type="1">
+<li>右边出现流程图。改一个方框里的字，图立刻变。</li>
+<li>把这段文字存成 <code>workflow.md</code>（用三个反引号加 mermaid 包起来），放进你的项目文件夹，让 AI 每次干活前先读它。</li>
+</ol>
+<h2 id="二想要课上那个自动检查让-ai-帮你检查流程图">二、想要课上那个「自动检查」：让 AI 帮你检查流程图</h2>
+<p>把你写好的流程文字交给任意 AI 对话工具，加这段话：</p>
+<pre class="text"><code>下面是一段 Mermaid 流程图。请逐条检查并用「通过 / 不通过」回答，不通过的写出是哪个节点：
+1. 每个菱形判断节点是否至少有两条出口，并且每条出口都写了条件（是/否等）。
+2. 是否只有一个起点（没有箭头指向它的节点）。
+3. 是否有处理失败的去处（异常、人工、退回之类的节点），并且是从判断节点连过去的。
+4. 是否有终点（没有箭头出去的节点）。
+5. 如果有箭头往回指（循环），是否写了重试次数上限。</code></pre>
+<h2 id="三复现步骤用课上的离线页面也可以">三、复现步骤（用课上的离线页面也可以）</h2>
+<ol type="1">
+<li>打开 <code>../互动演示/D3-文字画流程图.html</code>（离线可用），或者用 mermaid.live。</li>
+<li>先粘贴上面的示例，确认能画出来。</li>
+<li>删掉 <code>E -- 是 --&gt; F[转人工复核]</code> 这一行，看图和检查有什么变化。</li>
+<li>把示例改成你自己的一个任务（例如「批改作业」「整理访谈记录」），至少包含一个判断、一个异常去处、一个终点。</li>
+</ol>
+<h2 id="四验收点">四、验收点</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />示例能画出来，有 2 个菱形判断、2 个终点（写入异常表、生成报告）。</label></li>
+<li><label><input type="checkbox" />删掉「转人工复核」那一行后，「低置信条目?」只剩一条出口——检查结果应该指出这个问题。</label></li>
+<li><label><input type="checkbox" />你自己的流程图：每个判断都有「是 / 否」两条出口；有异常去处；有终点。</label></li>
+<li><label><input type="checkbox" />如果你的流程里有「不合格就重做」的循环，写了「最多重试 N 次」，并且有「超过次数就转人工」的出口。</label></li>
+<li><label><input type="checkbox" />把流程文字发给别人，对方不问你也能说出「失败了往哪走」。</label></li>
+</ul>
+
+</div>
+<div class="footer">雷课 · 第 6 课 · 2026-12 · 本页内容来自第 6 课授课资料包。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

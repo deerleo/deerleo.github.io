@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>三阶段火箭演示</title>
+<style>body{font-family:"PingFang SC",sans-serif;background:#F4F4F6;margin:0;padding:40px;color:#17181C}
+.stage{max-width:900px;margin:0 auto;background:#fff;border:1px solid #D9DAE0;padding:30px}
+.rocket{width:80px;height:260px;margin:20px auto;position:relative;transition:.6s}
+.body{width:40px;height:180px;background:#E8E9EC;border:2px solid #5C626C;margin:0 auto;border-radius:20px 20px 4px 4px}
+.flame{width:24px;height:40px;background:#FB3C31;margin:0 auto;border-radius:0 0 50% 50%;opacity:0;transition:.3s}
+.rocket.launch{transform:translateY(-80px)}.rocket.launch .flame{opacity:1}
+.btns{display:flex;gap:10px;justify-content:center}.btns button{font:inherit;padding:10px 18px;border:1px solid #FB3C31;background:#fff;color:#FB3C31;cursor:pointer}
+.btns button:disabled{border-color:#D9DAE0;color:#9A9DA5;cursor:not-allowed}
+#desc{margin-top:20px;font-size:18px;line-height:1.7}</style></head><body>
+<div class="stage"><h1>三阶段火箭演示</h1><div class="rocket" id="rk"><div class="body"></div><div class="flame"></div></div>
+<div class="btns"><button onclick="go(1)">1 点火起飞</button><button onclick="go(2)">2 助推分离</button><button onclick="go(3)">3 进入轨道</button></div>
+<div id="desc">当前阶段：待命。按顺序点击三个阶段。</div></div>
+<script>let s=0;const d=['待命。按顺序点击三个阶段。','点火起飞：火箭离开发射台，速度与高度上升。','助推分离：助推器耗尽分离，箭体变轻。','进入轨道：到达预定轨道，演示结束。'];
+function go(n){if(n!==s+1){document.getElementById('desc').textContent='不能跳级：请先完成第 '+(s+1)+' 阶段。';return}s=n;document.getElementById('rk').classList.toggle('launch',s>0);document.getElementById('desc').textContent=d[s];document.querySelectorAll('button').forEach((b,i)=>b.disabled=i<s)}</script></body></html>

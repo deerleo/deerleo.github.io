@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>任务 1　给反馈分析写口径和质检清单（第二章）</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 给反馈分析写口径和质检清单</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l6.html">课程主页</a><a href="../exercises.html">学员练习</a><a href="../materials.html">教学资料</a><a href="../demos.html">互动演示</a></nav>
+<div class="doc">
+<h1 id="任务-1-给反馈分析写口径和质检清单第二章">任务 1　给反馈分析写口径和质检清单（第二章）</h1>
+<h2 id="为什么做">为什么做</h2>
+<p>课上看到：同一句「去掉重复记录」，可以删 0 条，也可以删 173 条。口径只放在对话里，下次就会变。这个任务让你把口径写成文件，再用它让 AI 跑两次，看结果稳不稳。</p>
+<h2 id="用到的数据">用到的数据</h2>
+<p><code>数据/课程反馈-200条.csv</code>、<code>数据/分类规则.md</code>、<code>数据/预置分析报告.md</code></p>
+<h2 id="你要交的三样东西">你要交的三样东西</h2>
+<ol type="1">
+<li><strong><code>统计口径.md</code></strong>：不超过一页，至少写清下面五件事——
+<ul>
+<li>「重复」按哪几列判断；</li>
+<li>空文本怎么处理；</li>
+<li>占比的分母算不算异常行；</li>
+<li>标签只能取哪几类，拿不准时归到哪；</li>
+<li>百分比保留几位小数。</li>
+</ul></li>
+<li><strong><code>质检清单.md</code></strong>：至少 5 项，每项三列——检查标准、谁来查（脚本 / AI / 人工）、不合格怎么办。</li>
+<li><strong>两次运行对比表</strong>：用同一个 AI 工具开<strong>两个全新的会话</strong>，每次都把 CSV、<code>分类规则.md</code> 和你的 <code>统计口径.md</code> 一起交给它，让它输出「各类条数与占比 + 数量核对」。把两次结果并排填进下表。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>第一次</th>
+<th>第二次</th>
+<th>一样吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入总条数</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>空文本</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>删掉的重复</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>有效反馈</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>作业负担</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>教学节奏</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>平台工具</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>课程内容</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>其他</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="操作提示不用编程">操作提示（不用编程）</h2>
+<ul>
+<li><p>想先自己核一下「重复」的条数：用 Excel/WPS 打开 CSV →「数据」→「删除重复项」，勾选你口径里写的那几列，看它说删了几行。先把空文本那几行筛掉再做。</p></li>
+<li><p>给 AI 的话可以这样写（照抄改改就行）：</p>
+<blockquote>
+<p>你是课程反馈分析助手。请严格按附件《统计口径.md》和《分类规则.md》处理附件 CSV：先按口径剔除空文本和重复，再把每条反馈分到五类之一，最后输出：① 输入总条数、空文本条数、删掉的重复条数、有效条数；② 五类各自的条数和占比（分母按口径）；③ 数量核对：有效 + 空文本 + 重复 是否等于输入总数。只输出表格，不要写建议。</p>
+</blockquote></li>
+</ul>
+<h2 id="验收标准自己逐条打勾">验收标准（自己逐条打勾）</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>数字对得上</strong>：按你写的「重复」口径，下面四个数要和你自己在 Excel 里核出来的一致：输入总数、空文本、重复、有效。（不同口径的参考值见示例答案。）</label></li>
+<li><label><input type="checkbox" /><strong>数量守恒</strong>：有效 + 空文本 + 重复 = 200。</label></li>
+<li><label><input type="checkbox" /><strong>两次一致</strong>：两个新会话的五类条数完全相同。不一致就回去改口径文件，直到一致。</label></li>
+<li><label><input type="checkbox" /><strong>清单可执行</strong>：5 项里至少 3 项的「谁来查」是脚本或表格公式（不是「让 AI 看一下」）。</label></li>
+<li><label><input type="checkbox" /><strong>找出预置报告里的两处问题</strong>：打开 <code>数据/预置分析报告.md</code>，对照原始表，写出它哪两处和原始数据或它自己前后对不上。</label></li>
+</ul>
+<h2 id="进阶可选">进阶（可选）</h2>
+<p>把你的口径文件和质检清单，改写成一个 <code>SKILL.md</code>：写清「什么时候用、输入什么、输出什么、按什么步骤、什么情况下停下来转人工」。</p>
+
+</div>
+<div class="footer">雷课 · 第 6 课 · 2026-12 · 本页内容来自第 6 课授课资料包。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

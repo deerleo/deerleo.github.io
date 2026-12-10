@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D1 问题归因诊断：AI 又做错了，先别换模型</title>
+<style>
+:root{--red:#FB3C31;--ink:#17181C;--mute:#5C626C;--line:#D9DAE0;--bg:#F4F4F6;--ok:#1F8A4C;--warn:#C77700}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:18px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--mute);margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 10px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.steps span{flex:1;min-width:120px;text-align:center;padding:6px 4px;border-radius:6px;background:#EEF0F3;color:var(--mute);font-size:14px}
+.steps span.on{background:var(--red);color:#fff}
+.steps span.done{background:#FFE3E1;color:var(--ink)}
+.q{font-size:18px;font-weight:600;margin:6px 0}
+.hint{color:var(--mute);font-size:14px;margin:0 0 10px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--red);background:#fff;color:var(--red);padding:8px 16px;margin:4px 6px 4px 0}
+button.primary{background:var(--red);color:#fff}
+button.ghost{border-color:var(--line);color:var(--mute)}
+.result{border-left:5px solid var(--red);background:#FFF6F5;padding:12px 14px;border-radius:6px;margin-top:10px}
+.result b.big{font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.sym{border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer;background:#fff;text-align:left;color:var(--ink);margin:0}
+.sym:hover,.sym.sel{border-color:var(--red);background:#FFF6F5}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{background:#F8F8FA}
+tr.hl td{background:#FFE9E7;font-weight:600}
+.trail{font-size:14px;color:var(--mute);margin-top:8px}
+footer{font-size:12.5px;color:var(--mute);line-height:1.6}
+@media (max-width:600px){h1{font-size:19px}.q{font-size:16px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>AI 又做错了？先别换模型</h1>
+<p class="sub">按四步排查，找到该动的那一层。每一步只回答「是 / 否」。</p>
+
+<div class="card">
+  <h2>① 四步排查（按顺序）</h2>
+  <div class="steps" id="steps"></div>
+  <div id="stage"></div>
+  <div class="trail" id="trail"></div>
+</div>
+
+<div class="card">
+  <h2>② 不在排查顺序里的三类：直接对号</h2>
+  <p class="hint">这三类不用排查，一眼就能认出来。点一下，看下表高亮。</p>
+  <div class="grid" id="direct"></div>
+</div>
+
+<div class="card">
+  <h2>③ 七类问题对照表</h2>
+  <table id="tbl"><thead><tr><th>问题类型</th><th>典型表现</th><th>优先动的部件</th><th>工程方法</th><th>第六讲位置</th></tr></thead><tbody></tbody></table>
+</div>
+
+<footer>
+内容来源：《第6课 内容源 v2.2》P04「问题归因：先判断该动哪一层」（七类问题表、归因顺序四步）与 P05「五种工程方法」。本页不含任何样本数据，只把这两页的判断规则做成可点击的流程。规模：7 类问题、4 步排查。<br>
+离线单文件，可在手机浏览器打开。
+</footer>
+</div>
+
+<script>
+// 七类问题：来自内容源 P04 表格；「工程方法」列按 P05 的分工对应
+const TYPES = {
+  knowledge:{name:'知识不足',show:'术语解释错、找不到最新资料、引不出原文',part:'知识库、检索、联网',method:'上下文工程（知识库/检索）',where:'第二、三章'},
+  context:{name:'上下文不足',show:'忘记前面定过的规则，越做越偏',part:'上下文工程',method:'上下文工程',where:'第二章'},
+  flow:{name:'流程不稳定',show:'跳步、漏检查、做完不验证',part:'工作流、质检门控',method:'驾驭工程 + 循环工程',where:'第二章'},
+  tool:{name:'工具能力不足',show:'读不了文件、连不上系统、算不对',part:'脚本、API、MCP',method:'驾驭工程（工具路由）',where:'第二、七章'},
+  judge:{name:'专业判断不足',show:'同一批数据今天判 A、明天判 B',part:'标签体系、专用模型',method:'模型工程',where:'第五、六章'},
+  privacy:{name:'数据不能出门',show:'原始材料不敢上传云端',part:'本地模型、私有部署',method:'模型工程（本地部署）',where:'第四章'},
+  dev:{name:'开发经验不足',show:'不知道成熟软件怎么实现',part:'软件研究、REA',method:'软件研究（REA）',where:'第三章'}
+};
+// 归因顺序：来自内容源 P04「归因顺序」1–4
+const STEPS = [
+  {q:'问它一个原文里有的事实，它能引对吗？', hint:'例：把课程大纲贴给它，问「第三周讲什么」。', yes:1, no:'knowledge', label:'查知识'},
+  {q:'把规则重新贴一遍，结果是不是立刻变稳了？', hint:'例：把分类标准重新贴进对话，再分同一批反馈。', yes:'context', no:2, label:'查上下文'},
+  {q:'换一批同类数据，它还会漏步骤吗？', hint:'例：换另一个班的反馈，看它是否又跳过了清洗或复核。', yes:'flow', no:3, label:'查流程'},
+  {q:'以上都排除了：同一批数据，前后两次判得不一样吗？', hint:'这时才轮到比较模型、写标签卡、考虑专用判断模型。', yes:'judge', no:'none', label:'最后才看模型'}
+];
+let cur=0, trail=[];
+const $=s=>document.querySelector(s);
+function renderSteps(){
+  $('#steps').innerHTML = STEPS.map((s,i)=>`<span class="${i===cur?'on':(i<cur?'done':'')}">第${i+1}步 ${s.label}</span>`).join('');
+}
+function renderTable(hl){
+  $('#tbl tbody').innerHTML = Object.entries(TYPES).map(([k,t])=>`<tr class="${k===hl?'hl':''}"><td>${t.name}</td><td>${t.show}</td><td>${t.part}</td><td>${t.method}</td><td>${t.where}</td></tr>`).join('');
+}
+function ask(){
+  renderSteps();
+  const s=STEPS[cur];
+  $('#stage').innerHTML = `<p class="q">${s.q}</p><p class="hint">${s.hint}</p>
+   <button class="primary" id="by">是</button><button class="primary" id="bn">否</button>`;
+  $('#by').onclick=()=>go(true); $('#bn').onclick=()=>go(false);
+  $('#trail').textContent = trail.length? '已回答：'+trail.join(' → ') : '';
+}
+function go(ans){
+  const s=STEPS[cur]; trail.push(`第${cur+1}步「${ans?'是':'否'}」`);
+  const nxt = ans? s.yes : s.no;
+  if(typeof nxt==='number'){cur=nxt; ask(); return;}
+  showResult(nxt);
+}
+function showResult(k){
+  renderSteps();
+  if(k==='none'){
+    $('#stage').innerHTML = `<div class="result"><b class="big">四步都没问题</b><br>结果稳定、步骤不漏、知识也对。先别动它；如果仍觉得「不够好」，把「好」写成可检查的标准（见第二章质检清单）。</div>
+     <button class="ghost" id="again">重新排查</button>`;
+    renderTable(null);
+  } else {
+    const t=TYPES[k];
+    $('#stage').innerHTML = `<div class="result">诊断：<b class="big">${t.name}</b><br>
+      典型表现：${t.show}<br>优先动：<b>${t.part}</b><br>对应方法：${t.method}<br>今天在：<b>${t.where}</b><br>
+      <span style="color:#5C626C">${k==='judge'?'这时才去比较模型或训练专用判断模型。':'这一层没修好之前，换模型通常没用。'}</span></div>
+      <button class="ghost" id="again">重新排查</button>`;
+    renderTable(k);
+  }
+  $('#trail').textContent = '已回答：'+trail.join(' → ');
+  $('#again').onclick=reset;
+}
+function reset(){cur=0;trail=[];renderTable(null);ask();document.querySelectorAll('.sym').forEach(b=>b.classList.remove('sel'));}
+$('#direct').innerHTML = [['tool','想让它做的动作根本做不到'],['privacy','材料不敢传到云端'],['dev','想做一个类似的软件，不知道人家怎么实现']]
+  .map(([k,txt])=>`<button class="sym" data-k="${k}"><b>${TYPES[k].name}</b><br><span style="color:#5C626C;font-size:14px">${txt}</span><br><span style="font-size:14px">→ ${TYPES[k].part}｜${TYPES[k].where}</span></button>`).join('');
+document.querySelectorAll('.sym').forEach(b=>b.onclick=()=>{document.querySelectorAll('.sym').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');renderTable(b.dataset.k);});
+reset();
+</script>
+</body>
+</html>

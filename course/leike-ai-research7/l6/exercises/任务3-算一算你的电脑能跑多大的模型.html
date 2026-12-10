@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>任务 3　算一算你的电脑能跑多大的模型（第四章）</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 算一算你的电脑能跑多大的模型</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l6.html">课程主页</a><a href="../exercises.html">学员练习</a><a href="../materials.html">教学资料</a><a href="../demos.html">互动演示</a></nav>
+<div class="doc">
+<h1 id="任务-3-算一算你的电脑能跑多大的模型第四章">任务 3　算一算你的电脑能跑多大的模型（第四章）</h1>
+<h2 id="为什么做">为什么做</h2>
+<p>选本地模型，先看内存。课上的公式：</p>
+<blockquote>
+<p><strong>权重大小（GB）≈ 参数量（B，十亿）× 每个参数占的字节数</strong> FP16 = 2 字节，INT8 = 1 字节，INT4 = 0.5 字节</p>
+</blockquote>
+<p>这只是「权重」。真正运行还要加上下文缓存、程序本身和系统占用；训练还要再加梯度和优化器，通常是推理的好几倍。</p>
+<h2 id="a-部分6-道估算题">A 部分：6 道估算题</h2>
+<table>
+<thead>
+<tr>
+<th>题号</th>
+<th>问题</th>
+<th>你的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>7B 模型，FP16，权重大约多少 GB？</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>同一个 7B 模型换成 INT4，权重大约多少 GB？比 FP16 小了几倍？</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>14B 模型，INT8，权重多少 GB？放进一台 16 GB 内存的电脑，你觉得稳不稳？为什么？</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>70B 模型，INT4，权重多少 GB？一台 32 GB 的电脑能装下吗？</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>qwen3:1.7b</code> 用 4 位量化，按公式算是多少 GB？讲师电脑上它的实际文件是 1.4 GB。为什么实际比公式大？</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.6B 的模型，FP16 权重多少 GB？公开的复现记录里，把它完整训练一遍峰值用了约 34 GB。为什么训练比权重大这么多？</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="b-部分给你自己的电脑选一档">B 部分：给你自己的电脑选一档</h2>
+<ol type="1">
+<li>查你的内存：Windows「设置 → 系统 → 关于」；Mac「左上角苹果 → 关于本机」。</li>
+<li>打开课上的 <code>互动演示/D5-显存计算器.html</code>，选你的内存，试三个参数量（1.7B、4B、9B）× 两种精度（INT4、INT8）。</li>
+<li>写下：你的内存是多少；你会先试哪一档；理由（一两句话）。</li>
+<li>（可选，已装 Ollama 的老师）在终端运行 <code>ollama list</code>，把你装了的模型名和大小抄下来；用一条三行的课程反馈分类任务测一次，记下用时。记录格式参考 <code>互动演示</code> D5 页面下方的「运行记录模板」。</li>
+</ol>
+<h2 id="验收标准">验收标准</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />A 部分 1–4 题数字与示例答案一致（允许四舍五入差 0.1 GB）。</label></li>
+<li><label><input type="checkbox" />第 3、4 题的「稳不稳 / 装不装得下」说出了「还要留运行余量」。</label></li>
+<li><label><input type="checkbox" />第 5 题说出「公式是理论估算，实际文件有额外内容」。</label></li>
+<li><label><input type="checkbox" />第 6 题说出「训练还要存梯度、优化器状态和中间结果」。</label></li>
+<li><label><input type="checkbox" />B 部分的选择符合课上「按内存选一档」的表（8 GB → 0.5–2B；16 GB → 3–4B；24 GB → 4–8B；32 GB → 7–14B）。</label></li>
+</ul>
+
+</div>
+<div class="footer">雷课 · 第 6 课 · 2026-12 · 本页内容来自第 6 课授课资料包。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>D7 一句话判别器｜照着做</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 一句话判别器</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l6.html">课程主页</a><a href="../materials.html">教学资料</a><a href="../demos.html">互动演示</a><a href="../exercises.html">学员练习</a></nav>
+<div class="doc">
+<h1 id="d7-一句话判别器照着做">D7 一句话判别器｜照着做</h1>
+<p><strong>这个演示教什么</strong>：判别式模型不写解释，只给每个候选标签一个概率，一次算完；低于阈值的进复核；接口一进一出都是固定格式的 JSON。（第五、七章）</p>
+<h2 id="一最省事直接用课上的页面">一、最省事：直接用课上的页面</h2>
+<p>打开 <code>../互动演示/D7-一句话判别器.html</code>，打一句话就能看到三个概率。这个页面里装的就是本讲训练的模型（参数原样导出），离线可用。</p>
+<h2 id="二自己跑一遍训练--保存--调用需要能运行-python-的电脑不会编程就把下面的话交给-ai-编程工具">二、自己跑一遍「训练 → 保存 → 调用」（需要能运行 Python 的电脑；不会编程就把下面的话交给 AI 编程工具）</h2>
+<pre class="text"><code>我有一个情感分类脚本 train_eval_main.py 和它需要的数据「训练数据-社交媒体-1500.csv」。请帮我：
+1. 在一个新的 Python 虚拟环境里装 scikit-learn、pandas、numpy、joblib；
+2. 把脚本和 CSV 放在同一个文件夹里运行它，把屏幕输出给我看；
+3. 再写一个很短的 predict.py：加载 results/sentiment-model-main.joblib，对我输入的一句话输出 JSON，格式是 {&quot;text&quot;: 原文, &quot;label&quot;: 概率最高的类, &quot;confidence&quot;: 最高概率, &quot;probabilities&quot;: {每类概率}}，概率保留 4 位小数；
+4. 用这句话测试：这个课程安排很合理，实际案例也比较丰富。
+不要修改 train_eval_main.py。</code></pre>
+<p>需要的文件：<code>数据/train_eval_main.py</code>、<code>../学员练习包/数据/社交媒体训练数据-1500条.csv</code>（运行前改名为 <code>训练数据-社交媒体-1500.csv</code>）。也可以直接用 <code>数据/sentiment-model-main.joblib</code> 这个已经训练好的模型，跳过第 2 步。</p>
+<h2 id="三复现步骤">三、复现步骤</h2>
+<ol type="1">
+<li>在课上页面输入默认句，记下三个概率。</li>
+<li>用第二部分得到你自己的 predict.py 结果，对比。</li>
+<li>在页面里把阈值从 0.80 拖到 0.50，看「待复核」变「自动通过」。</li>
+<li>在「批量」框里贴几句你自己的话，看多少进复核表，数量核对是否成立。</li>
+</ol>
+<h2 id="四验收点">四、验收点</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />训练脚本输出：去重后 1,274 条，切分 891 / 191 / 192，accuracy 0.9531，macro_f1 0.9516，temperature 0.75（制作本资料时在一台 8 核 Linux 服务器上复跑，从读数据到出结果约 3 秒；你的电脑会不同）。</label></li>
+<li><label><input type="checkbox" />「这个课程安排很合理，实际案例也比较丰富。」→ 正向 0.5531、负向 0.274、中性 0.1729；阈值 0.80 时进复核。</label></li>
+<li><label><input type="checkbox" />「实验数据展示流程清楚，照着做就能上手，目前只在一个班用。」→ 正向 0.9083。</label></li>
+<li><label><input type="checkbox" />「老师讲得太快，第三章我跟不上」→ 负向 0.6752（模型没在课程反馈上训练过，所以不太确定）。</label></li>
+<li><label><input type="checkbox" />能说清：为什么要设「待复核」——判别式模型只在给定的三类里选，没见过的说法它也会硬给一个分布。</label></li>
+</ul>
+
+</div>
+<div class="footer">雷课 · 第 6 课 · 2026-12 · 本页内容来自第 6 课授课资料包。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>任务 5　读懂评测结果，定一条阈值（第六章）</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 读懂评测结果，定一条阈值</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l6.html">课程主页</a><a href="../exercises.html">学员练习</a><a href="../materials.html">教学资料</a><a href="../demos.html">互动演示</a></nav>
+<div class="doc">
+<h1 id="任务-5-读懂评测结果定一条阈值第六章">任务 5　读懂评测结果，定一条阈值（第六章）</h1>
+<h2 id="用到的数据">用到的数据</h2>
+<p><code>数据/测试集预测-192条.csv</code>：本讲情感模型在 192 条测试集上的真实预测。各列意思：</p>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>text</td>
+<td>原文</td>
+</tr>
+<tr>
+<td>true</td>
+<td>数据里标的「正确答案」</td>
+</tr>
+<tr>
+<td>pred</td>
+<td>模型的判断</td>
+</tr>
+<tr>
+<td>confidence</td>
+<td>模型对自己判断的把握（校准前）</td>
+</tr>
+<tr>
+<td>pred_cal / confidence_cal</td>
+<td>校准后的判断和把握</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-部分从混淆矩阵算指标">A 部分：从混淆矩阵算指标</h2>
+<p>本讲测试集的混淆矩阵（行 = 真实，列 = 模型判断）：</p>
+<table>
+<thead>
+<tr>
+<th>真实 \ 判断</th>
+<th style="text-align: right;">正向</th>
+<th style="text-align: right;">中性</th>
+<th style="text-align: right;">负向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正向</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>中性</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>负向</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">59</td>
+</tr>
+</tbody>
+</table>
+<p>请算：</p>
+<ol type="1">
+<li>准确率（Accuracy）。</li>
+<li>「正向」的精确率、召回率、F1。</li>
+<li>「负向」的精确率、召回率、F1。</li>
+<li>一句话：这个模型对「负向」是偏向「宁可多判」还是「宁可少判」？依据是什么？</li>
+</ol>
+<p>公式（文字版）：精确率 = 判成这一类且真的是这一类 ÷ 判成这一类的总数；召回率 = 判成这一类且真的是这一类 ÷ 真的是这一类的总数；F1 = 2 × 精确率 × 召回率 ÷（精确率 + 召回率）。</p>
+<h2 id="b-部分定一条阈值">B 部分：定一条阈值</h2>
+<p>规则：<code>confidence</code> ≥ 阈值的自动处理，低于阈值的转人工复核。</p>
+<p>你的条件：<strong>192 条里，最多只能人工复核 20 条。</strong></p>
+<p>用 Excel 筛选 <code>confidence</code> 列，回答：</p>
+<ol type="1">
+<li>阈值最高能定到多少（精确到 0.01）？</li>
+<li>这时自动处理多少条？自动处理的里面，<code>pred</code> 和 <code>true</code> 不一样的（放行的错误）有几条？</li>
+<li>把阈值从 0.85 提到 0.90，复核条数多了多少？放行错误少了几条？你觉得值不值？</li>
+</ol>
+<h2 id="c-部分错误分析">C 部分：错误分析</h2>
+<p>把 <code>pred</code> 和 <code>true</code> 不一样的 9 条找出来。对照 <code>数据/情感标签卡.md</code>，自己读每一条原文，判断：是<strong>模型判错了</strong>，还是<strong>数据里的「正确答案」标错了</strong>？填表：</p>
+<table>
+<thead>
+<tr>
+<th>原文</th>
+<th>true</th>
+<th>pred</th>
+<th>你认为是</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h2 id="验收标准">验收标准</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />A 部分数字与示例答案一致（百分比允许 ±0.5 个百分点）。</label></li>
+<li><label><input type="checkbox" />B 部分第 1、2 题数字一致；第 3 题算对了「多复核几条、少放行几条」。</label></li>
+<li><label><input type="checkbox" />C 部分至少 7 条和示例答案判断一致，并且每条写了理由。</label></li>
+<li><label><input type="checkbox" />最后写一句话：这个模型的 95.31% 能不能说成「在真实平台上也有 95%」？为什么？</label></li>
+</ul>
+
+</div>
+<div class="footer">雷课 · 第 6 课 · 2026-12 · 本页内容来自第 6 课授课资料包。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D2 反馈分析质检门：一次成功，怎样变成每次成功</title>
+<style>
+:root{--red:#FB3C31;--ink:#17181C;--mute:#5C626C;--line:#D9DAE0;--bg:#F4F4F6;--ok:#1F8A4C;--warn:#C77700}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+h1{font-size:21px;margin:4px 0 2px}.sub{color:var(--mute);margin:0 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.card h2{font-size:16.5px;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+label{cursor:pointer}
+select,button{font:inherit}
+select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;max-width:100%}
+button{cursor:pointer;border-radius:8px;border:1px solid var(--red);background:#fff;color:var(--red);padding:7px 14px}
+button.primary{background:var(--red);color:#fff}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.kpi{flex:1;min-width:120px;background:#F8F8FA;border-radius:8px;padding:8px 10px}
+.kpi b{display:block;font-size:24px}
+.kpi span{color:var(--mute);font-size:13px}
+.bars div.b{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px}
+.bars .nm{width:76px;flex:none}
+.bars .bar{height:18px;background:var(--red);border-radius:3px;min-width:2px;transition:width .3s}
+.bars .v{color:var(--mute);white-space:nowrap}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px}
+.gate{border:2px solid var(--line);border-radius:10px;padding:10px}
+.gate.pass{border-color:var(--ok)}.gate.fail{border-color:var(--red);background:#FFF6F5}.gate.off{opacity:.55;border-style:dashed}
+.gate h3{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;gap:6px}
+.gate .st{font-size:13px;padding:1px 8px;border-radius:10px;background:#EEF0F3;white-space:nowrap}
+.gate.pass .st{background:#E3F4EA;color:var(--ok)}.gate.fail .st{background:var(--red);color:#fff}
+.gate ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.gate li.bad{color:#B3261E;font-weight:600}.gate li.warn{color:#9A5B00}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:8px;background:#F8F8FA;font-size:14.5px}
+.verdict.bad{background:#FFF6F5;border-left:5px solid var(--red)}.verdict.good{background:#EFF8F2;border-left:5px solid var(--ok)}
+.inj label{display:block;margin:3px 0;font-size:14.5px}
+.small{font-size:13px;color:var(--mute)}
+details{margin-top:6px}summary{cursor:pointer;color:var(--mute);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+pre{white-space:pre-wrap;background:#F8F8FA;padding:8px;border-radius:6px;font-size:13px}
+footer{font-size:12.5px;color:var(--mute);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>反馈分析质检门</h1>
+<p class="sub">200 条课程反馈（教学模拟）。改「口径」，看统计怎么变；开关「质检门」，看错误被拦在哪一道。</p>
+
+<div class="card">
+  <h2>① 数据与口径</h2>
+  <div class="row">
+    <label>数据：<select id="ds">
+      <option value="main">课程反馈 200 条（含预置分类结果）</option>
+      <option value="pj">换一批数据：评教 20 条</option>
+    </select></label>
+    <label>「重复」按什么算：<select id="dedup">
+      <option value="none">不去重</option>
+      <option value="id" selected>学号相同</option>
+      <option value="tcd">原文 + 课程 + 提交日期都相同</option>
+      <option value="tc">原文 + 课程相同</option>
+      <option value="t">只要原文相同</option>
+    </select></label>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="k-total">-</b><span>输入总条数</span></div>
+    <div class="kpi"><b id="k-empty">-</b><span>空文本（异常）</span></div>
+    <div class="kpi"><b id="k-dup">-</b><span>按当前口径删掉的重复</span></div>
+    <div class="kpi"><b id="k-valid">-</b><span>剩余有效反馈</span></div>
+  </div>
+  <div class="bars" id="bars"></div>
+  <p class="small" id="bars-note"></p>
+</div>
+
+<div class="card">
+  <h2>② 四道质检门</h2>
+  <div class="row small" style="margin-bottom:8px">
+    <label><input type="checkbox" class="gsw" data-g="in" checked> 输入门</label>
+    <label><input type="checkbox" class="gsw" data-g="proc" checked> 过程门</label>
+    <label><input type="checkbox" class="gsw" data-g="out" checked> 输出门</label>
+    <label><input type="checkbox" class="gsw" data-g="judge" checked> 判断门</label>
+    <label>判断门阈值：<input type="range" id="th" min="0.60" max="0.95" step="0.01" value="0.70"> <b id="thv">0.70</b></label>
+  </div>
+  <div class="inj card" style="margin:0 0 10px;padding:10px 12px;background:#FBFBFC">
+    <b style="font-size:14.5px">注入错误（模拟 AI 或人工出错）</b>
+    <label><input type="checkbox" id="inj-label"> AI 输出了一个不存在的标签（3 条被标成「教学方法」）</label>
+    <label><input type="checkbox" id="inj-lost"> 处理途中丢了 5 行</label>
+    <label><input type="checkbox" id="inj-chart"> 图表数字被手改（作业负担多算 10 条）</label>
+  </div>
+  <button class="primary" id="run">运行全部质检</button>
+  <button id="reset">重置</button>
+  <span class="small" id="runinfo"></span>
+  <div class="gates" id="gates" style="margin-top:10px"></div>
+  <div class="verdict" id="verdict">点「运行全部质检」。</div>
+</div>
+
+<div class="card">
+  <h2>③ 原始材料（只读）</h2>
+  <details><summary>分类规则.md</summary><pre id="rules"></pre></details>
+  <details><summary>预置分析报告.md（输出门核对对象）</summary><pre id="report"></pre></details>
+  <details><summary>转人工复核清单（判断门）</summary><div id="review"></div></details>
+</div>
+
+<footer>
+数据来源（全部来自课程包 <code>input/04-实操案例/</code>，原样嵌入，未改动）：<br>
+· <code>01-课程反馈分析/样例数据-课程反馈200条.csv</code>：200 行 × 4 列（id、course、text、submitted_at），教学模拟，学号为 S001 等编号；其中 7 行空文本，非空原文只有 20 种不同说法。<br>
+· <code>01-课程反馈分析/done/labeled-sample.csv</code>：同 200 行的预置分类结果（label、confidence），课程包预置。<br>
+· <code>01-课程反馈分析/样例数据-评教20条.csv</code>：20 行 × 3 列（id、课程、反馈原文），教学构造，含虚构人名与示例邮箱，用于演示「换数据」与个人信息检查；课程包未提供这批数据的分类结果。<br>
+· <code>01-课程反馈分析/分类规则.md</code>、<code>done/分析报告.md</code>（预置报告，原文照录）。<br>
+许可：课程自编教学材料，仅限课程学习使用。离线单文件，手机可打开。
+</footer>
+</div>
+
+<script>
+const D = {"rows":[["S001","大学物理","教室投影偏暗，后排看不清","2026-11-05","其他",0.74],["S002","高等数学","课件打不开，换浏览器才行","2026-11-03","平台工具",0.93],["S003","大学物理","课件打不开，换浏览器才行","2026-11-18","平台工具",0.79],["S004","大学物理","","2026-11-13","异常-空文本",0.83],["S005","会计学","作业量和学时对不上，批改也批不过来","2026-11-28","作业负担",0.63],["S006","会计学","登录经常失效，要反复验证","2026-11-09","平台工具",0.94],["S007","数据结构","截止时间太紧，和另一门课撞了","2026-11-21","作业负担",0.79],["S008","高等数学","老师讲得太快，第三章我跟不上","2026-11-19","教学节奏",0.82],["S009","高等数学","老师讲得太快，第三章我跟不上","2026-11-22","教学节奏",0.62],["S010","会计学","一周三次作业还要写实验报告，压力大","2026-11-22","作业负担",0.69],["S011","大学物理","教材章节顺序可以再调整","2026-11-28","课程内容",0.68],["S012","大学物理","前半节节奏合适，后半节明显赶","2026-11-01","教学节奏",0.78],["S013","大学物理","截止时间太紧，和另一门课撞了","2026-11-03","作业负担",0.76],["S014","大学物理","教室投影偏暗，后排看不清","2026-11-19","其他",0.83],["S015","高等数学","课件打不开，换浏览器才行","2026-11-05","平台工具",0.72],["S016","会计学","希望增加和数据有关的实操","2026-11-10","课程内容",0.82],["S017","会计学","案例和考核重点不一致","2026-11-04","课程内容",0.9],["S018","大学物理","作业形式换了，学生还在适应","2026-11-28","作业负担",0.7],["S019","大学物理","作业量和学时对不上，批改也批不过来","2026-11-05","作业负担",0.65],["S020","会计学","线上提交截止前系统很卡","2026-11-05","平台工具",0.62],["S021","数据结构","导出的表格字段对不上，还得手动改","2026-11-17","平台工具",0.82],["S022","数据结构","","2026-11-24","异常-空文本",0.98],["S023","大学物理","教材章节顺序可以再调整","2026-11-21","课程内容",0.87],["S024","高等数学","一周三次作业还要写实验报告，压力大","2026-11-11","作业负担",0.92],["S025","数据结构","老师讲得太快，第三章我跟不上","2026-11-18","教学节奏",0.79],["S026","会计学","希望增加和数据有关的实操","2026-11-23","课程内容",0.73],["S027","大学物理","登录经常失效，要反复验证","2026-11-23","平台工具",0.73],["S028","大学物理","一周三次作业还要写实验报告，压力大","2026-11-01","作业负担",0.86],["S029","高等数学","导出的表格字段对不上，还得手动改","2026-11-28","平台工具",0.75],["S030","数据结构","截止时间太紧，和另一门课撞了","2026-11-06","作业负担",0.8],["S031","数据结构","","2026-11-09","异常-空文本",0.95],["S032","数据结构","希望增加和数据有关的实操","2026-11-11","课程内容",0.94],["S033","高等数学","前半节节奏合适，后半节明显赶","2026-11-27","教学节奏",0.88],["S034","高等数学","重点不够清楚，复习时不知道看哪里","2026-11-03","教学节奏",0.76],["S035","高等数学","线上提交截止前系统很卡","2026-11-25","平台工具",0.95],["S036","会计学","作业形式换了，学生还在适应","2026-11-10","作业负担",0.97],["S037","数据结构","线上提交截止前系统很卡","2026-11-23","平台工具",0.64],["S038","大学物理","教室投影偏暗，后排看不清","2026-11-23","其他",0.69],["S039","高等数学","案例和考核重点不一致","2026-11-14","课程内容",0.93],["S040","会计学","登录经常失效，要反复验证","2026-11-08","平台工具",0.95],["S041","高等数学","一周三次作业还要写实验报告，压力大","2026-11-01","作业负担",0.68],["S042","数据结构","案例和考核重点不一致","2026-11-08","课程内容",0.78],["S043","会计学","一周三次作业还要写实验报告，压力大","2026-11-25","作业负担",0.72],["S044","数据结构","例题讲得细，但练习时间太少","2026-11-08","教学节奏",0.76],["S045","高等数学","作业量和学时对不上，批改也批不过来","2026-11-26","作业负担",0.97],["S046","数据结构","截止时间太紧，和另一门课撞了","2026-11-04","作业负担",0.63],["S047","高等数学","作业形式换了，学生还在适应","2026-11-08","作业负担",0.63],["S048","会计学","重点不够清楚，复习时不知道看哪里","2026-11-11","教学节奏",0.75],["S049","大学物理","截止时间太紧，和另一门课撞了","2026-11-03","作业负担",0.77],["S050","大学物理","一周三次作业还要写实验报告，压力大","2026-11-05","作业负担",0.82],["S051","高等数学","希望增加和数据有关的实操","2026-11-04","课程内容",0.93],["S052","会计学","","2026-11-02","异常-空文本",0.84],["S053","高等数学","重点不够清楚，复习时不知道看哪里","2026-11-19","教学节奏",0.78],["S054","数据结构","前半节节奏合适，后半节明显赶","2026-11-23","教学节奏",0.72],["S055","高等数学","希望提供课件电子版","2026-11-28","其他",0.93],["S056","高等数学","没有明显问题，整体正常","2026-11-09","其他",0.74],["S057","数据结构","教室投影偏暗，后排看不清","2026-11-27","其他",0.71],["S058","高等数学","导出的表格字段对不上，还得手动改","2026-11-16","平台工具",0.96],["S059","高等数学","前半节节奏合适，后半节明显赶","2026-11-27","教学节奏",0.97],["S060","高等数学","课件打不开，换浏览器才行","2026-11-24","平台工具",0.92],["S061","大学物理","作业形式换了，学生还在适应","2026-11-17","作业负担",0.68],["S062","数据结构","课件打不开，换浏览器才行","2026-11-15","平台工具",0.92],["S063","数据结构","课件打不开，换浏览器才行","2026-11-16","平台工具",0.84],["S064","大学物理","作业量和学时对不上，批改也批不过来","2026-11-28","作业负担",0.86],["S065","大学物理","重点不够清楚，复习时不知道看哪里","2026-11-03","教学节奏",0.69],["S066","大学物理","重点不够清楚，复习时不知道看哪里","2026-11-03","教学节奏",0.92],["S067","数据结构","前半节节奏合适，后半节明显赶","2026-11-17","教学节奏",0.72],["S068","会计学","前半节节奏合适，后半节明显赶","2026-11-27","教学节奏",0.67],["S069","高等数学","教材章节顺序可以再调整","2026-11-22","课程内容",0.75],["S070","数据结构","前半节节奏合适，后半节明显赶","2026-11-05","教学节奏",0.89],["S071","会计学","截止时间太紧，和另一门课撞了","2026-11-09","作业负担",0.67],["S072","数据结构","作业量和学时对不上，批改也批不过来","2026-11-09","作业负担",0.72],["S073","数据结构","内容偏难，先修知识没讲","2026-11-03","课程内容",0.97],["S074","高等数学","课件打不开，换浏览器才行","2026-11-14","平台工具",0.95],["S075","数据结构","老师讲得太快，第三章我跟不上","2026-11-27","教学节奏",0.64],["S076","大学物理","线上提交截止前系统很卡","2026-11-18","平台工具",0.81],["S077","数据结构","课件打不开，换浏览器才行","2026-11-01","平台工具",0.65],["S078","大学物理","线上提交截止前系统很卡","2026-11-06","平台工具",0.82],["S079","大学物理","导出的表格字段对不上，还得手动改","2026-11-03","平台工具",0.88],["S080","会计学","一周三次作业还要写实验报告，压力大","2026-11-24","作业负担",0.77],["S081","会计学","例题讲得细，但练习时间太少","2026-11-23","教学节奏",0.88],["S082","会计学","教室投影偏暗，后排看不清","2026-11-10","其他",0.85],["S083","大学物理","","2026-11-19","异常-空文本",0.7],["S084","大学物理","例题讲得细，但练习时间太少","2026-11-12","教学节奏",0.97],["S085","大学物理","登录经常失效，要反复验证","2026-11-26","平台工具",0.92],["S086","会计学","教室投影偏暗，后排看不清","2026-11-28","其他",0.67],["S087","数据结构","截止时间太紧，和另一门课撞了","2026-11-24","作业负担",0.75],["S088","数据结构","登录经常失效，要反复验证","2026-11-17","平台工具",0.88],["S089","大学物理","希望增加和数据有关的实操","2026-11-14","课程内容",0.84],["S090","数据结构","一周三次作业还要写实验报告，压力大","2026-11-28","作业负担",0.63],["S091","大学物理","导出的表格字段对不上，还得手动改","2026-11-21","平台工具",0.71],["S092","高等数学","作业形式换了，学生还在适应","2026-11-07","作业负担",0.81],["S093","高等数学","老师讲得太快，第三章我跟不上","2026-11-02","教学节奏",0.88],["S094","会计学","没有明显问题，整体正常","2026-11-05","其他",0.75],["S095","会计学","案例和考核重点不一致","2026-11-15","课程内容",0.65],["S096","大学物理","教室投影偏暗，后排看不清","2026-11-06","其他",0.97],["S097","数据结构","教材章节顺序可以再调整","2026-11-11","课程内容",0.89],["S098","大学物理","例题讲得细，但练习时间太少","2026-11-22","教学节奏",0.66],["S099","大学物理","例题讲得细，但练习时间太少","2026-11-17","教学节奏",0.84],["S100","大学物理","导出的表格字段对不上，还得手动改","2026-11-15","平台工具",0.66],["S101","会计学","作业形式换了，学生还在适应","2026-11-19","作业负担",0.77],["S102","会计学","作业量和学时对不上，批改也批不过来","2026-11-07","作业负担",0.72],["S103","数据结构","希望提供课件电子版","2026-11-18","其他",0.89],["S104","会计学","一周三次作业还要写实验报告，压力大","2026-11-23","作业负担",0.78],["S105","会计学","","2026-11-03","异常-空文本",0.74],["S106","会计学","内容偏难，先修知识没讲","2026-11-20","课程内容",0.88],["S107","会计学","导出的表格字段对不上，还得手动改","2026-11-08","平台工具",0.98],["S108","会计学","课件打不开，换浏览器才行","2026-11-06","平台工具",0.79],["S109","高等数学","老师讲得太快，第三章我跟不上","2026-11-03","教学节奏",0.67],["S110","大学物理","截止时间太紧，和另一门课撞了","2026-11-08","作业负担",0.94],["S111","会计学","登录经常失效，要反复验证","2026-11-10","平台工具",0.62],["S112","数据结构","截止时间太紧，和另一门课撞了","2026-11-05","作业负担",0.91],["S113","大学物理","作业量和学时对不上，批改也批不过来","2026-11-07","作业负担",0.92],["S114","大学物理","希望增加和数据有关的实操","2026-11-18","课程内容",0.77],["S115","大学物理","内容偏难，先修知识没讲","2026-11-08","课程内容",0.96],["S116","大学物理","内容偏难，先修知识没讲","2026-11-07","课程内容",0.97],["S117","高等数学","例题讲得细，但练习时间太少","2026-11-03","教学节奏",0.87],["S118","大学物理","教材章节顺序可以再调整","2026-11-15","课程内容",0.71],["S119","大学物理","登录经常失效，要反复验证","2026-11-05","平台工具",0.86],["S120","高等数学","案例和考核重点不一致","2026-11-12","课程内容",0.71],["S121","会计学","截止时间太紧，和另一门课撞了","2026-11-11","作业负担",0.78],["S122","高等数学","线上提交截止前系统很卡","2026-11-07","平台工具",0.84],["S123","数据结构","希望提供课件电子版","2026-11-28","其他",0.77],["S124","会计学","截止时间太紧，和另一门课撞了","2026-11-23","作业负担",0.76],["S125","大学物理","前半节节奏合适，后半节明显赶","2026-11-04","教学节奏",0.85],["S126","高等数学","截止时间太紧，和另一门课撞了","2026-11-25","作业负担",0.92],["S127","数据结构","截止时间太紧，和另一门课撞了","2026-11-21","作业负担",0.94],["S128","数据结构","登录经常失效，要反复验证","2026-11-22","平台工具",0.7],["S129","高等数学","前半节节奏合适，后半节明显赶","2026-11-23","教学节奏",0.7],["S130","会计学","截止时间太紧，和另一门课撞了","2026-11-21","作业负担",0.8],["S131","大学物理","作业形式换了，学生还在适应","2026-11-09","作业负担",0.82],["S132","数据结构","线上提交截止前系统很卡","2026-11-21","平台工具",0.67],["S133","会计学","老师讲得太快，第三章我跟不上","2026-11-27","教学节奏",0.98],["S134","大学物理","课程时间安排和另一门课冲突","2026-11-11","其他",0.93],["S135","会计学","例题讲得细，但练习时间太少","2026-11-07","教学节奏",0.95],["S136","高等数学","课程时间安排和另一门课冲突","2026-11-15","其他",0.92],["S137","大学物理","一周三次作业还要写实验报告，压力大","2026-11-24","作业负担",0.75],["S138","数据结构","线上提交截止前系统很卡","2026-11-19","平台工具",0.92],["S139","会计学","作业量和学时对不上，批改也批不过来","2026-11-21","作业负担",0.92],["S140","会计学","作业量和学时对不上，批改也批不过来","2026-11-16","作业负担",0.89],["S141","数据结构","作业形式换了，学生还在适应","2026-11-11","作业负担",0.71],["S142","大学物理","前半节节奏合适，后半节明显赶","2026-11-20","教学节奏",0.97],["S143","大学物理","作业量和学时对不上，批改也批不过来","2026-11-11","作业负担",0.91],["S144","高等数学","例题讲得细，但练习时间太少","2026-11-01","教学节奏",0.89],["S145","高等数学","重点不够清楚，复习时不知道看哪里","2026-11-08","教学节奏",0.68],["S146","大学物理","导出的表格字段对不上，还得手动改","2026-11-19","平台工具",0.67],["S147","会计学","课件打不开，换浏览器才行","2026-11-02","平台工具",0.88],["S148","大学物理","作业量和学时对不上，批改也批不过来","2026-11-26","作业负担",0.97],["S149","大学物理","案例和考核重点不一致","2026-11-16","课程内容",0.81],["S150","数据结构","重点不够清楚，复习时不知道看哪里","2026-11-04","教学节奏",0.8],["S151","数据结构","作业量和学时对不上，批改也批不过来","2026-11-01","作业负担",0.76],["S152","大学物理","课件打不开，换浏览器才行","2026-11-16","平台工具",0.93],["S153","数据结构","教材章节顺序可以再调整","2026-11-12","课程内容",0.66],["S154","大学物理","内容偏难，先修知识没讲","2026-11-26","课程内容",0.72],["S155","数据结构","课程时间安排和另一门课冲突","2026-11-28","其他",0.94],["S156","数据结构","教室投影偏暗，后排看不清","2026-11-14","其他",0.84],["S157","高等数学","老师讲得太快，第三章我跟不上","2026-11-22","教学节奏",0.74],["S158","高等数学","登录经常失效，要反复验证","2026-11-11","平台工具",0.76],["S159","高等数学","老师讲得太快，第三章我跟不上","2026-11-07","教学节奏",0.89],["S160","会计学","案例和考核重点不一致","2026-11-01","课程内容",0.81],["S161","数据结构","截止时间太紧，和另一门课撞了","2026-11-20","作业负担",0.81],["S162","会计学","课件打不开，换浏览器才行","2026-11-07","平台工具",0.68],["S163","高等数学","例题讲得细，但练习时间太少","2026-11-21","教学节奏",0.92],["S164","高等数学","作业形式换了，学生还在适应","2026-11-02","作业负担",0.81],["S165","数据结构","例题讲得细，但练习时间太少","2026-11-14","教学节奏",0.85],["S166","数据结构","作业量和学时对不上，批改也批不过来","2026-11-12","作业负担",0.73],["S167","会计学","教材章节顺序可以再调整","2026-11-01","课程内容",0.75],["S168","高等数学","作业量和学时对不上，批改也批不过来","2026-11-09","作业负担",0.69],["S169","数据结构","前半节节奏合适，后半节明显赶","2026-11-28","教学节奏",0.92],["S170","大学物理","例题讲得细，但练习时间太少","2026-11-12","教学节奏",0.97],["S171","高等数学","","2026-11-02","异常-空文本",0.97],["S172","高等数学","没有明显问题，整体正常","2026-11-05","其他",0.77],["S173","会计学","截止时间太紧，和另一门课撞了","2026-11-04","作业负担",0.8],["S174","会计学","课件打不开，换浏览器才行","2026-11-14","平台工具",0.66],["S175","数据结构","线上提交截止前系统很卡","2026-11-13","平台工具",0.66],["S176","大学物理","重点不够清楚，复习时不知道看哪里","2026-11-08","教学节奏",0.74],["S177","大学物理","前半节节奏合适，后半节明显赶","2026-11-13","教学节奏",0.91],["S178","大学物理","例题讲得细，但练习时间太少","2026-11-01","教学节奏",0.83],["S179","大学物理","导出的表格字段对不上，还得手动改","2026-11-12","平台工具",0.62],["S180","大学物理","例题讲得细，但练习时间太少","2026-11-11","教学节奏",0.64],["S181","大学物理","线上提交截止前系统很卡","2026-11-16","平台工具",0.8],["S182","会计学","案例和考核重点不一致","2026-11-09","课程内容",0.82],["S183","会计学","作业量和学时对不上，批改也批不过来","2026-11-14","作业负担",0.64],["S184","数据结构","一周三次作业还要写实验报告，压力大","2026-11-07","作业负担",0.71],["S185","会计学","内容偏难，先修知识没讲","2026-11-27","课程内容",0.8],["S186","会计学","重点不够清楚，复习时不知道看哪里","2026-11-28","教学节奏",0.93],["S187","数据结构","线上提交截止前系统很卡","2026-11-03","平台工具",0.66],["S188","大学物理","案例和考核重点不一致","2026-11-24","课程内容",0.71],["S189","数据结构","老师讲得太快，第三章我跟不上","2026-11-19","教学节奏",0.84],["S190","数据结构","重点不够清楚，复习时不知道看哪里","2026-11-26","教学节奏",0.79],["S191","会计学","前半节节奏合适，后半节明显赶","2026-11-12","教学节奏",0.66],["S192","数据结构","例题讲得细，但练习时间太少","2026-11-12","教学节奏",0.96],["S193","会计学","重点不够清楚，复习时不知道看哪里","2026-11-23","教学节奏",0.71],["S194","高等数学","老师讲得太快，第三章我跟不上","2026-11-21","教学节奏",0.87],["S195","数据结构","希望增加和数据有关的实操","2026-11-17","课程内容",0.7],["S196","会计学","老师讲得太快，第三章我跟不上","2026-11-05","教学节奏",0.97],["S197","高等数学","老师讲得太快，第三章我跟不上","2026-11-02","教学节奏",0.85],["S198","会计学","作业量和学时对不上，批改也批不过来","2026-11-20","作业负担",0.7],["S199","大学物理","导出的表格字段对不上，还得手动改","2026-11-17","平台工具",0.9],["S200","大学物理","课件打不开，换浏览器才行","2026-11-05","平台工具",0.74]],"pj_header":["id","课程","反馈原文"],"pj_rows":[["2025001","高等数学","张老师在第三章讲得太快，我基础差跟不上，课后找李同学要笔记才补上。"],["2025002","大学物理","实验课分组太大，我和王同学一组，仪器只有两台，轮不上。"],["2025003","数据结构","作业量太大了，一周三份，还要写实验报告，根本没时间复习。"],["2025004","有机化学","刘老师答疑很及时，我发邮件到 liu.teacher@example.edu 第二天就回了。"],["2025005","中国近现代史","课堂讨论有意思，但考核方式和讲的内容对不上。"],["2025006","线性代数","希望多讲例题，教材上的证明跳过太多。"],["2025007","程序设计","机房电脑太旧，跑 Python 很卡，建议更新。"],["2025008","大学英语","口语课人数太多，一学期没轮到几次发言。"],["2025009","概率论","老师讲得清楚，就是节奏偏快，期中之后更明显。"],["2025010","体育","场地不够，下雨就只能停课，希望有室内替代方案。"],["2025011","毛泽东思想概论","课件字太小，后排看不清。"],["2025012","分析化学","实验安全讲得细，但预习要求不明确。"],["2025013","经济学原理","案例很新，和现实结合紧密，收获大。"],["2025014","大学生心理健康","课程有用，但一周一次太少了。"],["2025015","数据库原理","希望增加上机时间，理论讲得偏多。"],["2025016","马克思主义基本原理","讨论环节可以再长一点，老师总结得很好。"],["2025017","普通物理学","作业批改只给分数，没有评语，不知道怎么改。"],["2025018","社会调查方法","问卷设计那节课很实用，建议多做练习。"],["2025019","生物化学","内容有点难但能跟上，老师会重复重点。"],["2025020","艺术鉴赏","整体还行吧，没什么特别想说的。"]],"rules":"# 分类规则\n- 教学节奏：讲得快/慢、重点不清、练习不足、跟不上。\n- 作业负担：作业量、截止时间、批改、提交压力。\n- 平台工具：系统卡顿、登录、导出、课件打不开。\n- 课程内容：难度、先修知识、案例与考核一致性、教材顺序。\n- 其他：教室、设备、时间冲突等非课程内容问题。\n- 异常：空文本、重复、测试数据；不计入五类。\n","report":"# 课程反馈分析报告（预置结果）\n数据：样例数据-课程反馈200条.csv（教学模拟，姓名已脱敏为 S001 等）\n有效反馈：193 条；异常：7 条\n\n## 分类结果\n| 类别 | 条数 | 占比 |\n|---|---:|---:|\n| 作业负担 | 52 | 26.0% |\n| 教学节奏 | 51 | 25.5% |\n| 平台工具 | 44 | 22.0% |\n| 课程内容 | 29 | 14.5% |\n| 其他 | 17 | 8.5% |\n| 异常-空文本 | 7 | 3.5% |\n\n## 重点问题\n1. 作业负担与平台工具两类负面集中，建议先处理提交系统卡顿与作业量冲突。\n2. 教学节奏问题集中在第三章，建议增加复习与练习时间。\n3. 空文本 10 条，建议在采集端设为必填。\n\n## 质量检查\n- 正常记录 + 异常记录 = 200，数量守恒通过。\n- 标签均在预定义五类内。\n- 图表数字与 labeled-sample.csv 一致。\n"};
+const LABELS = ['作业负担','教学节奏','平台工具','课程内容','其他'];
+const $ = s => document.querySelector(s);
+let runs = 0, lastSig = '';
+
+// ---------- 数据准备 ----------
+function baseRows(){
+  if ($('#ds').value === 'main') {
+    return {header:['id','course','text','submitted_at'], rows: D.rows.map(r=>({id:r[0],course:r[1],text:r[2],date:r[3],label:r[4],conf:r[5]}))};
+  }
+  const h = D.pj_header;
+  return {header:h, rows: D.pj_rows.map(v=>({id:v[0],course:v[1],text:v[2],date:'',label:null,conf:null}))};
+}
+function dedupKey(r, mode){
+  return mode==='id'? r.id : mode==='tcd'? r.text+'|'+r.course+'|'+r.date : mode==='tc'? r.text+'|'+r.course : r.text;
+}
+function pipeline(){
+  const {header, rows} = baseRows();
+  const mode = $('#dedup').value;
+  const total = rows.length;
+  const empty = rows.filter(r=>!r.text || !r.text.trim());
+  let nonEmpty = rows.filter(r=>r.text && r.text.trim());
+  let kept = nonEmpty, dup = [];
+  if (mode !== 'none') {
+    const seen = new Set(); kept = [];
+    for (const r of nonEmpty){ const k = dedupKey(r, mode); if (seen.has(k)) dup.push(r); else { seen.add(k); kept.push(r);} }
+  }
+  // 注入错误：复制后修改，不动原数据
+  let labeled = kept.map(r=>Object.assign({}, r));
+  const inj = {label: $('#inj-label').checked, lost: $('#inj-lost').checked, chart: $('#inj-chart').checked};
+  if (inj.label) { let n=0; for (const r of labeled){ if (n<3 && r.label){ r.label='教学方法'; n++; } } }
+  if (inj.lost) labeled = labeled.slice(0, Math.max(0, labeled.length-5));
+  const counts = {}; for (const r of labeled){ if (r.label) counts[r.label]=(counts[r.label]||0)+1; }
+  const chart = Object.assign({}, counts); if (inj.chart && chart['作业负担']!=null) chart['作业负担'] += 10;
+  return {header, rows, total, empty, dup, kept, labeled, counts, chart, inj, mode};
+}
+
+// ---------- 统计区 ----------
+function renderStats(P){
+  $('#k-total').textContent = P.total;
+  $('#k-empty').textContent = P.empty.length;
+  $('#k-dup').textContent = P.mode==='none' ? '0（未去重）' : P.dup.length;
+  $('#k-valid').textContent = P.kept.length;
+  const hasLabel = P.labeled.some(r=>r.label);
+  if (!hasLabel){
+    $('#bars').innerHTML = '<p class="small">这批数据没有分类结果（课程包未提供）。要先过输入门，再重新跑分类。</p>';
+    $('#bars-note').textContent=''; return;
+  }
+  const keys = Object.keys(P.chart).sort((a,b)=>P.chart[b]-P.chart[a]);
+  const denom = P.kept.length; const max = Math.max(...keys.map(k=>P.chart[k]));
+  $('#bars').innerHTML = keys.map(k=>`<div class="b"><span class="nm">${k}</span><span class="bar" style="width:${(P.chart[k]/max*60).toFixed(1)}%"></span><span class="v">${P.chart[k]} 条 · ${(P.chart[k]/denom*100).toFixed(1)}%</span></div>`).join('');
+  $('#bars-note').textContent = `占比分母 = 剩余有效反馈 ${denom} 条。换一个「重复」口径，看条数和占比怎么变。`;
+}
+
+// ---------- 四道门 ----------
+function parseReport(txt){
+  const num = re => { const m = txt.match(re); return m? +m[1] : null; };
+  const cats = {}; for (const L of LABELS){ const m = txt.match(new RegExp('\\|\\s*'+L+'\\s*\\|\\s*(\\d+)\\s*\\|')); if (m) cats[L]=+m[1]; }
+  return {valid:num(/有效反馈：(\d+)/), abn:num(/异常：(\d+)/), emptyInText:num(/空文本\s*(\d+)\s*条/), emptyRow:num(/异常-空文本\s*\|\s*(\d+)/), cats};
+}
+function runGates(P){
+  const on = g => document.querySelector(`.gsw[data-g="${g}"]`).checked;
+  const th = +$('#th').value;
+  const G = {};
+  // 输入门：字段、空值、个人信息
+  {
+    const need = ['id','course','text','submitted_at'];
+    const miss = need.filter(f=>!P.header.includes(f));
+    const items = [];
+    if (miss.length) items.push({bad:true, t:`缺少必填字段：${miss.join('、')}（这批的列名是：${P.header.join('、')}）`});
+    else items.push({t:'必填字段齐全：id、course、text、submitted_at'});
+    items.push({t:`空文本 ${P.empty.length} 条 → 记入异常表，不进分类`});
+    const email=/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/, phone=/(?<!\d)1[3-9]\d{9}(?!\d)/;
+    const pii = P.rows.filter(r=>r.text && (email.test(r.text)||phone.test(r.text)));
+    if (pii.length) items.push({bad:true, t:`发现 ${pii.length} 条含邮箱/手机号（如 ${pii[0].id}），要先决定：本地处理还是脱敏`});
+    else items.push({t:'未发现邮箱、手机号'});
+    G.in = {name:'输入门', who:'脚本', items, fail: items.some(i=>i.bad)};
+  }
+  // 过程门：标签合法、数量守恒
+  {
+    const items = [];
+    if (G.in.fail) items.push({bad:true, t:'输入门未通过，这一步不执行'});
+    else {
+      const illegal = P.labeled.filter(r=>r.label && !LABELS.includes(r.label));
+      if (illegal.length) items.push({bad:true, t:`${illegal.length} 条标签不在五类之内：「${[...new Set(illegal.map(r=>r.label))].join('、')}」`});
+      else items.push({t:'标签全部属于五类'});
+      const dupN = P.mode==='none'?0:P.dup.length;
+      const sum = P.labeled.length + P.empty.length + dupN;
+      if (sum !== P.total) items.push({bad:true, t:`数量不守恒：分类 ${P.labeled.length} + 空文本 ${P.empty.length} + 重复 ${dupN} = ${sum} ≠ 输入 ${P.total}`});
+      else items.push({t:`数量守恒：分类 ${P.labeled.length} + 空文本 ${P.empty.length} + 重复 ${dupN} = ${P.total}`});
+    }
+    G.proc = {name:'过程门', who:'脚本', items, fail: items.some(i=>i.bad)};
+  }
+  // 输出门：图表 vs 分类表；预置报告 vs 原始表
+  {
+    const items = [];
+    if (G.in.fail) items.push({bad:true, t:'输入门未通过，这一步不执行'});
+    else {
+      const diff = Object.keys(P.chart).filter(k=>P.chart[k]!==P.counts[k]);
+      if (diff.length) items.push({bad:true, t:`图表与分类表不一致：${diff.map(k=>`${k} 图上 ${P.chart[k]}，表里 ${P.counts[k]}`).join('；')}`});
+      else items.push({t:'图表数字与分类表一致'});
+      if ($('#ds').value==='main'){
+        const R = parseReport(D.report);
+        const dupN = P.mode==='none'?0:P.dup.length;
+        if (R.valid!==P.kept.length) items.push({bad:true, t:`预置报告写「有效反馈 ${R.valid} 条」，当前口径下是 ${P.kept.length} 条（报告用的口径和你选的不同）`});
+        else items.push({t:`预置报告有效反馈 ${R.valid} 条，与当前口径一致`});
+        const cd = LABELS.filter(L=>R.cats[L]!=null && R.cats[L]!==(P.counts[L]||0) && !P.inj.label && !P.inj.lost);
+        if (cd.length) items.push({bad:true, t:`预置报告分类条数与当前口径不一致：${cd.map(L=>`${L} 报告 ${R.cats[L]}／现 ${P.counts[L]||0}`).join('；')}`});
+        const pm = D.report.match(/\|\s*作业负担\s*\|\s*(\d+)\s*\|\s*([\d.]+)%/);
+        if (pm){ const den = Math.round(+pm[1]/(+pm[2]/100)); if (den!==P.kept.length) items.push({warn:true, t:`口径提醒：预置报告的占比分母是 ${den}（作业负担 ${pm[1]} 条 = ${pm[2]}%），本页分母是有效反馈 ${P.kept.length}。分母算不算异常行，要写进「统计口径」`}); }
+        if (R.emptyInText!=null && R.emptyInText!==P.empty.length) items.push({bad:true, t:`预置报告「重点问题」写「空文本 ${R.emptyInText} 条」，原始表实际 ${P.empty.length} 条；报告开头自己也写「异常：${R.abn} 条」，前后矛盾`});
+      }
+    }
+    G.out = {name:'输出门', who:'脚本 + 人工抽查', items, fail: items.some(i=>i.bad)};
+  }
+  // 判断门：低置信转人工
+  {
+    const items = [];
+    const low = P.labeled.filter(r=>r.conf!=null && r.conf < th);
+    if (!P.labeled.some(r=>r.conf!=null)) items.push({bad:true, t:'没有置信度，无法判断哪些要人工看'});
+    else items.push({t:`置信度 < ${th.toFixed(2)} 的 ${low.length} 条 → 转人工复核（占 ${(low.length/Math.max(1,P.labeled.length)*100).toFixed(1)}%）`});
+    G.judge = {name:'判断门', who:'模型辅助 + 人工', items, fail: items.some(i=>i.bad), low};
+  }
+  for (const k in G) G[k].on = on(k);
+  return G;
+}
+function renderGates(P, G){
+  $('#gates').innerHTML = ['in','proc','out','judge'].map(k=>{
+    const g=G[k]; const cls = !g.on? 'off' : g.fail? 'fail':'pass';
+    const st = !g.on? '已关闭' : g.fail? '拦下':'通过';
+    return `<div class="gate ${cls}"><h3>${g.name}<span class="st">${st}</span></h3><div class="small">执行者：${g.who}</div><ul>${g.items.map(i=>`<li class="${i.bad?'bad':(i.warn?'warn':'')}">${i.t}</li>`).join('')}</ul></div>`;
+  }).join('');
+  // 判断门清单
+  const low = G.judge.low || [];
+  $('#review').innerHTML = low.length? `<table><tr><th>id</th><th>原文</th><th>标签</th><th>置信度</th></tr>${low.slice(0,60).map(r=>`<tr><td>${r.id}</td><td>${r.text}</td><td>${r.label}</td><td>${r.conf}</td></tr>`).join('')}</table>${low.length>60?`<p class="small">只显示前 60 条，共 ${low.length} 条</p>`:''}` : '<p class="small">无</p>';
+  // 结论：哪些错误漏过去了
+  const caughtBy = {label:'proc', lost:'proc', chart:'out'};
+  const names = {label:'不存在的标签', lost:'丢了 5 行', chart:'图表被手改'};
+  const escaped = Object.keys(P.inj).filter(k=>P.inj[k] && !G[caughtBy[k]].on);
+  const blocked = ['in','proc','out'].filter(k=>G[k].on && G[k].fail);
+  const sig = JSON.stringify([P.mode, $('#ds').value, P.inj, ['in','proc','out','judge'].map(k=>G[k].on)]);
+  if (sig!==lastSig){ runs=0; lastSig=sig; }
+  runs++;
+  let html='';
+  if (blocked.length){
+    html = `<b>被拦下：${blocked.map(k=>G[k].name).join('、')}</b>，退回重做（第 ${runs} 次运行）。`;
+    if (runs>=3) html += `<br><b>同一问题连续 ${runs} 次未通过 → 停止重试，转人工处理。</b>（重试上限 3 次）`;
+    else html += ` 同样的问题再错 ${3-runs} 次就停止，转人工。`;
+  } else html = `<b>全部打开的门都通过了。</b>`;
+  if (escaped.length) html += `<br>⚠ 有错误没被发现：${escaped.map(k=>names[k]).join('、')}（对应的门被关掉了）。报告会带着错误发出去。`;
+  $('#verdict').className = 'verdict ' + (blocked.length||escaped.length? 'bad':'good');
+  $('#verdict').innerHTML = html;
+  $('#runinfo').textContent = `已运行 ${runs} 次`;
+}
+
+function refresh(){ const P = pipeline(); renderStats(P); return P; }
+$('#run').onclick = ()=>{ const P = refresh(); renderGates(P, runGates(P)); };
+$('#reset').onclick = ()=>{ $('#ds').value='main'; $('#dedup').value='id'; $('#th').value='0.70'; $('#thv').textContent='0.70';
+  document.querySelectorAll('.gsw').forEach(c=>c.checked=true); ['#inj-label','#inj-lost','#inj-chart'].forEach(s=>$(s).checked=false);
+  runs=0; lastSig=''; $('#gates').innerHTML=''; $('#verdict').className='verdict'; $('#verdict').textContent='点「运行全部质检」。'; $('#runinfo').textContent=''; refresh(); };
+['#ds','#dedup','#inj-label','#inj-lost','#inj-chart'].forEach(s=>$(s).addEventListener('change',()=>{ refresh(); $('#gates').innerHTML=''; $('#verdict').className='verdict'; $('#verdict').textContent='设置变了，再点一次「运行全部质检」。'; }));
+document.querySelectorAll('.gsw').forEach(c=>c.addEventListener('change',()=>{ $('#verdict').className='verdict'; $('#verdict').textContent='设置变了，再点一次「运行全部质检」。'; }));
+$('#th').oninput = ()=>{ $('#thv').textContent = (+$('#th').value).toFixed(2); };
+$('#rules').textContent = D.rules; $('#report').textContent = D.report;
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>任务 2　给一个网页的结论分四档（第三章）</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 给一个网页的结论分四档</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l6.html">课程主页</a><a href="../exercises.html">学员练习</a><a href="../materials.html">教学资料</a><a href="../demos.html">互动演示</a></nav>
+<div class="doc">
+<h1 id="任务-2-给一个网页的结论分四档第三章">任务 2　给一个网页的结论分四档（第三章）</h1>
+<h2 id="为什么做">为什么做</h2>
+<p>AI 帮你研究一个软件、一篇文献、一批数据时，给出的结论可靠程度不一样。课上的四档：</p>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>观察</td>
+<td>直接看到的事实</td>
+</tr>
+<tr>
+<td>推导</td>
+<td>从看到的事实算出来、推出来的</td>
+</tr>
+<tr>
+<td>推断</td>
+<td>合理，但还没证实</td>
+</tr>
+<tr>
+<td>未知</td>
+<td>现在的证据查不到</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-部分给火箭页的-12-条结论分档">A 部分：给火箭页的 12 条结论分档</h2>
+<p>研究对象：<code>lu.wiki/edulab/rocket/</code>（神舟发射与返回 3D 教学页）。下面这些「依据」都是 2026-12-06/07 实测记录（课程包 <code>02-火箭页研究/证据表.md</code>、<code>01-火箭页-证据表与预录说明.md</code> 和技术核验记录）。请你根据<strong>结论 + 依据</strong>，给每条填一个档位。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>结论</th>
+<th>依据</th>
+<th>你填的档位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>页面的 32 个网络请求全部来自 lu.wiki，没有外部请求</td>
+<td>浏览器 Network 面板请求清单</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>页面用了 three.js 三维库</td>
+<td>importmap 指向 three.module.js，请求清单里有 three.js 模块</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>浏览器里 WebGL 2.0 可用</td>
+<td>浏览器上下文返回 WebGL 2.0</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>主脚本 lab-rocket.js 约 2.53 MB，代码是混淆过的</td>
+<td>文件大小 2,526,575 字节；打开看到 <code>_0x</code> 开头的变量名</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>项目采用了模块化打包</td>
+<td>17 个脚本请求，three.js 的扩展分模块加载</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>章节切换由一套统一的状态管理控制</td>
+<td>切章节时，场景、遥测、知识点三处同时变化</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>物理计算的积分步长和阻尼系数是多少</td>
+<td>混淆代码里没读到，运行观察也看不出</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>页面左侧共有 13 个章节</td>
+<td>页面上数出来：01 认识长征二号F … 13 发射场巡礼</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>页面的 HTML 文件有 151 行</td>
+<td><code>curl</code> 下载后 <code>wc -l</code> 计数</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>右侧知识点内容存在一个单独的数据文件里</td>
+<td>请求清单里没有看到单独的数据文件请求；混淆脚本里能否找到未确认</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>页面没有任何后端业务接口</td>
+<td>请求清单里没有 XHR/Fetch 业务请求；脚本里 <code>fetch(</code>、<code>XMLHttpRequest</code>、<code>/api/</code> 命中 0 次</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>火箭上升时遥测曲线跟着变，所以页面里有一套随时间更新的物理计算</td>
+<td>点「点火与起飞」后火箭上升、曲线变化，但没读到对应代码</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="b-部分换一个你自己的网页">B 部分：换一个你自己的网页</h2>
+<p>挑一个你常用的教学网页或在线工具（不要挑需要登录、涉及个人信息的系统），按课上的顺序看一遍：先用一遍 → F12 看 Network（刷新一次）→ 看 Sources 里有哪些脚本 → Console 有没有报错。写 6 条结论，四个档位每档至少 1 条。格式：</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>结论</th>
+<th>档位</th>
+<th>依据（看到了什么 / 怎么算的 / 为什么这样猜 / 要怎么查）</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h2 id="验收标准">验收标准</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />A 部分对照示例答案，<strong>至少 10 条一致</strong>。</label></li>
+<li><label><input type="checkbox" />A、B 两部分里，每条「推断」的依据都写成「可能……，因为看到了……」。</label></li>
+<li><label><input type="checkbox" />每条「未知」都写了「要确认它，需要什么证据」。</label></li>
+<li><label><input type="checkbox" />B 部分没有把「我觉得」「应该是」写成观察。</label></li>
+<li><label><input type="checkbox" />B 部分没有研究需要登录或含个人信息的系统。</label></li>
+</ul>
+<h2 id="进阶可选">进阶（可选）</h2>
+<p>为 B 部分的网页写一张能力卡（八格：教学目标、使用者、输入、核心规则、数据与素材、技术实现、输出、验收），只保留一个你想做的「最小版」功能。课上 D4 演示里有完整格式。</p>
+
+</div>
+<div class="footer">雷课 · 第 6 课 · 2026-12 · 本页内容来自第 6 课授课资料包。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

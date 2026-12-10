@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>D8 阈值与复核台｜照着做</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 阈值与复核台</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l6.html">课程主页</a><a href="../materials.html">教学资料</a><a href="../demos.html">互动演示</a><a href="../exercises.html">学员练习</a></nav>
+<div class="doc">
+<h1 id="d8-阈值与复核台照着做">D8 阈值与复核台｜照着做</h1>
+<p><strong>这个演示教什么</strong>：混淆矩阵告诉你错在哪；阈值不是技术问题，是你每天能复核多少条的问题；换了校准就要重新定线；错误分析先分清「模型错」还是「答案错」。（第六章）</p>
+<h2 id="一不写代码的做法excel--wps">一、不写代码的做法（Excel / WPS）</h2>
+<p>打开 <code>../学员练习包/数据/测试集预测-192条.csv</code>：</p>
+<ol type="1">
+<li><strong>混淆矩阵</strong>：插入数据透视表，行放 <code>true</code>，列放 <code>pred</code>，值放计数。</li>
+<li><strong>阈值</strong>：新建一列 <code>去向</code> = <code>IF(confidence&gt;=0.85,"自动","复核")</code>；再新建一列 <code>错了吗</code> = <code>IF(pred=true,0,1)</code>。数一数「复核」多少条、「自动」里 <code>错了吗</code>=1 的有几条。把 0.85 换成 0.86、0.90、0.95 再数。</li>
+<li><strong>校准</strong>：把公式里的 <code>confidence</code> 换成 <code>confidence_cal</code>，阈值 0.90，再数一次复核条数。</li>
+</ol>
+<h2 id="二提示词让-ai-编程工具做一个同样的页面">二、提示词（让 AI 编程工具做一个同样的页面）</h2>
+<p>把 CSV 交给 AI，加这段话：</p>
+<pre class="text"><code>请用这个 CSV 做一个单文件 HTML 网页「阈值与复核台」，数据直接写进网页，不引用外部链接，手机能看。各列：text 原文、true 标注答案、pred 模型判断、confidence 校准前置信度、pred_cal 和 confidence_cal 校准后的判断和置信度。
+- 阈值滑块 0.50–0.99（步长 0.01）；下拉框选「校准前 / 校准后」。
+- 置信度 ≥ 阈值算「自动处理」，否则「复核」。显示：自动处理条数和占比、自动处理里判对的比例、复核条数、放行的错误（自动处理里 pred≠true 的条数）、被复核拦下的错误。
+- 一个输入框「每天最多能复核 N 条」，自动算出满足条件的最高阈值。
+- 3×3 混淆矩阵（行 = true，列 = pred，类别顺序：正向、中性、负向），点格子在下方列出对应原文；可以勾选「只看自动处理的部分」。
+- 分类别精确率、召回率、F1 表；按置信度 0.7–0.8、0.8–0.9、0.9–1.0 分箱，显示每箱条数、平均置信度、实际判对比例。</code></pre>
+<h2 id="三进阶证明那-9-个错误是标签噪声">三、进阶：证明那 9 个「错误」是标签噪声</h2>
+<p>这一步要能运行 Python（不会就交给 AI 编程工具）。思路：<code>数据/gen_train_data.py</code> 用固定随机种子生成数据，生成时故意把约 5% 的标签改错。</p>
+<pre class="text"><code>请复制一份 gen_train_data.py（不要改原文件），在复制品里只做一处修改：每条数据多记两列——design（改错之前的标签 sent）和 noise（label 是否不等于 sent，是则 1）。运行它，然后：
+1. 确认生成的 id、topic、sentiment、text 四列与原来的「训练数据-社交媒体-1500.csv」完全一致；
+2. 数一数 noise=1 的有几行；
+3. 按 text 去重（保留第一次出现），和「测试集预测-192条.csv」按 text 合并，找出 pred≠true 的行，看它们的 noise 是多少；
+4. 统计 pred 等于 design 的有几行。</code></pre>
+<h2 id="四验收点全部来自课程包真实数据">四、验收点（全部来自课程包真实数据）</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />混淆矩阵：正向行 53 / 2 / 3，中性行 0 / 71 / 2，负向行 2 / 0 / 59；准确率 95.31%。</label></li>
+<li><label><input type="checkbox" />正向 精确率 96.36%、召回率 91.38%、F1 93.81%；负向 92.19%、96.72%、94.40%。</label></li>
+<li><label><input type="checkbox" />校准前：阈值 0.85 → 复核 15、放行错误 7；0.86 → 19、7；0.90 → 55、7；0.95 → 157、1。</label></li>
+<li><label><input type="checkbox" />每天最多复核 20 条 → 阈值最高 0.86。</label></li>
+<li><label><input type="checkbox" />校准后、阈值 0.90 → 复核 6 条。</label></li>
+<li><label><input type="checkbox" />分箱（校准前）：0.8–0.9 共 52 条，平均 0.868，实际 0.962；0.9–1.0 共 137 条，平均 0.937，实际 0.949。</label></li>
+<li><label><input type="checkbox" />进阶：1,500 行里 noise=1 的 66 行；测试集判错的 9 行 noise 全是 1；pred 等于 design 的 192/192。</label></li>
+</ul>
+
+</div>
+<div class="footer">雷课 · 第 6 课 · 2026-12 · 本页内容来自第 6 课授课资料包。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

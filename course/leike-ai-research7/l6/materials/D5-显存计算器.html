@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>D5 显存计算器｜照着做</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 显存计算器</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l6.html">课程主页</a><a href="../materials.html">教学资料</a><a href="../demos.html">互动演示</a><a href="../exercises.html">学员练习</a></nav>
+<div class="doc">
+<h1 id="d5-显存计算器照着做">D5 显存计算器｜照着做</h1>
+<p><strong>这个演示教什么</strong>：权重大小 ≈ 参数量 × 每参数字节数；先按内存选一档，能跑、够快、够用比参数最大更重要；训练要的内存远大于推理。（第四章）</p>
+<h2 id="一提示词">一、提示词</h2>
+<pre class="text"><code>请做一个单文件 HTML 网页「显存计算器」（不引用外部链接，手机能看）：
+- 选择电脑内存：8、16、24、32、48、64 GB。
+- 选择用途：推理 / 训练。
+- 参数量滑块，可选值：0.6、1.7、3、4、7、8、9.7、14、27、32、35、70 B。
+- 精度：FP16（2 字节）、INT8（1 字节）、INT4（0.5 字节）。
+- 「预留内存」滑块 0–12 GB（默认 4），旁边写明「这是自己设的预留量，不是测量值」。
+- 计算：理论权重 = 参数量 × 每参数字节数（GB）。推理时：权重 + 预留 ≤ 内存 显示绿色「装得下」；权重 ≤ 内存但加预留超了显示黄色「勉强」；权重本身超过内存显示红色「装不下」。训练时不做推算，只显示「训练还要存梯度、优化器状态和中间结果，通常是推理的数倍」，并列出一个真实对照：0.6B 模型 FP16 权重 1.2 GB，公开复现的全参训练峰值约 34 GB（公开复现口径）。
+- 用一条横条表示：深色是权重、浅色是预留、红线是内存。
+- 按内存显示建议：8 GB → 0.5B–2B 量化模型；16 GB → 3B–4B；24 GB → 4B–8B；32 GB → 7B–14B；48/64 GB → 更大模型与长上下文。
+- 下方一张表对比公式和真实大小：qwen3:1.7b 实际 1.4 GB；qwen3.5:4b 约 2.6 GB（Q4_K_M，模型库标注）；qwen3.5:9b（9.7B）约 7.6 GB。</code></pre>
+<h2 id="二复现步骤">二、复现步骤</h2>
+<ol type="1">
+<li>提示词交给 AI，保存成 <code>我的显存计算器.html</code>，打开。</li>
+<li>按下面验收点逐项操作。</li>
+<li>选你自己电脑的内存（Windows：设置→系统→关于；Mac：苹果菜单→关于本机），找出能装下的最大参数量。</li>
+<li>已装 Ollama 的老师：运行 <code>ollama list</code> 看你装了的模型实际多大，和公式比一比。</li>
+</ol>
+<h2 id="三验收点">三、验收点</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />16 GB、7B、FP16、预留 4 GB → 权重 14 GB，黄色「勉强」。</label></li>
+<li><label><input type="checkbox" />同上换 INT4 → 3.5 GB，绿色，合计 7.5 GB。</label></li>
+<li><label><input type="checkbox" />70B、INT4 → 35 GB，16 GB 下红色「装不下」。</label></li>
+<li><label><input type="checkbox" />8 GB、1.7B、INT4 → 0.85 GB，绿色；建议显示「0.5B–2B」。</label></li>
+<li><label><input type="checkbox" />训练、0.6B、FP16 → 1.2 GB，并显示约 34 GB 的公开复现对照。</label></li>
+<li><label><input type="checkbox" />公式与真实大小对照：1.7B 按 INT4 公式 0.85 GB，实际 1.4 GB——能说出「实际比公式大，是因为量化文件有额外信息、部分权重精度更高；公式只用来估数量级」。</label></li>
+</ul>
+
+</div>
+<div class="footer">雷课 · 第 6 课 · 2026-12 · 本页内容来自第 6 课授课资料包。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>
