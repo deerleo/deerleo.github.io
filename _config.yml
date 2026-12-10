@@ -53,3 +53,8 @@ exclude:
   - vendor/bundle
   - Gemfile
   - Gemfile.lock
+  # 2026-12-10：edulab 的构建工作目录，不是站点页面内容。
+  # tools/ 是截图工作区（约 1.1GB PNG），docs/ 是内部分析报告（约 58MB），
+  # 站点页面均不引用；随 Pages 构建会把产物推到 2GB，超过 1GB 告警线导致部署超时。
+  - edulab/tools
+  - edulab/docs
