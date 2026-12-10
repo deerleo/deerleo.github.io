@@ -3,7 +3,7 @@
 <body class="mode-read"><header class="topbar"><img class="tb-logo no-print" src="../assets/img/leike-logo.png" alt="雷课"><div class="brand">第6课 · 全课练习提示词</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
 <main class="wrap"><div class="hero"><div class="eyebrow">覆盖全课件 · 要点式</div><h1>全课练习提示词（34 条）</h1><div class="sub">按八章顺序，把课件里每个能动手的点写成一条提示词。只给要点和验收，不写长篇；复制后按自己的材料补占位符即可。</div></div>
 <nav class="subnav"><a href="../index.html">课程主页</a><a href="../prompts.html">环境提示词</a><a href="../demos.html">互动演示</a><a href="../materials.html">教学资料</a><a href="../exercises.html">学员练习</a></nav>
-<div class="note"><b>整包下载：</b><a href="files/第6课-全课练习提示词.zip" download>第6课-全课练习提示词.zip</a>（Windows 编码）<span class="cite">· macOS 用 <a href="files/utf8/第6课-全课练习提示词.zip" download>UTF-8 版</a></span>。占位符用尖括号标出，替换成自己的材料即可。</div>
+<div class="note"><b>整包下载：</b><a href="files/第6课-全课练习提示词.zip" download>第6课-全课练习提示词.zip</a>（Windows 编码）<span class="cite">· macOS 用 <a href="files/utf8/第6课-全课练习提示词.zip" download>UTF-8 版</a></span>。占位符用尖括号标出，替换成自己的材料即可。需要数据的提示词，卡片里直接给了下载链接——先下载，再上传给 AI。</div>
 <div class="cards">
 <div class="card"><h3>1 · 问题归因</h3><p class="meta">第一章 · 课件 P04</p>
 <pre class="codebox small" id="q1">我遇到的问题是：&lt;现象&gt;。按四步逐条问我（能否引原文、贴规则是否变稳、换数据是否漏步、同数据是否前后不一致），每次只问一个；最后给诊断层次、优先动哪一层、对应章节和一个今天能做的动作。</pre>
@@ -11,8 +11,8 @@
 <div class="card"><h3>2 · 选工程方法</h3><p class="meta">第一章 · 课件 P05</p>
 <pre class="codebox small" id="q2">问题：&lt;描述&gt;。判断该动哪一层——提示词、上下文、工作流、质检、专用模型，给理由和最小动作；不要五个方法都上一遍。</pre>
 <div class="actions"><button class="btn ghost" data-copy="q2">复制</button><a class="btn ghost" href="files/prompts6/02-选工程方法.md" download>.md</a></div></div>
-<div class="card"><h3>3 · 子任务隔离</h3><p class="meta">第二章 · 课件 P17</p>
-<pre class="codebox small" id="q3">把 &lt;批量任务&gt; 拆成互不依赖的小批：每批先注入同一份口径和输出格式，批间不共享推理，只回传编号/结论/置信度/依据，最后统一汇总。适用于批量分类、文献初筛。</pre>
+<div class="card"><h3>3 · 子任务隔离</h3><p class="meta">第二章 · 课件 P17</p><p class="small">需要上传：<a href="exercises/数据/课程反馈-200条.csv" download>课程反馈 200 条 CSV</a>（先下载，再上传给 AI）</p>
+<pre class="codebox small" id="q3">把「我上传的 CSV」这类批量任务拆成互不依赖的小批：每批先注入同一份口径和输出格式，批间不共享推理，只回传编号/结论/置信度/依据，最后统一汇总。适用于批量分类、文献初筛。</pre>
 <div class="actions"><button class="btn ghost" data-copy="q3">复制</button><a class="btn ghost" href="files/prompts6/03-子任务隔离.md" download>.md</a></div></div>
 <div class="card"><h3>4 · 上下文分层与落盘</h3><p class="meta">第二章 · 课件 P13–P16</p>
 <pre class="codebox small" id="q4">把材料分三类：每次都要的硬规则、这次才要的资料、只用一次的大材料。输出 AGENTS.md 目录、按需读取索引、落盘位置；大段材料不要抄进规则文件。</pre>
@@ -47,8 +47,8 @@
 <div class="card"><h3>14 · 显存估算</h3><p class="meta">第四章 · 课件 P40–P43</p>
 <pre class="codebox small" id="q14">内存 &lt;GB&gt;、用途 &lt;推理/训练&gt;、参数 &lt;B&gt;、精度 &lt;FP16/INT8/INT4&gt;。算权重、推理开销、训练峰值，给绿/黄/红；按内存推荐一档模型并说明理由。</pre>
 <div class="actions"><button class="btn ghost" data-copy="q14">复制</button><a class="btn ghost" href="files/prompts6/14-显存估算.md" download>.md</a></div></div>
-<div class="card"><h3>15 · 本地跑通并断网复跑</h3><p class="meta">第四章 · 课件 P44–P46</p>
-<pre class="codebox small" id="q15">用 Ollama 跑 &lt;材料&gt;：先联网跑一遍记录输入输出耗时，再断网跑同样输入；给「数据没离开本机」的验证记录。失败时说卡在哪一层。</pre>
+<div class="card"><h3>15 · 本地跑通并断网复跑</h3><p class="meta">第四章 · 课件 P44–P46</p><p class="small">需要上传：<a href="exercises/数据/课程反馈-200条.csv" download>课程反馈 200 条 CSV</a>（先下载，再上传给 AI）</p>
+<pre class="codebox small" id="q15">用 Ollama 处理我上传的材料：先联网跑一遍记录输入输出耗时，再断网跑同样输入；给「数据没离开本机」的验证记录。失败时说卡在哪一层。</pre>
 <div class="actions"><button class="btn ghost" data-copy="q15">复制</button><a class="btn ghost" href="files/prompts6/15-本地跑通并断网复跑.md" download>.md</a></div></div>
 <div class="card"><h3>16 · 本地工具选型</h3><p class="meta">第四章 · 课件 P42</p>
 <pre class="codebox small" id="q16">系统 &lt;Win/Mac/Linux&gt;、内存 &lt;GB&gt;、用途 &lt;对话/批量/服务&gt;。在 Ollama、llama.cpp、LM Studio、vLLM 里选一个，给理由和最小安装路径。</pre>
@@ -59,8 +59,8 @@
 <div class="card"><h3>18 · 标签卡</h3><p class="meta">第五章 · 课件 P58</p>
 <pre class="codebox small" id="q18">把 &lt;判断&gt; 写成标签卡：定义一句话、每类正反例各 2、边界例与判法、置信度规则、转人工条件；给 5 条自测样例。</pre>
 <div class="actions"><button class="btn ghost" data-copy="q18">复制</button><a class="btn ghost" href="files/prompts6/18-标签卡.md" download>.md</a></div></div>
-<div class="card"><h3>19 · 数据泄漏检查</h3><p class="meta">第五章 · 课件 P60–P61</p>
-<pre class="codebox small" id="q19">数据：&lt;路径&gt;。随机切分跑一次，记录准确率和测试集句子出现过的比例；再按句子分组切分跑一次；对比判断是否泄漏，给可复跑脚本和结论边界。</pre>
+<div class="card"><h3>19 · 数据泄漏检查</h3><p class="meta">第五章 · 课件 P60–P61</p><p class="small">需要上传：<a href="exercises/数据/社交媒体样例-1200条.csv" download>社交媒体样例 1200 条 CSV</a>（先下载，再上传给 AI）</p>
+<pre class="codebox small" id="q19">用我上传的文本数据：随机切分跑一次，记录准确率和测试集句子出现过的比例；再按句子分组切分跑一次；对比判断是否泄漏，给可复跑脚本和结论边界。</pre>
 <div class="actions"><button class="btn ghost" data-copy="q19">复制</button><a class="btn ghost" href="files/prompts6/19-数据泄漏检查.md" download>.md</a></div></div>
 <div class="card"><h3>20 · 一句话判别器 JSON</h3><p class="meta">第五章 · 课件 P52–P53</p>
 <pre class="codebox small" id="q20">把 &lt;判断&gt; 做成一句话判别器：三类输出或三档分、边界例、低于阈值转复核；定义 JSON（text/label/confidence/probabilities）；10 条自测并核对自动+复核数量。</pre>
@@ -68,14 +68,14 @@
 <div class="card"><h3>21 · Jev 三原语</h3><p class="meta">第五章 · 课件 P53</p>
 <pre class="codebox small" id="q21">把 &lt;判断&gt; 拆成 Boolean（是/否）、Choice（多选一）、Score（打分）三种原语，分别给字段、取值范围、边界例；说明哪种最适合当前任务。</pre>
 <div class="actions"><button class="btn ghost" data-copy="q21">复制</button><a class="btn ghost" href="files/prompts6/21-Jev 三原语.md" download>.md</a></div></div>
-<div class="card"><h3>22 · 基线训练与指标</h3><p class="meta">第六章 · 课件 P66–P71</p>
-<pre class="codebox small" id="q22">用 &lt;数据/脚本&gt; 跑基线：数据集大小、准确率、混淆矩阵、每类 P/R/F1；指出最容易被混淆的两类。</pre>
+<div class="card"><h3>22 · 基线训练与指标</h3><p class="meta">第六章 · 课件 P66–P71</p><p class="small">需要上传：<a href="exercises/数据/社交媒体训练数据-1500条.csv" download>社交媒体训练数据 1500 条</a> · <a href="exercises/数据/测试集预测-192条.csv" download>测试集预测 192 条</a> · <a href="materials/数据/train_eval_main.py" download>训练评测脚本</a>（先下载，再上传给 AI）</p>
+<pre class="codebox small" id="q22">用我上传的训练数据与脚本跑基线：数据集大小、准确率、混淆矩阵、每类 P/R/F1；指出最容易被混淆的两类。</pre>
 <div class="actions"><button class="btn ghost" data-copy="q22">复制</button><a class="btn ghost" href="files/prompts6/22-基线训练与指标.md" download>.md</a></div></div>
-<div class="card"><h3>23 · 阈值与复核量</h3><p class="meta">第六章 · 课件 P72–P73</p>
-<pre class="codebox small" id="q23">按 0.5–0.95 逐档给自动数、复核数、放行错误数；结合每天最多复核 &lt;N&gt; 条推荐阈值，说明理由；提醒测试集只用一次。</pre>
+<div class="card"><h3>23 · 阈值与复核量</h3><p class="meta">第六章 · 课件 P72–P73</p><p class="small">需要上传：<a href="exercises/数据/测试集预测-192条.csv" download>测试集预测 192 条</a>（先下载，再上传给 AI）</p>
+<pre class="codebox small" id="q23">用我上传的测试集预测，按 0.5–0.95 逐档给自动数、复核数、放行错误数；结合每天最多复核 &lt;N&gt; 条推荐阈值，说明理由；提醒测试集只用一次。</pre>
 <div class="actions"><button class="btn ghost" data-copy="q23">复制</button><a class="btn ghost" href="files/prompts6/23-阈值与复核量.md" download>.md</a></div></div>
-<div class="card"><h3>24 · 错误分析</h3><p class="meta">第六章 · 课件 P75、P79</p>
-<pre class="codebox small" id="q24">这些是判错样例：&lt;文件&gt;。逐条分标签噪声/边界模糊/真错/数据问题，统计占比；回答哪些是模型问题、哪些是数据问题、换数据最可能在哪退化。</pre>
+<div class="card"><h3>24 · 错误分析</h3><p class="meta">第六章 · 课件 P75、P79</p><p class="small">需要上传：<a href="exercises/数据/测试集预测-192条.csv" download>测试集预测 192 条</a>（先下载，再上传给 AI）</p>
+<pre class="codebox small" id="q24">这些是我上传的判错样例。逐条分标签噪声/边界模糊/真错/数据问题，统计占比；回答哪些是模型问题、哪些是数据问题、换数据最可能在哪退化。</pre>
 <div class="actions"><button class="btn ghost" data-copy="q24">复制</button><a class="btn ghost" href="files/prompts6/24-错误分析.md" download>.md</a></div></div>
 <div class="card"><h3>25 · 训练曲线与过拟合</h3><p class="meta">第六章 · 课件 P64</p>
 <pre class="codebox small" id="q25">给训练/验证曲线：&lt;数据&gt;。判断过拟合从哪一轮开始、依据是什么；给三条处理（早停/正则/加数据）和各自代价。</pre>
@@ -93,7 +93,7 @@
 <pre class="codebox small" id="q29">为 &lt;模型&gt; 生成模型卡：训练数据、指标、测试集、局限、版本、复现命令；再给一页实验记录模板。</pre>
 <div class="actions"><button class="btn ghost" data-copy="q29">复制</button><a class="btn ghost" href="files/prompts6/29-模型卡与实验记录.md" download>.md</a></div></div>
 <div class="card"><h3>30 · 一进一出接口</h3><p class="meta">第七章 · 课件 P84–P87</p>
-<pre class="codebox small" id="q30">把 &lt;模型&gt; 包成本地 HTTP 接口：输入一句话，返回标签/置信度/概率，低阈值转复核；给 curl 实测、最小网页、数据流向验证、部署与回退各三条。</pre>
+<pre class="codebox small" id="q30">把训练好的模型包成本地 HTTP 接口：输入一句话，返回标签/置信度/概率，低阈值转复核；给 curl 实测、最小网页、数据流向验证、部署与回退各三条。</pre>
 <div class="actions"><button class="btn ghost" data-copy="q30">复制</button><a class="btn ghost" href="files/prompts6/30-一进一出接口.md" download>.md</a></div></div>
 <div class="card"><h3>31 · 接入本地模型</h3><p class="meta">第七章 · 课件 P85–P86</p>
 <pre class="codebox small" id="q31">把 &lt;工具&gt; 接到本地模型：确认接入方式（OpenAI 兼容/环境变量/配置文件），给最小配置；用只读任务验证请求确实到本地，再测模型没起时的错误提示。</pre>
