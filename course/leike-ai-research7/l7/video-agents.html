@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>视频制作 Agent 集群 · 7 个角色提示词 · 第7课</title>
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/extra.css">
+<link rel="icon" href="../assets/img/leike-logo.png">
+<style>
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.flow .f{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);font-size:13px}
+.flow .f b{display:block;font-size:14px;margin-bottom:4px}
+.gate{background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px}
+.gate b{color:#c0392b}
+</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../assets/img/leike-logo.png" alt="雷课"><div class="brand">第7课 · 视频 Agent 集群</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">6 个角色 · 1 个动画 Skill · 红灯不交付</div><h1>视频制作 Agent 集群</h1><div class="sub">把一条 42 秒宣传片拆成策划、脚本分镜、素材、动画、声音、质检六段。动画角色接 huashu-art-motion：先镜头表、再 lint、逐镜渲染、抽帧对照、拼接、qa、交付。真实截图仍是主画面，动画只补没有实拍素材的段落。</div></div>
+<nav class="subnav"><a href="../l7.html">课程主页</a><a href="dsh-workbench.html">DSH 工作台</a><a href="prompts-advanced.html">高阶 10 条</a><a href="prompts.html">基础 30 条</a><a href="data.html">数据下载</a><a href="courseware/">在线课件</a></nav>
+<div class="note"><b>为什么用动画 Skill：</b>huashu-art-motion 不是「生成一段视频」，它把动画拆成镜头表、画风/色板/角色锁定、逐镜代码渲染、抽帧检查和交付门。对 Agent 集群来说，这正好给「动画」角色一套可验收的工序，而不是让模型自由发挥。<br><b>整包下载：</b><a href="files/第7课-视频Agent集群提示词.zip" download>第7课-视频Agent集群提示词.zip</a>（7 条，UTF-8）</div>
+<div class="note"><b>三条硬边界：</b>①script.json 是唯一时间真相，所有角色按它对时间；②真实截图、照片、录像优先满幅使用，动画只补空镜；③deliver.py 红灯不交付，整片重做不如定位到一镜返工。</div>
+<h2>六角色产线</h2>
+<div class="flow">
+  <div class="f"><b>内容策划</b>需求卡、产品资料 → 主张与叙事结构 · 人工确认方向</div>
+  <div class="f"><b>脚本与分镜</b>叙事结构 → script.json + 镜头表 · 人工确认脚本</div>
+  <div class="f"><b>素材与画面</b>真实截图/录像 → 满幅素材与标注 · 人工核对素材</div>
+  <div class="f"><b>动画</b>镜头表 + Skill → 每镜 mp4 + 抽帧 · lint 红灯停</div>
+  <div class="f"><b>配音与声音</b>script.json → 旁白/配乐/混音 · 人工试听</div>
+  <div class="f"><b>质检与交付</b>成片 → 六项检查 + qa/deliver · 人工发布确认</div>
+</div>
+
+<div class="step" id="v1" style="border-left:3px solid #c0392b;padding-left:14px;margin:26px 0 8px"><h2>1 · 总控：把一条 42 秒片子拆成六个角色</h2><div style="color:var(--mute);font-size:13px">对应课件：第 4 章 P48</div></div>
+<section class="card prompt-card" style="margin:8px 0 18px"><p class="small"><b>为什么这一步先做：</b>角色拆错，后面全乱；先把交接物和人工卡点定死，再让任何角色开工。</p><p class="small"><b>前置/输入：</b>需求卡、产品资料、调研笔记、目标时长与规格。</p><p class="small"><b>提示词：</b>下面整段复制给对应角色，不用改字。</p><pre class="codebox small" id="code-v1">把一条 42 秒、1920×1080、30fps 的科研教学宣传片拆成六个角色：内容策划、脚本与分镜、素材与画面、动画、配音与声音、质检与交付。先不要生成任何画面。输出一张产线表：每个角色的输入、产物文件名、交给谁、人工卡点。硬规则：script.json 是唯一时间真相，所有角色按它对齐；每个角色只拿自己需要的材料；上游产物不合格，下游拒收并退回；真实截图和成片素材优先，动画只补没有实拍素材的段落。最后指出哪两个卡点最容易漏。</pre><p class="small"><b>跑完你会看到：</b>一张六角色产线表；每个角色有输入、产物、下游、卡点；两个最易漏卡点。</p><div class="gate"><b>验收门：</b>六个角色齐全；script.json 被定为唯一时间真相；每个交接有文件名；人工卡点明确。　不过就退回上一环，不要进下一段。</div><div class="actions"><button class="btn ghost" data-copy="code-v1">复制提示词</button><a class="btn ghost" href="files/video-agents/01-总控.md" download>下载本条 .md</a></div></section>
+
+<div class="step" id="v2" style="border-left:3px solid #c0392b;padding-left:14px;margin:26px 0 8px"><h2>2 · 策划：一句话主张 + 三个支撑点</h2><div style="color:var(--mute);font-size:13px">对应课件：第 4 章 P48</div></div>
+<section class="card prompt-card" style="margin:8px 0 18px"><p class="small"><b>为什么这一步先做：</b>42 秒装不下十个卖点；先逼出主张和证据，再谈画面。</p><p class="small"><b>前置/输入：</b>需求卡、产品资料、调研笔记。</p><p class="small"><b>提示词：</b>下面整段复制给对应角色，不用改字。</p><pre class="codebox small" id="code-v2">读需求卡、产品资料和调研笔记，输出选题与叙事结构：一句话主张、三个支撑点、每个支撑点用什么证据（真实截图、数据或演示）、目标观众看完要记住什么。不要写脚本，不要分镜。输出一张叙事结构表：段落、主张、证据、时长建议、风险。最后给两个可选开头，说明哪个更适合 42 秒。</pre><p class="small"><b>跑完你会看到：</b>一句话主张；三个支撑点及各自证据；一张叙事结构表；两个开头及选择理由。</p><div class="gate"><b>验收门：</b>主张能用一句话说完；每个支撑点有真实证据；总时长建议不超过 42 秒；开头不是标题卡。　不过就退回上一环，不要进下一段。</div><div class="actions"><button class="btn ghost" data-copy="code-v2">复制提示词</button><a class="btn ghost" href="files/video-agents/02-策划.md" download>下载本条 .md</a></div></section>
+
+<div class="step" id="v3" style="border-left:3px solid #c0392b;padding-left:14px;margin:26px 0 8px"><h2>3 · 脚本分镜：script.json + 镜头表</h2><div style="color:var(--mute);font-size:13px">对应课件：第 4 章 P48</div></div>
+<section class="card prompt-card" style="margin:8px 0 18px"><p class="small"><b>为什么这一步先做：</b>script.json 是唯一时间真相；镜头表不锁画风、色板、角色，后面每一镜都会跑偏。</p><p class="small"><b>前置/输入：</b>上一阶段的叙事结构；真实截图与素材。</p><p class="small"><b>提示词：</b>下面整段复制给对应角色，不用改字。</p><pre class="codebox small" id="code-v3">把叙事结构写成 script.json，作为唯一时间真相：每个场景有 start/end、旁白、屏上字（不超过 8 字）、画面类型（真实截图/动画/图表）、素材路径、交给谁。再写镜头表.md：每镜 2–6 秒，写清画面里的物、它在做什么、镜头运动、屏上字、做法；开头 3 秒必须是一个具体场景，不是标题；全片锁一套画风、一套色板、一种角色处理。写完先跑 huashu-art-motion 的 storyboard_lint，红灯就改，红灯没清不许进入动画。</pre><p class="small"><b>跑完你会看到：</b>script.json；镜头表.md；lint 结果；每个场景的画面类型与素材路径。</p><div class="gate"><b>验收门：</b>script.json 时间轴闭合；每镜 2–6 秒；画风/色板/角色三行锁定；lint 红灯为零。　不过就退回上一环，不要进下一段。</div><div class="actions"><button class="btn ghost" data-copy="code-v3">复制提示词</button><a class="btn ghost" href="files/video-agents/03-脚本分镜.md" download>下载本条 .md</a></div></section>
+
+<div class="step" id="v4" style="border-left:3px solid #c0392b;padding-left:14px;margin:26px 0 8px"><h2>4 · 动画角色：按 huashu-art-motion 轨道档逐镜出片</h2><div style="color:var(--mute);font-size:13px">对应课件：第 4 章 P48</div></div>
+<section class="card prompt-card" style="margin:8px 0 18px"><p class="small"><b>为什么这一步先做：</b>动画不是「让模型画几张图」；是把镜头表变成可渲染的片段，每一镜都过 lint、抽帧和画风检查。</p><p class="small"><b>前置/输入：</b>script.json、镜头表.md、真实素材；已安装 huashu-art-motion 技能。</p><p class="small"><b>提示词：</b>下面整段复制给对应角色，不用改字。</p><pre class="codebox small" id="code-v4">你是动画角色，使用 huashu-art-motion 技能，按轨道档执行。先读技能 SKILL.md，确认轨道档流程。输入是 script.json 和镜头表.md，只做标记为「动画」的镜头，真实截图镜头不碰。执行顺序：①镜头表先锁画风、色板、角色三行；②跑 storyboard_lint，红灯清零；③复制 engine 到代码工程，逐镜渲染，单个参数化片段不超过 8 秒，所有片段同一个 theme；④每镜抽 0.5 秒和 2 秒两帧，排成一排对照镜头表；⑤按镜头表顺序硬切拼接，输出 成片_无音.mp4。硬规则：不照搬示例构图；不出现蓝紫渐变、星空、霓虹；每镜必须有具体的物和动作；有真实素材的段落必须满幅用素材。输出：镜头表、lint 结果、每镜 mp4、抽帧联系表、无音成片。</pre><p class="small"><b>跑完你会看到：</b>每镜 mp4；抽帧联系表；lint 清零记录；无音成片；画风与色板一致性说明。</p><div class="gate"><b>验收门：</b>lint 红灯为零；每镜有抽帧；全片同一画风/色板；真实素材段落没有被代码画替代；无音成片可播放。　不过就退回上一环，不要进下一段。</div><div class="actions"><button class="btn ghost" data-copy="code-v4">复制提示词</button><a class="btn ghost" href="files/video-agents/04-动画角色.md" download>下载本条 .md</a></div></section>
+
+<div class="step" id="v5" style="border-left:3px solid #c0392b;padding-left:14px;margin:26px 0 8px"><h2>5 · 声音：旁白、配乐、混音对时间</h2><div style="color:var(--mute);font-size:13px">对应课件：第 4 章 P48</div></div>
+<section class="card prompt-card" style="margin:8px 0 18px"><p class="small"><b>为什么这一步先做：</b>声音不是最后贴一层；旁白时间点必须回到 script.json，否则画面和口播会对不上。</p><p class="small"><b>前置/输入：</b>script.json 旁白与时间点、音色配置。</p><p class="small"><b>提示词：</b>下面整段复制给对应角色，不用改字。</p><pre class="codebox small" id="code-v5">读 script.json 的旁白和时间点，生成配音与配乐：旁白按场景切分，语速与时长对齐 script.json；配乐只做底，不抢人声；混音后整体响度 -16 LUFS，真峰值 -1 dBTP。输出旁白 wav、配乐轨、混音说明、每个场景的起止时间核对表。任何一句旁白与 script.json 时间差超过 0.3 秒就标红。</pre><p class="small"><b>跑完你会看到：</b>旁白 wav；配乐轨；混音说明；场景时间核对表；超差标红清单。</p><div class="gate"><b>验收门：</b>每句旁白对齐 script.json；响度与真峰值达标；超差 0 条或已改稿。　不过就退回上一环，不要进下一段。</div><div class="actions"><button class="btn ghost" data-copy="code-v5">复制提示词</button><a class="btn ghost" href="files/video-agents/05-声音.md" download>下载本条 .md</a></div></section>
+
+<div class="step" id="v6" style="border-left:3px solid #c0392b;padding-left:14px;margin:26px 0 8px"><h2>6 · 质检交付：六种做坏方式 + 红灯不交付</h2><div style="color:var(--mute);font-size:13px">对应课件：第 4 章 P48、第 7 章 P82</div></div>
+<section class="card prompt-card" style="margin:8px 0 18px"><p class="small"><b>为什么这一步先做：</b>成片好不好，不看感觉，看能不能逐条指出问题和证据帧。</p><p class="small"><b>前置/输入：</b>成片、字幕、封面、script.json、镜头表、qa 输出。</p><p class="small"><b>提示词：</b>下面整段复制给对应角色，不用改字。</p><pre class="codebox small" id="code-v6">按六种做坏方式逐条检查成片：翻页式 PPT、照搬示范、没有具体的物、死背景或空画面、有真实素材却用代码画、一眼 AI 味（蓝紫渐变、星空、霓虹、每镜换画风）。每条给证据帧和时间点。再跑 huashu-art-motion 的 qa.py 和 deliver.py，红灯不交付；交付物包括成片、字幕、封面、规格清单、交接记录。最后人工卡点：脚本、画风、试听、发布，逐项确认。</pre><p class="small"><b>跑完你会看到：</b>六项检查表（证据帧+时间点）；qa/deliver 结果；交付物清单；四项人工确认记录。</p><div class="gate"><b>验收门：</b>六项都有证据；qa 红灯为零才交付；四项人工卡点逐项签字；规格与 script.json 一致。　不过就退回上一环，不要进下一段。</div><div class="actions"><button class="btn ghost" data-copy="code-v6">复制提示词</button><a class="btn ghost" href="files/video-agents/06-质检交付.md" download>下载本条 .md</a></div></section>
+
+<div class="step" id="v7" style="border-left:3px solid #c0392b;padding-left:14px;margin:26px 0 8px"><h2>7 · 返工：只改出问题的那一镜</h2><div style="color:var(--mute);font-size:13px">对应课件：第 4 章 P48</div></div>
+<section class="card prompt-card" style="margin:8px 0 18px"><p class="small"><b>为什么这一步先做：</b>整片重做最贵；按问题定位到角色和镜头，一次只改一处。</p><p class="small"><b>前置/输入：</b>质检问题清单、script.json 版本、镜头表。</p><p class="small"><b>提示词：</b>下面整段复制给对应角色，不用改字。</p><pre class="codebox small" id="code-v7">如果质检不通过，不要整片重做。按问题定位到具体镜头和角色：画面问题退回动画，时间问题退回脚本，声音问题退回配音；每次只改一处，重跑该镜和相邻两镜，更新 script.json 版本号。输出返工记录：问题、退回角色、改动、复测结果。</pre><p class="small"><b>跑完你会看到：</b>一张返工记录；每次只改一处；重跑范围只含该镜与相邻两镜；版本号递增。</p><div class="gate"><b>验收门：</b>问题能定位到镜；改动只有一处；复测通过；script.json 版本号已更新。　不过就退回上一环，不要进下一段。</div><div class="actions"><button class="btn ghost" data-copy="code-v7">复制提示词</button><a class="btn ghost" href="files/video-agents/07-返工.md" download>下载本条 .md</a></div></section>
+
+<div class="note"><b>和课件的关系：</b>对应第 4 章 P48 的「视频制作 Agent 集群」案例：五段产线、script.json 唯一时间真相、人工卡点。这里把「素材与画面」拆出独立的「动画」角色，接入 huashu-art-motion 的轨道档工序，其余四段保持原产线。</div>
+<div class="footer">雷课 · 第 7 课 · 2026-12 · 动画 Skill 由花叔（huashu-art-motion）提供，使用前先读其 SKILL.md 与交付门。</div>
+</main>
+<script src="../assets/js/common.js"></script>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-copy'));if(!el)return;
+    var t=el.textContent,old=b.textContent;
+    function ok(){b.textContent='已复制';setTimeout(function(){b.textContent=old},1200)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok).catch(fb)}else fb();
+    function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}
+  })
+});
+</script>
+</body>
+</html>
