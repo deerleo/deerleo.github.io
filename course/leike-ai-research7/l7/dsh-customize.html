@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>把 DSH 改成自己的科研工作台 · 界面与模块定制 · 第7课</title>
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/extra.css">
+<link rel="icon" href="../assets/img/leike-logo.png">
+<style>pre.codebox{overflow-x:auto}.layer td,.layer th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}.layer{width:100%;border-collapse:collapse}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../assets/img/leike-logo.png" alt="雷课"><div class="brand">第7课 · DSH 界面与模块定制</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">不是所有人都用同一个对话框 · 三条改法 + 真实案例</div><h1>把 DSH 改成自己的科研工作台</h1><div class="sub">界面怎么调、模块怎么加：先用现成插件把「毛坯房」装成控制台，再按插件类型加自己的模块，最后用创造模式让 Agent 现写一个。重点不是换皮肤，是把「文献库、任务、数据、写作」放进同一个入口。</div></div>
+<nav class="subnav"><a href="../l7.html">课程主页</a><a href="dsh-workbench.html">DSH 11 步</a><a href="claude-p-app.html">claude -p</a><a href="prompt-gallery.html">8 种写法</a><a href="prompts-advanced.html">高阶 10 条</a></nav>
+
+<div class="note"><b>三条改法，按风险从低到高：</b>① 装现成界面插件（改外观与布局，不动代码）；② 组合插件 + profile patch（把几个能力装成一套）；③ 自己写插件（Tool / Service / Skill / Client UI / Host）。不要一上来就改 DSH 源码——插件就能挂界面和路由。<br><b>起步代码：</b><a href="files/第7课-DSH科研工作台起步插件.zip" download>第7课-DSH科研工作台起步插件.zip</a>（一个可被 Agent 调用的 search_papers 工具，含 cordis.patch.yml 与安装说明）</div>
+
+<h2>四个真实改造案例</h2>
+<div class="cards">
+  <div class="card"><h3>1 · dsh-web-all：把聊天框改成控制台</h3><p>社区星数最多的界面改造：五列任务看板（待规划/待办/进行中/已完成/已失败）、Git 图谱、右侧文件预览、实时 Token、皮肤中心、桌宠。每个功能是独立插件，也能用聚合包一次装齐。</p><p class="meta">安装：<code>dsh plugin --profile web add @linxin666/dsh-web-all@latest</code></p><div class="actions"><a class="btn ghost" href="https://github.com/zhu1090093659/dsh-web" target="_blank" rel="noopener">源码</a></div></div>
+  <div class="card"><h3>2 · bga-dsh-workbench：个人工作台长什么样</h3><p>空态页自定义横幅与头像、完成回合撒彩带、周矩阵 + 五列任务看板、一键用本机终端/编辑器/Xcode 打开工作区。源码分 Host 入口、HTTP 路由、设置命名空间、任务看板、Client UI 五块，数据全落本地。</p><p class="meta">安装：<code>dsh plugin --profile web add bga-dsh-workbench</code></p><div class="actions"><a class="btn ghost" href="https://www.npmjs.com/package/bga-dsh-workbench" target="_blank" rel="noopener">说明</a></div></div>
+  <div class="card"><h3>3 · 自研研发工作台：五区布局 + 12 模块</h3><p>顶部标题栏、可折叠侧栏、中间工作区、右侧 320px「AI 助手 + 监控」双面板、底部状态栏；⌘K 命令面板把导航、AI 指令、Git 操作混排；本地 Markdown 知识库同时给人看和给 Agent 检索；建模中心让模型输出 JSON 再由画布装配。</p><p class="meta">关键不是模块多，是「AI 助手 + 监控 + 知识库」共用一个工作区。</p><div class="actions"><a class="btn ghost" href="https://deepseek.club/topic/4130" target="_blank" rel="noopener">案例</a></div></div>
+  <div class="card"><h3>4 · 创造模式：一轮对话造一个插件</h3><p>官方「创造模式」能在运行时写插件。社区实测：新建工作区、切创造模式，说「在模型选择旁加一个提示词增强按钮，点击后优化输入框里的提示词并替换」，一轮对话后按钮就出现在新会话里。</p><p class="meta">适合小功能；复杂插件仍要落到 TypeScript 工程。</p><div class="actions"><a class="btn ghost" href="https://www.dsh.so/docs/" target="_blank" rel="noopener">插件文档</a></div></div>
+</div>
+
+<h2>先分清：DSH 的五类插件</h2>
+<table class="layer"><thead><tr><th>类型</th><th>负责什么</th><th>关键 API / 形态</th><th>科研工作台里对应</th></tr></thead><tbody>
+<tr><td><b>Tool</b></td><td>给 Agent 调用的能力</td><td><code>inject=['tools']</code> + <code>ctx.tools.register(defineTool({...}))</code></td><td>search_papers、read_pdf、查实验数据</td></tr>
+<tr><td><b>Service</b></td><td>在插件之间共享状态</td><td><code>ctx.provide('name', impl)</code> + <code>ctx.inject(['name'])</code></td><td>文献库索引、实验记录存储</td></tr>
+<tr><td><b>Skill</b></td><td>给 Agent 注入方法论</td><td><code>ctx.skills.register(...)</code> 或 skills 目录</td><td>文献综述流程、投稿检查清单</td></tr>
+<tr><td><b>Client UI</b></td><td>Web 界面组件</td><td><code>ctx.slots.register(...)</code>（React）挂命名槽位</td><td>右侧文献库、任务看板、周报卡片</td></tr>
+<tr><td><b>Host</b></td><td>起路由、托管静态资源</td><td><code>ctx.get('webserver')</code> / apiproxy / frontend-static</td><td><code>/research/papers</code> 查询接口</td></tr>
+<tr><td><b>Bundle</b></td><td>把一组插件打包发行</td><td><code>cordis.patch.yml</code> + <code>dsh.bundle</code> manifest</td><td>「科研工作台套件」一次装齐</td></tr>
+</tbody></table>
+
+<h2>最小插件：一个函数就是一个模块</h2>
+<pre class="codebox small">// src/my-plugin.ts
+import type { Context } from '@deepseek-ai/cordis'
+import { defineTool } from '@deepseek-ai/dsh-tools'
+
+export const name = 'hello-plugin'
+export const inject = ['tools']
+
+export function apply(ctx: Context) {
+  ctx.tools.register(defineTool({
+    name: 'greet',
+    description: 'Greet someone by name.',
+    parameters: { name: { type: 'string', required: true, description: 'The name to greet' } },
+    output: { schema: { type: 'string' }, render: (_args, value) => [{ type: 'text', text: value }] },
+    async execute(args) { return `Hello, ${args.name}!` },
+  }))
+}</pre>
+<p class="small">插件就是一个导出 <code>apply(ctx)</code> 的模块；注册是「可逆效果」，插件卸载时自动清理。这就是为什么它能热插拔、能做 HMR。</p>
+
+<h3>挂载：cordis.patch.yml</h3>
+<pre class="codebox small">- insert:
+    - id: hello
+      name: '/abs/path/to/your-plugin/src/my-plugin.ts'</pre>
+<pre class="codebox small"># 源码仓库里开发
+pnpm dsh web --patch ./scratch-plugin/cordis.yml
+
+# 装进 web profile
+dsh plugin --profile web add link:$(pwd)
+dsh web
+
+# 验证挂载
+dsh --profile web --dump-config | grep hello</pre>
+
+<h2>科研工作台改造蓝图：五区 + 八模块</h2>
+<table class="layer"><thead><tr><th>区域</th><th>放什么</th><th>用什么插件类型</th></tr></thead><tbody>
+<tr><td>左侧导航</td><td>课题 / 文献 / 实验 / 写作 / 教学</td><td>Client UI 槽位</td></tr>
+<tr><td>中间工作区</td><td>当前任务、文档、数据表</td><td>Host 静态资源 + Client 面板</td></tr>
+<tr><td>右侧上</td><td>AI 助手（当前项目的会话）</td><td>DSH 原生会话</td></tr>
+<tr><td>右侧下</td><td>文献库 / 实验记录 / 监控</td><td>Client UI + Host 路由</td></tr>
+<tr><td>底部</td><td>任务状态、Token、失败告警</td><td>Client UI + 事件</td></tr>
+</tbody></table>
+<p><b>八个模块</b>：文献库（Host 路由 + 右侧面板）、实验记录（本地 Markdown + 面板）、任务看板（现成 task-board 插件）、周报（Skill + cron）、数据监控（Host 路由 + 图表）、写作区（编辑器 + AI）、Agent 工具（search_papers / read_pdf）、设置中心（插件 settings 命名空间）。</p>
+
+<h2>改造顺序：从低风险到高风险</h2>
+<ol>
+<li><b>先跑基线</b>：默认配置启动一次，记下首页、日志、端口；建 git 分支，备份配置。</li>
+<li><b>装现成界面</b>：先 dsh-market + dsh-web-all（或 bga 工作台），确认任务看板、右侧面板能用。</li>
+<li><b>只做一个模块</b>：挑「文献库」或「周报」，先用创造模式做原型，跑通再工程化。</li>
+<li><b>拆 Host / Client</b>：Host 起 <code>/research/papers</code> 路由；Client 用 <code>ctx.slots.register</code> 挂面板。</li>
+<li><b>装进 profile 并验证</b>：<code>dsh plugin --profile web add link:...</code> → 重启 → <code>--dump-config</code> → 实际点一次。</li>
+<li><b>留回退</b>：一个模块一个分支；出问题先 remove 插件、恢复 patch，再排查。</li>
+</ol>
+
+<h2>三个可复制的改造提示词</h2>
+<div class="cards">
+  <div class="card"><h3>右侧文献库面板</h3><pre class="codebox small">在 Web UI 右侧新增一个「文献库」面板：读取工作区 papers.json，列表显示标题、年份、方法，支持关键词过滤；点条目把引用插入输入框。用 Client UI 插件挂到右侧面板槽位，Host 端加 /research/papers 路由；不要改 DSH 源码。先给槽位选择和文件清单，我确认后再写。</pre></div>
+  <div class="card"><h3>任务看板加周矩阵</h3><pre class="codebox small">把现有任务看板扩展成科研周矩阵：行是课题、论文、教学、事务，列是周一到周日；卡片可拖到某天，点击可交给 Agent 执行；数据存本地 tasks.json；保留原来的五列看板视图。先改一个视图，不要动执行逻辑。</pre></div>
+  <div class="card"><h3>给 Agent 加文献检索工具</h3><pre class="codebox small">给 Agent 加一个 search_papers 工具：读工作区 papers.json，按标题、方法、摘要检索，返回 id/title/year/method/abstract；query 必填、limit 可选；用 defineTool 注册，输出 JSON；文件读不到时明确报错，不要返回空数组冒充「没结果」。</pre></div>
+</div>
+
+<h2>六个坑</h2>
+<ul>
+<li><b>主题只开一个</b>：多个皮肤插件同时开会冲突，界面乱。</li>
+<li><b>插件越多越贵</b>：每多一个，模型每次请求要多看一份工具定义；先装市场 + 界面，再按需加。</li>
+<li><b>预览版会 breaking</b>：插件 API 和前端槽位随版本变；升级后先 <code>--dump-config</code>，再回归工具调用。</li>
+<li><b>profile 隔离</b>：web 与 headless 各一套插件，装错 profile 不生效。</li>
+<li><b>权限等于本机用户</b>：第三方插件能读写你的文件，装前看源码与维护状态。</li>
+<li><b>槽位/路由撞名会抛错</b>：把包名放进路径，别用 <code>/api</code> 这种通用名。</li>
+</ul>
+
+<div class="note"><b>参考：</b>插件开发 <a href="https://www.dsh.so/docs/" target="_blank" rel="noopener">dsh.so/docs</a> · 第一个插件与生命周期 <a href="https://www.sitepoint.com/deepseek-harness-developer-preview/" target="_blank" rel="noopener">SitePoint</a> · 五类插件与开发流程 <a href="https://www.jb51.net/ai/1039728.html" target="_blank" rel="noopener">插件开发指南</a> · 界面插件市场 <a href="https://dshmarketplace.dev/plugins?category=ui" target="_blank" rel="noopener">DSH Marketplace</a> · 四层改造方法 <a href="https://blog.csdn.net/weixin_29038345/article/details/170383330" target="_blank" rel="noopener">分层、Skill 与定时任务</a></div>
+<div class="footer">雷课 · 第 7 课 · 2026-12 · DSH 为开发者预览版，API 与槽位以实际版本为准。</div>
+</main>
+<script src="../assets/js/common.js"></script>
+</body>
+</html>
