@@ -5972,7 +5972,7 @@ function loadPack(name) {
   if (PACKS_LOADED.has(name)) return Promise.resolve(true);
   return new Promise(res => {
     const s = document.createElement('script');
-    s.src = 'models/' + name + '.js';
+    s.src = 'https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/ironvale/models/' + name + '.js';
     s.onload = () => res(true);
     s.onerror = () => { console.warn('model pack missing:', name); res(false); };
     document.head.appendChild(s);

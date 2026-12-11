@@ -3,12 +3,12 @@ title: "卖安全的公司，最怕统一考卷"
 description: "英国议会委员会 11 月 18 日发布 46 页报告：目前没有任何监管者有权叫停不安全的 AI 模型，安全与否的决定权仍在厂商手里。四家拿安全当卖点的巨头，用的不是同一把尺子。这篇拆一拆统一考卷为什么迟迟发不下来，以及把 Agent 接进生产环境的买家该认什么。"
 tags: [AI监管, AI安全, 英国议会, OpenAI, Anthropic]
 series: "哟哟鹿鸣"
-podcast: /assets/audio/uk-ai-watchdog.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/uk-ai-watchdog.mp3
 ---
 
-![威斯敏斯特宫（资料图）：11 月 18 日凌晨，要求给 AI 安全设立法定监管者的报告，从这座楼里的下议院委员会发出](/assets/images/2026-11-19-uk-ai-watchdog/final_01_westminster.jpg)
+![威斯敏斯特宫（资料图）：11 月 18 日凌晨，要求给 AI 安全设立法定监管者的报告，从这座楼里的下议院委员会发出](https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/images/2026-11-19-uk-ai-watchdog/final_01_westminster.jpg)
 
-<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-19-uk-ai-watchdog-cover.jpg" src="/assets/videos/2026-11-19-uk-ai-watchdog.mp4"></video>
+<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-19-uk-ai-watchdog-cover.jpg" src="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-11-19-uk-ai-watchdog.mp4"></video>
 *同一件事的视频版：四十六页报告，没人有权叫停不安全的 AI*
 
 王婆卖瓜，自卖自夸。这句老话损了一千年，损的其实不是卖瓜的，是没人能掀她的秤。
@@ -45,6 +45,6 @@ AISI 的处境最能说明问题。名字里带 Security，测试能力世界级
 
 判词收回来。四家把安全写进招股书和听证记录，这份认真是真的；认真卖安全的人，恰恰最该欢迎一张统一的考卷。
 
-![Liam Byrne 议员（资料图）：他领导的委员会在报告里写下"决定权仍留在建造它们的公司手里"，他要办的事就是把这支笔收回来](/assets/images/2026-11-19-uk-ai-watchdog/final_03_byrne.jpg)
+![Liam Byrne 议员（资料图）：他领导的委员会在报告里写下"决定权仍留在建造它们的公司手里"，他要办的事就是把这支笔收回来](https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/images/2026-11-19-uk-ai-watchdog/final_03_byrne.jpg)
 
 落地到咱这儿。迷鹿做企业级 Agent 平台，客户问得最多的一句是"模型出事算谁的"。咱把 Agent 接进生产环境，合同里那条安全声明值多少钱，就看它敢不敢送去独立批卷。往后再遇到拿安全当卖点的，就问一句：这份安全，谁批的卷？答不上来的，出了事，账多半算在把模型接回家的咱头上。

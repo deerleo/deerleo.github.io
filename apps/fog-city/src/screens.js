@@ -39,7 +39,7 @@ export function buildScreens(A, scene, city) {
   if (!ads.length) return null;
   for (const i of VIDEO_ADS) {
     const v = document.createElement('video');
-    v.src = `./assets/gen/ad${i}.mp4`; v.loop = true; v.muted = true; v.playsInline = true; v.crossOrigin = 'anonymous';
+    v.src = `https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/fog-city/assets/gen/ad${i}.mp4`; v.loop = true; v.muted = true; v.playsInline = true; v.crossOrigin = 'anonymous';
     v.addEventListener('canplay', () => { const t = new THREE.VideoTexture(v); t.colorSpace = THREE.SRGBColorSpace; ads[i] = t; v.play().catch(() => {}); }, { once: true });
   }
   const group = new THREE.Group();

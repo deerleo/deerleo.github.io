@@ -80,7 +80,7 @@ try{
   const pdfjs=await import('/assets/pdfjs/pdf.min.mjs');
   pdfjs.GlobalWorkerOptions.workerSrc='/assets/pdfjs/pdf.worker.min.mjs';
   /* fetch→arrayBuffer 读取，避免 viewer 直接拿到可另存的 URL */
-  const resp=await fetch(`/books/${encodeURIComponent(slug)}/sample.pdf`,{credentials:'omit'});
+  const resp=await fetch(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/books/${encodeURIComponent(slug)}/sample.pdf`,{credentials:'omit'});
   if(!resp.ok) throw new Error('HTTP '+resp.status);
   hint.textContent='正在加载 PDF（数 MB，约需数秒）…';
   const buf=await resp.arrayBuffer();

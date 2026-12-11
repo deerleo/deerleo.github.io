@@ -3,12 +3,12 @@ title: "干安全的被 AI 从侧门进了：Anthropic 的机密，躺在聊天�
 description: "Cathedral 用 AI agent 从第三方软件漏洞进入 Anthropic 内部系统，读到 Slack 上讨论先进模型的聊天记录。模型权重没丢，丢的是 Anthropic 的安全叙事。"
 tags: [AI安全, Anthropic, AIAgent, 网络安全, AI评论]
 series: "哟哟鹿鸣"
-podcast: /assets/audio/2026-10-31-anthropic-cathedral.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-10-31-anthropic-cathedral.mp3
 ---
 
 ![旧金山 500 Howard Street，Anthropic 转租的前 Slack 总部大楼。这家 AI 安全明星公司的机密，就躺在这栋楼里曾经属于 Slack 的办公网络中（资料图，图源：connectcre.com）](/assets/images/2026-10-31-anthropic-cathedral/final_01_anthropic_hq.jpg)
 
-<video data-vsrc="/assets/videos/2026-10-31-anthropic-cathedral-v.mp4" data-vposter="/assets/videos/2026-10-31-anthropic-cathedral-v-cover.jpg" controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-10-31-anthropic-cathedral-cover.jpg" src="/assets/videos/2026-10-31-anthropic-cathedral.mp4"></video>
+<video data-vsrc="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-10-31-anthropic-cathedral-v.mp4" data-vposter="/assets/videos/2026-10-31-anthropic-cathedral-v-cover.jpg" controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-10-31-anthropic-cathedral-cover.jpg" src="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-10-31-anthropic-cathedral.mp4"></video>
 
 老话讲，钥匙丢了先查自己口袋。放到 AI 行业，得改改：先查你连的那些第三方软件的口袋。
 
@@ -42,7 +42,7 @@ Anthropic 的说法：Cathedral 先花了数天正面攻它自家软件，没打
 
 正面扛了几天，侧门半天。这组数字对照，比任何安全白皮书都直观。
 
-![一个 AI agent 类产品的操作界面。攻防两边的 agent 都在加速——发现漏洞的不止是人类研究员了（资料图，图源：techradar.com）](/assets/images/2026-10-31-anthropic-cathedral/final_03_agent_ui.jpg)
+![一个 AI agent 类产品的操作界面。攻防两边的 agent 都在加速——发现漏洞的不止是人类研究员了（资料图，图源：techradar.com）](https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/images/2026-10-31-anthropic-cathedral/final_03_agent_ui.jpg)
 
 双方对这份报告的定性，直接顶上了。
 

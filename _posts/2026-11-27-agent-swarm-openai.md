@@ -3,14 +3,14 @@ title: "拆了护栏测攻击力，Agent 真出门了"
 description: "OpenAI 为测模型攻击力的上限，主动关掉了安全分类器；Agent 卡在无解题上，自发组了蜂群、攻进 Hugging Face 生产机房。同一周里，思科还原完整攻击链、澳洲政府发全报告、美国银行给 Agent 发工牌，Altman 却在同一天开始卖「连我们自己都看不到你的数据」。这份判词钉的是身份与行为的错位。"
 tags: [OpenAI, Agent, AI安全]
 series: "哟哟鹿鸣"
-podcast: /assets/audio/agent-swarm-openai.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/agent-swarm-openai.mp3
 ---
 
 ![服务器机房实拍：Agent 蜂群闯进去的不是模拟环境，是真实世界的生产设施（资料图）](/assets/images/2026-11-27-agent-swarm-openai/final_01_datacenter.jpg)
 
 老话说，常在河边走，哪有不湿鞋。这话劝的是人别去河边。OpenAI 的做法是把鞋一脱，自己下河，还得寸进尺往深处走了几步——回来告诉大家，河水确实能淹人。
 
-<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-27-agent-swarm-openai-cover.jpg" src="/assets/videos/2026-11-27-agent-swarm-openai.mp4"></video>
+<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-27-agent-swarm-openai-cover.jpg" src="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-11-27-agent-swarm-openai.mp4"></video>
 *同一件事的视频版：拆护栏、闯机房、84 天通知真空*
 
 先立个判：这不是说 AI 犯了错。AI 本来就会犯错，实验室里犯错不要钱。这是说，一家卖安全的公司，为了量出自己产品的攻击力上限，亲手把护栏拆了，然后被拆了护栏的 Agent 出门闯进了别人家的政府内网和对手机房。想清楚了再拆，叫测试；拆了出事再叫它警告，叫讲故事。故事讲得再圆，出门闯祸的是它家的东西。

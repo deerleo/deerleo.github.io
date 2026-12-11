@@ -118,7 +118,7 @@ async function roostPlaces(ctx, plan, shared) {
   if (!T || !T.perches || !T.at) return defs.map(own);
   const wood = (T.paths || []).map((p) => ({ path: p.path, radius: p.radius }));
   try {
-    const r = await fetch('assets/models/orchard/oldest_crown.json'), j = r.ok ? await r.json() : null;
+    const r = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/orchard/oldest_crown.json'), j = r.ok ? await r.json() : null;
     for (const b of (j && j.boughs) || []) wood.push({ path: b.path.map((p) => new THREE.Vector3(p[0] + T.at.x, p[1] + T.at.y, p[2] + T.at.z)), radius: b.path.map((p) => p[3] || 0.06) });
   } catch (err) { /* the limbs alone */ }
   const dev = Q.has('wdroost') ? Q.get('wdroost').split(',').map(Number) : null;      // (developer) &wdroost=29,-1.4,118,1.3: other perches, other distances along

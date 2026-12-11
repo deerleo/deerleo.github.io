@@ -3,12 +3,12 @@ title: "字节不缺卡，缺的是把卡借出去的安全感"
 description: "几万张 GPU 堆出来的不是模型，是资源孤岛。从 Seed 团队爆料到投毒事件，拆一拆赛马制和大模型到底哪里不对付。"
 tags: [AI大模型, 字节跳动, 组织管理, 哟哟鹿鸣]
 series: "哟哟鹿鸣"
-podcast: /assets/audio/2026-10-29-byte-seed-horse-racing.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-10-29-byte-seed-horse-racing.mp3
 ---
 
 ![GPU 数据中心机房实景（资料图，xAI Colossus 集群，摄于 2024 年 10 月）](/assets/images/byte-seed-horse-racing/datacenter.jpg)
 
-<video data-vsrc="/assets/videos/2026-10-29-byte-seed-horse-racing-v.mp4" data-vposter="/assets/videos/2026-10-29-byte-seed-horse-racing-v-cover.jpg" controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-10-29-byte-seed-horse-racing-cover.jpg" src="/assets/videos/2026-10-29-byte-seed-horse-racing.mp4"></video>
+<video data-vsrc="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-10-29-byte-seed-horse-racing-v.mp4" data-vposter="/assets/videos/2026-10-29-byte-seed-horse-racing-v-cover.jpg" controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-10-29-byte-seed-horse-racing-cover.jpg" src="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-10-29-byte-seed-horse-racing.mp4"></video>
 
 *懒得读字的话，视频版在这，两分半讲完。*
 

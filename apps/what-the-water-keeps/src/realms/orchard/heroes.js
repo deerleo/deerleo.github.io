@@ -284,7 +284,7 @@ export async function build(ctx, plan, shared) {
   // (assets/models/orchard/oldest_limbs.json, oldest_crown.json, limb_ends.json): nothing here is copied by hand.
   // The list of fields is at the top of this file and in docs/build/orchard/2-monument.md.
   {
-    const numbers = async (file) => { try { const r = await fetch('assets/models/orchard/' + file); return r.ok ? await r.json() : null; } catch (err) { return null; } };
+    const numbers = async (file) => { try { const r = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/orchard/' + file); return r.ok ? await r.json() : null; } catch (err) { return null; } };
     const [nL, nC, nE] = await Promise.all([tree.limbs ? numbers('oldest_limbs.json') : null, tree.crown ? numbers('oldest_crown.json') : null, tree.ends ? numbers('limb_ends.json') : null]);
     const at = (a) => new THREE.Vector3(a[0] + treeAt.x, a[1] + treeAt.y, a[2] + treeAt.z);         // the models stand at treeAt with no turn
     const Tr = shared.tree;

@@ -14,7 +14,7 @@
   "voxelSizeM": 1,
   "chunkSize": 32,
   "far": {
-    "file": "far/terrain.d440ec672442.bin",
+    "file": "https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/boring-game/data/far/terrain.d440ec672442.bin",
     "bytes": 1795134,
     "sha256": "d440ec672442926de2589d999f062e62a9e8396bf365a88c033f55fb9e8399ba",
     "cellM": 64,

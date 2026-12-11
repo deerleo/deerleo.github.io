@@ -3765,7 +3765,7 @@ kbd { font-family: var(--body); font-weight: 800; font-size: 12px; background: #
         noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
         const d = noiseBuf.getChannelData(0);
         for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-        fetch("assets/audio.mp3").then((r) => r.ok ? r.arrayBuffer() : Promise.reject()).then((pack) => {
+        fetch("https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/harvest-standoff/assets/audio.mp3").then((r) => r.ok ? r.arrayBuffer() : Promise.reject()).then((pack) => {
           for (const name of [...SFX, ...VOICE, ...MUSIC]) {
             const at = AUDIO_PACK[name];
             if (!at) continue;

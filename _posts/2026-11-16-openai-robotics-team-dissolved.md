@@ -3,12 +3,12 @@ title: "愿景没变，团队没了"
 description: "OpenAI 拆散成立仅 166 天的独立机器人团队，官方说这是承诺不是撤退。看一家公司信不信自己的话，别读愿景文档，去看组织架构图和招聘页。"
 tags: [OpenAI, 机器人, Agent]
 series: "哟哟鹿鸣"
-podcast: /assets/audio/2026-11-16-openai-robotics-team-dissolved.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-11-16-openai-robotics-team-dissolved.mp3
 ---
 
 ![CoRL 2026（机器人学习年会）主视觉：2026 年 11 月 9 日至 12 日，得州奥斯汀](/assets/images/2026-11-16-openai-robotics-team-dissolved/corl2026_austin.jpg)
 
-<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-16-openai-robotics-team-dissolved-cover.jpg" src="/assets/videos/2026-11-16-openai-robotics-team-dissolved.mp4"></video>
+<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-16-openai-robotics-team-dissolved-cover.jpg" src="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-11-16-openai-robotics-team-dissolved.mp4"></video>
 *同一件事的视频版：166 天，从高调立起到展位清空*
 
 看一家公司还信不信自己说的话，别去读愿景文档，去看两样东西：组织架构图，和招聘页。

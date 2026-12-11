@@ -30,7 +30,7 @@ export async function build(ctx, plan, shared) {
   const hash2 = (x, z, k = 0) => { const v = Math.sin(x * 12.9898 + z * 78.233 + k * 37.719) * 43758.5453; return v - Math.floor(v); };
   const json = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   // what the models' scripts wrote down about them (source-art/models/sea/*.py): sizes, where a column's plain stretch is, where pools are
-  const [capSpec, hangSpec] = await Promise.all([json('assets/models/sea/cap.json'), json('assets/models/sea/hang.json')]);
+  const [capSpec, hangSpec] = await Promise.all([json('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/sea/cap.json'), json('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/sea/hang.json')]);
 
   // ---------------------------------------------------------------------------------------------- painted surfaces
   // The area's surface paintings (tools/art.py; docs/art/sea.md section 10; how they were made: docs/build/sea/2-kit.md).
@@ -1015,7 +1015,7 @@ export async function build(ctx, plan, shared) {
   // rough half-size picture on a swell: a joint is not seen in it).
   const near = rocks.near = { models: [], count: 0, triangles: 0 };
   {
-    const spec = params.has('nonear') ? null : await json('assets/models/sea/column_near.json');
+    const spec = params.has('nonear') ? null : await json('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/sea/column_near.json');
     const list = groups.near;
     if (spec) {
       const names = Object.keys(spec.variants), H0 = spec.top, sets = {};
@@ -1049,7 +1049,7 @@ export async function build(ctx, plan, shared) {
   // (for rain rings, drips and whatever drinks) is in shared.rocks.pools: [{ x, y, z, r }].
   rocks.pools = []; rocks.steps = stepList;
   {
-    const spec = params.has('nosteps') ? null : await json('assets/models/sea/steps.json');
+    const spec = params.has('nosteps') ? null : await json('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/sea/steps.json');
     if (spec) {
       const names = Object.keys(spec.variants), stepTints = ['#ffffff', '#f2eefc', '#e6e2f2', '#fbf6ff', '#dedaea'];
       let copies = 0, triangles = 0;
@@ -1098,7 +1098,7 @@ export async function build(ctx, plan, shared) {
   const reefTufts = [], reefGeo = {}, reefPart = [];
   rocks.reefPools = []; rocks.reefKnobs = [];
   {
-    const spec = await json(`assets/models/sea/${REEF}.json`), V = (spec && spec.variants) || {};
+    const spec = await json(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/sea/${REEF}.json`), V = (spec && spec.variants) || {};
     const Wk = P.wreck, wa = kit.at(Wk.stern[0], Wk.stern[1]), wb = kit.at(Wk.stem[0], Wk.stem[1]), wturn = Math.atan2(-(wb.z - wa.z), wb.x - wa.x);
     for (const v of ['c', 'd']) reefList.push({ v, x: (wa.x + wb.x) / 2, z: (wa.z + wb.z) / 2, turn: wturn, sx: 1, sz: 1, wreck: true });      // (the wreck's own frame: +X from her stern to her stem, as heroes_b.js lays her)
     const p = kit.at(233, 15); reefList.push({ v: 'b', x: p.x, z: p.z, turn: path.at(233).heading + 1.2, sx: 1.12, sz: 1.14 });

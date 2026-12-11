@@ -43,7 +43,7 @@ export async function build(ctx, plan, shared) {
   try { const t = await ctx.engine.loadTexture('art/shared/drybrush.webp', { repeat: true }); ctx.engine.releaseTexture(t); } catch (err) { /* the flat stand-in stays */ }
   const [skyTex, farTex, farMeta] = await Promise.all([
     ctx.tex('art/town/sky.webp').catch(() => null), ctx.tex('art/town/far.webp').catch(() => null),
-    fetch('assets/art/town/far.json').then((r) => r.json()).catch(() => null),
+    fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/art/town/far.json').then((r) => r.json()).catch(() => null),
   ]);
 
   // ---------------------------------------------------------------------------------------------- the sky

@@ -9,7 +9,7 @@
  },
  "boss": {
   "files": [
-   "chars/boss/out/tripo-out/boss2-retarget-af2c1f2e/model.glb",
+   "https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/mist-locked-mountain-gate/assets/chars/boss/out/tripo-out/boss2-retarget-af2c1f2e/model.glb",
    "chars/boss/anim/tripo-out/retarget-7-bb11e6f6/model.glb"
   ],
   "height": 3.9,
@@ -17,7 +17,7 @@
  },
  "walker": {
   "files": [
-   "chars/walker/out/tripo-out/walker2-retarget-1f6cce07/model.glb",
+   "https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/mist-locked-mountain-gate/assets/chars/walker/out/tripo-out/walker2-retarget-1f6cce07/model.glb",
    "chars/walker/anim/tripo-out/retarget-6-169b0eb4/model.glb"
   ],
   "height": 1.8,
@@ -25,7 +25,7 @@
  },
  "caster": {
   "files": [
-   "chars/caster/out/tripo-out/caster2-retarget-5993c3cc/model.glb",
+   "https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/mist-locked-mountain-gate/assets/chars/caster/out/tripo-out/caster2-retarget-5993c3cc/model.glb",
    "chars/caster/anim/tripo-out/retarget-9-01f05bf0/model.glb"
   ],
   "height": 1.9,
@@ -33,7 +33,7 @@
  },
  "spear": {
   "files": [
-   "chars/spear/out/tripo-out/spear2-retarget-39908036/model.glb",
+   "https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/mist-locked-mountain-gate/assets/chars/spear/out/tripo-out/spear2-retarget-39908036/model.glb",
    "chars/spear/anim/tripo-out/retarget-8-5b6b1551/model.glb"
   ],
   "height": 2.15,

@@ -3,12 +3,12 @@ title: "纽约给 AI 踩了脚刹车，然后发现刹车踏板是画的"
 description: "纽约市教育局点了 38 款教育软件的名，企业喊冤，判定标准不公开，连自家的助教机器人都进了名单。一份禁用名单，把「管 AI 的能力」这个问题暴露得干干净净。"
 tags: [AI教育, AI治理, 政策]
 series: 哟哟鹿鸣
-podcast: /assets/audio/2026-10-28-nyc-ai-brake-painted.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-10-28-nyc-ai-brake-painted.mp3
 ---
 
 ![布鲁克林的纽约公立学校。美国最大学区这一年对 AI 踩了刹车。](/assets/images/2026-10-28-nyc-ai-ban/school-building.jpg)
 
-<video data-vsrc="/assets/videos/2026-10-28-nyc-ai-brake-painted-v.mp4" data-vposter="/assets/videos/2026-10-28-nyc-ai-brake-painted-v-cover.jpg" controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-10-28-nyc-ai-brake-painted-cover.jpg" src="/assets/videos/2026-10-28-nyc-ai-brake-painted.mp4"></video>
+<video data-vsrc="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-10-28-nyc-ai-brake-painted-v.mp4" data-vposter="/assets/videos/2026-10-28-nyc-ai-brake-painted-v-cover.jpg" controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-10-28-nyc-ai-brake-painted-cover.jpg" src="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-10-28-nyc-ai-brake-painted.mp4"></video>
 
 *本文视频版：真人开场收尾加动画拆解，143 秒讲完这份名单的问题。*
 

@@ -4,7 +4,7 @@ description: "Vercel Labs 开源的 agent-desktop 走了一条和截图视觉不
 tags: [Agent, Computer Use, 桌面自动化, 开源, Vercel]
 series: ""
 status: published
-podcast: /assets/audio/agent-desktop.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/agent-desktop.mp3
 ---
 
 ![agent-desktop 官方 banner：Computer Use for any agent，覆盖 Mac、Windows、Linux（图片来自项目仓库）](/assets/images/agent-desktop/banner.png)
@@ -49,7 +49,7 @@ agent-desktop snapshot --app Finder -i      # 再看一眼，验证结果
 
 生态接入这块 Vercel 做得挺细：二进制自带版本化的技能指南，agent-desktop skills get desktop 就能取；也能用 npx skills add 直接装进 Agent harness，README 里甚至给了一段建议写进 AGENTS.md 的话。下面这段官方 demo，是在 OpenCode 终端里让 Agent"在 TextEdit 里建一条 Gemini 3 架构笔记，保存到文稿文件夹，验证存在，复制一份再打开"，全程由 agent-desktop 驱动 Finder 和 TextEdit 完成。
 
-![官方 Tutorial：OpenCode 里的 Agent 用 agent-desktop 操作 TextEdit 和 Finder（图片来自项目仓库）](/assets/images/agent-desktop/tutorial.gif)
+![官方 Tutorial：OpenCode 里的 Agent 用 agent-desktop 操作 TextEdit 和 Finder（图片来自项目仓库）](https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/images/agent-desktop/tutorial.gif)
 
 ## 边界在哪
 

@@ -59,9 +59,9 @@ export function loadBoat() {
   if (SRC) return Promise.resolve(SRC);
   if (!loading) {
     loading = Promise.all([
-      fetch('assets/models/life/boat.json').then((r) => { if (!r.ok) throw new Error('boat.json: ' + r.status); return r.json(); }),
-      new GLTFLoader().loadAsync('assets/models/life/boat.glb'),
-      loadModel('assets/models/life/lantern.glb'),
+      fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/life/boat.json').then((r) => { if (!r.ok) throw new Error('boat.json: ' + r.status); return r.json(); }),
+      new GLTFLoader().loadAsync('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/life/boat.glb'),
+      loadModel('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/life/lantern.glb'),
       loadRower().catch(() => null),                                  // the rower (rower.js): she comes aboard with the boat
     ]).then(([data, gltf]) => {
       let geometry = null;

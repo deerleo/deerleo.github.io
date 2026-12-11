@@ -22,7 +22,7 @@
       });
       loading = Promise.all([
         renderer,
-        fetchAsset('qingyun-models.b64', 'text'),
+        fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/saltline-online/maps/qingyun-models.b64').then(r=>r.text()),
         fetchAsset('qingyun-models.json', 'json')
       ]).catch(error => {
         loading = null;

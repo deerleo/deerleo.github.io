@@ -215,7 +215,7 @@ export async function build(ctx, plan, shared) {
   const hw = (s) => kit.halfWidth(s);
   const P = {}, frameAt = (s) => { const a = path.at(s, P); return { t: new THREE.Vector3(a.tx, 0, a.tz), r: new THREE.Vector3(a.rx, 0, a.rz) }; };
   const locate = (p) => path.locate(p.x, p.z, null, {});
-  const points = await fetch('assets/models/reach/f_points.json').then((r) => r.json());
+  const points = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/reach/f_points.json').then((r) => r.json());
   const counts = {};
   // Where the land stands at (s, d): the level of the step that point is on (set.js lays the banks; as kit.js reads them)
   const ground = (s, d) => {

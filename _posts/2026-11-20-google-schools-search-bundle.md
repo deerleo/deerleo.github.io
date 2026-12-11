@@ -3,12 +3,12 @@ title: "搜索成了人质，赎金是 Gemini"
 description: "谷歌通知学校：明年起想关闭 Gemini 驱动的 AI 功能，就得连谷歌搜索一起关，没有单独选项。纽约、洛杉矶、芝加哥三大学区开始找别家。卖点是帮助学生学习，行为是把课堂必需品当成捆绑销售的筹码，这篇把这笔账拆开算。"
 tags: [AI教育, 谷歌, Gemini, AI治理]
 series: "哟哟鹿鸣"
-podcast: /assets/audio/google-schools-search-bundle.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/google-schools-search-bundle.mp3
 ---
 
 ![纽约市公立学校课堂（资料图）：全美最大学区 9 月刚给课堂 AI 踩了刹车，11 月发现自己连搜索都要一起交代](/assets/images/2026-11-20-google-schools-search-bundle/final_01_nyc_classroom.jpg)
 
-<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-20-google-schools-search-bundle-cover.jpg" src="/assets/videos/2026-11-20-google-schools-search-bundle.mp4"></video>
+<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-20-google-schools-search-bundle-cover.jpg" src="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-11-20-google-schools-search-bundle.mp4"></video>
 *同一件事的视频版：想关 AI 就得连搜索一起关，这笔账拆开算*
 
 1998 年，美国司法部把微软告上法庭，罪名之一是把 IE 浏览器捆进 Windows 卖：想要我的操作系统，就顺带收下我的浏览器。官司打了几年，以和解收场，"捆绑"从此成了美国反垄断词典里的老词。

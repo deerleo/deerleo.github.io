@@ -3,7 +3,7 @@ title: "责任定在 2027 年 6 月，说明今天没人负责"
 description: "日本 12 月 7 日通过 AI 数字化改革中间整理，给智能体闯祸的责任排了三个期限：2027 年 3 月、2027 年 6 月、2028 年 3 月。12 月 9 日欧盟产品责任指令转化截止，软件第一次被算作产品。同一件事，两种节奏。"
 tags: [AI Agent, 责任, 日本, 欧盟, 立法]
 series: "哟哟鹿鸣"
-podcast: /assets/audio/2026-12-09-agent-liability-deadline.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-12-09-agent-liability-deadline.mp3
 status: published
 ---
 

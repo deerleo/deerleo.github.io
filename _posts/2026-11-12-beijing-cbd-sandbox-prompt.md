@@ -3,7 +3,7 @@ title: "我用一条提示词，生成了北京 CBD 的数字沙盘"
 description: "昼夜交替、点地标看信息、第一人称漫游——把一条提示词变成网页三维沙盘的完整过程，以及哪些活交给 AI、哪些活还得人干的经验。"
 tags: [AI, 提示词, Three.js, 数字沙盘, Claude, AIGC]
 series: "AI 实战"
-podcast: /assets/audio/2026-11-12-beijing-cbd-sandbox-prompt.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-11-12-beijing-cbd-sandbox-prompt.mp3
 ---
 
 ![北京 CBD 数字沙盘白天俯瞰：中国尊领跑的天际线](/assets/images/2026-11-12-beijing-cbd-sandbox/aerial-day.png)
@@ -11,7 +11,7 @@ podcast: /assets/audio/2026-11-12-beijing-cbd-sandbox-prompt.mp3
 
 先看效果。下面这段视频里：城市天际线绕着镜头转，天色从上午九点一路跑到深夜——楼宇窗灯渐次亮起、路灯在地面上晕开光斑、星空升起来。后半段镜头切到第一人称，你站在长安街的路面上，车流贴着斑马线开过去，抬头就是两侧的塔楼。
 
-<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" src="/assets/videos/2026-11-12-beijing-cbd-sandbox.mp4"></video>
+<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" src="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-11-12-beijing-cbd-sandbox.mp4"></video>
 *二十八秒昼夜全循环 + 第一人称街景漫游（720p）*
 
 这一切不是建模软件里做出来的，是一个网页。起因是我给 AI 下了一条提示词：
@@ -70,7 +70,7 @@ AI 没法在对话里真的去爬地图数据、做图像识别、再转成三�
 
 同样是让 AI 生成沙盘，做完这三件事，成品的完成度会完全不同：
 
-![夜景：窗灯、路灯、星空一起出现](/assets/images/2026-11-12-beijing-cbd-sandbox/aerial-night.png)
+![夜景：窗灯、路灯、星空一起出现](https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/images/2026-11-12-beijing-cbd-sandbox/aerial-night.png)
 *夜晚是沙盘的加分项：窗灯、路灯光晕、星空同时出现*
 
 1. **给它加"截图模式"**。在提示词里补一句：加一个通过 URL 参数驱动的确定性截图模式，支持指定时间、机位、视角。有了它，才能用无头浏览器批量出图、逐帧录屏——你在本文看到的所有图片和视频都是这么来的。没有它，你只能开着浏览器手动截。

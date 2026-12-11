@@ -28,7 +28,7 @@
 import * as THREE from 'three';
 
 const Q = new URLSearchParams(location.search);
-const WOOD_JSON = 'assets/models/orchard/apple_wood.json';
+const WOOD_JSON = 'https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/orchard/apple_wood.json';
 // The lime wash's two pictures (source-art/orchard/limewash.png, cut in two): what the wash measures on average (linear),
 // its own colour as painted on a trunk, and how the foot's picture is laid: its lower edge 0.13 m under the water, 1.05 m
 // tall (its tide line then stands 0.555 m above the water, its wet and its petals just above the surface).
@@ -477,7 +477,7 @@ export async function build(ctx, plan, shared) {
   const propFeet = [];                                             // the oldest tree's nine: where each one's legs stand in the water
   {
     const F = shared.frame, T = plan.tree, rc = ctx.rng(4617);
-    const how = (await (await fetch('assets/models/orchard/crutches.json')).json()).designs;
+    const how = (await (await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/orchard/crutches.json')).json()).designs;
     const lists = Object.fromEntries(Object.keys(how).map((k) => [k, []])), feet = [];
     const wear = ['#ffffff', '#ece8f1', '#f5f0ea', '#e3e5ee', '#f8f3f5'];
     const P0 = new THREE.Vector3(), W = new THREE.Vector3();

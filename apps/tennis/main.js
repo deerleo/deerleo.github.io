@@ -67,14 +67,14 @@ async function start() {
 
     const picture = async name => {
         const img = new Image();
-        img.src = `media/img/${name}.jpg`;
+        img.src = `https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/tennis/media/img/${name}.jpg`;
         await img.decode();
         renderer.setTexture(name, img, name === 'panels' ? { wrap: renderer.gl.REPEAT } : {});
     };
 
     // The fist's shape: two counts, the points as 16-bit numbers, then the triangles. Its normals are made here.
     async function fist() {
-        const data = await (await fetch('media/fist.bin')).arrayBuffer();
+        const data = await (await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/tennis/media/fist.bin')).arrayBuffer();
         const [points, corners] = new Uint32Array(data, 0, 2);
         const packed = new Int16Array(data, 8, points * 3), index = new Uint16Array(data, 8 + Math.ceil((points * 3) / 2) * 4, corners);
         const position = Float32Array.from(packed, v => v / 32767), normal = new Float32Array(points * 3);
@@ -94,7 +94,7 @@ async function start() {
 
     // A television channel: the video, and its soundtrack out of the same file.
     async function channel(name) {
-        const data = await (await fetch(`media/video/${name}.mp4`)).arrayBuffer();
+        const data = await (await fetch(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/tennis/media/video/${name}.mp4`)).arrayBuffer();
         const el = document.createElement('video');
         el.muted = true;
         el.loop = true;

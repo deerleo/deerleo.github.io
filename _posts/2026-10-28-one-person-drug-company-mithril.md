@@ -3,12 +3,12 @@ title: "一个人做药，一人公司的边界松了"
 description: "Mithril Medicine 全职员工只有创始人一个，靠 Claude 协调 11 家外部实验室，不到 18 个月把一种儿童罕见病候选药推到小鼠实验出积极数据，然后被 Anthropic 收购。我把那份 38 页技术报告拆了一遍，最值钱的不是结果，是他们把分工和错误都写清楚了。"
 tags: [Anthropic, Claude, 一人公司, AI制药, OPC]
 series: "Agent 商业化基建"
-podcast: /assets/audio/2026-10-28-one-person-drug-company-mithril.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-10-28-one-person-drug-company-mithril.mp3
 ---
 
 ![实验室里，一只黑色小鼠待在戴紫色手套的手心。这个故事的分水岭，最终落在这一层动物实验上。](/assets/images/2026-10-28-one-person-drug-company-mithril/hero-lab-mice.jpg)
 
-<video data-vsrc="/assets/videos/2026-10-28-one-person-drug-company-mithril-v.mp4" data-vposter="/assets/videos/2026-10-28-one-person-drug-company-mithril-v-cover.jpg" controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/images/2026-10-28-one-person-drug-company-mithril/hero-lab-mice.jpg" src="/assets/videos/mithril-video.mp4"></video>
+<video data-vsrc="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-10-28-one-person-drug-company-mithril-v.mp4" data-vposter="/assets/videos/2026-10-28-one-person-drug-company-mithril-v-cover.jpg" controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/images/2026-10-28-one-person-drug-company-mithril/hero-lab-mice.jpg" src="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/mithril-video.mp4"></video>
 
 *视频版《一个人做药》：四段混合形态——真人开场收尾、实验室实拍图 Ken Burns、数据动画对比，45 秒讲完整个故事。*
 

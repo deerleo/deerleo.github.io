@@ -527,7 +527,7 @@ export async function build(ctx, plan, shared) {
   // strikes the gunwale, a thwart or the bottom boards (the boat's own sheer line, from its model's numbers).
   let sheer = null, nextPlank = t00;
   const wantPlanks = wantDrops && !off('wxplanks'), plankRate = Math.max(0.1, num('wxplanks', W.planks.rate));      // (&wxplanks=40: forty a second, to look at them)
-  if (wantPlanks) { try { const r = await fetch('assets/models/life/boat.json'); if (r.ok) { const j = await r.json(); if (Array.isArray(j.sheer) && j.sheer.length > 3) sheer = j.sheer; } } catch (err) { sheer = null; } }
+  if (wantPlanks) { try { const r = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/life/boat.json'); if (r.ok) { const j = await r.json(); if (Array.isArray(j.sheer) && j.sheer.length > 3) sheer = j.sheer; } } catch (err) { sheer = null; } }
   // (the boat's sheer line at z of its own frame: [half its width, its height] there; the line runs from the stern, z 1.57, to the stem, z -2.38)
   const sheerAt = (z) => { for (let i = 0; i < sheer.length - 1; i++) { const a = sheer[i], b = sheer[i + 1]; if (z <= a[2] && z >= b[2]) { const t = (a[2] - z) / Math.max(1e-6, a[2] - b[2]); return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; } } const e = sheer[sheer.length - 1]; return [e[0], e[1]]; };
   /** How much rain falls at a place of the realm at height y: 0 outside the column .. 1 in its heart. */

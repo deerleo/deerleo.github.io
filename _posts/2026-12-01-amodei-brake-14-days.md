@@ -4,7 +4,7 @@ description: "Dario Amodei 在 IPO 后首篇长文里建议立法给前沿 AI �
 tags: [Anthropic, Dario Amodei, AI安全]
 series: "哟哟鹿鸣"
 date: 2026-12-01
-podcast: /assets/audio/2026-12-01-amodei-brake-14-days.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-12-01-amodei-brake-14-days.mp3
 status: published
 ---
 

@@ -422,7 +422,7 @@ export async function build(ctx, plan, shared) {
   const crown = await kit.model(DIR + 'beech_crown.glb', { ...place, ...bark({ wake: false, crisp: true, brush: 0.2, take: [0, 0, 0.33, 1], keep: [0.3, 1, 0.15, 0.1], extend: swayExt }) });
 
   // ============================================================================================ the leaves
-  const data = await fetch('assets/' + DIR + 'beech_sprays.json').then((r) => { if (!r.ok) throw new Error('beech_sprays.json: ' + r.status); return r.json(); });
+  const data = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/' + DIR + 'beech_sprays.json').then((r) => { if (!r.ok) throw new Error('beech_sprays.json: ' + r.status); return r.json(); });
   const share = dev.has('sprays') ? Math.max(0.05, Math.min(1, +dev.get('sprays'))) : 1;
   const cols = data.colours.map((h) => new THREE.Color(h)), tint = new THREE.Color();
   const q = new THREE.Quaternion(), e = new THREE.Euler();
@@ -534,7 +534,7 @@ export async function build(ctx, plan, shared) {
   let rubble = null;
   try { rubble = await kit.model(DIR + 'mound_rubble.glb', { ...place, ...H.dress('mound', { take: [0.6, 1, 0.5, 1], keep: [0.5, 1, 0.22, 0.12], brush: 0.45 }) }); } catch (err) { console.warn('theatre/tree: mound_rubble.glb did not load: the mound stands without its rubble'); }
   // single leaves lying on it: thick on the drifts, thinner between (mound.json, in the ride's axes from the tree's foot). Never in the water's mirror.
-  const md = await fetch('assets/' + DIR + 'mound.json').then((r) => { if (!r.ok) throw new Error('mound.json: ' + r.status); return r.json(); });
+  const md = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/' + DIR + 'mound.json').then((r) => { if (!r.ok) throw new Error('mound.json: ' + r.status); return r.json(); });
   let litter = null;
   {
     // a beech leaf as a folded card (third holder: the second's was five-cornered, and from three metres the mound was strewn with
@@ -574,7 +574,7 @@ export async function build(ctx, plan, shared) {
   // The frame is the file's body: this module swings it about its hook (where its chain leaves the limb), and the hook
   // goes where the limb goes in the crown's sway. The spare chain hangs from the boss under it and swings by itself.
   // tree_chandelier.json has the hook, every candle's wick and every swag of beads, from the hook, in the ride's axes.
-  const cd = await fetch('assets/' + DIR + 'tree_chandelier.json').then((r) => { if (!r.ok) throw new Error('tree_chandelier.json: ' + r.status); return r.json(); });
+  const cd = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/' + DIR + 'tree_chandelier.json').then((r) => { if (!r.ok) throw new Error('tree_chandelier.json: ' + r.status); return r.json(); });
   const UF = { uLfFireCol: { value: new THREE.Color(0, 0, 0) } };
   // (it hangs INSIDE its own fire: the light other things take from it (ctx.light, at the house's share) would bleach it to a pale
   // lace. Its own candles light it here instead, from all round and most from above the pans: old gilt gone amber, the flames the

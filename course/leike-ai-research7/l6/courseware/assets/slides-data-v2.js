@@ -742,7 +742,7 @@ window.SLIDES = [
   "bodyHTML": "<p class=\"bp\"><strong>研究对象</strong>：<code>lu.wiki/edulab/rocket/</code>，神舟发射与返回 3D 互动教学应用。</p><p class=\"bp\"><strong>先完整体验一遍</strong></p><table class=\"tbl\"><thead><tr><th>操作</th><th>观察到的变化</th><th>教学含义</th></tr></thead><tbody><tr><td>切换 01–13 章节</td><td>右侧知识点、场景镜头、可见部件变化</td><td>课程按任务阶段组织</td></tr><tr><td>点击「点火与起飞」</td><td>火箭上升、遥测曲线开始变化</td><td>状态随操作推进</td></tr><tr><td>进入「抛掉包袱」</td><td>助推器/一级分离，箭体变轻</td><td>阶段转换有明确事件</td></tr><tr><td>打开「知识点详解」</td><td>右侧出现定义、参数、解释</td><td>知识与应用同屏</td></tr><tr><td>切换视角/画质</td><td>相机与渲染质量变化</td><td>渲染层可配置</td></tr></tbody></table><p class=\"bp\"><strong>先回答四个问题</strong></p><ol class=\"bo\"><li>这是纯前端还是依赖后端？</li><li>3D 场景用了什么技术？</li><li>教学操作怎样改变场景状态？</li><li>物理规则与显示效果是什么关系？</li></ol><p class=\"bp\">这一页只记录「看到了什么」，不下结论；下一页面板与请求清单再回答。</p>",
   "appHTML": "",
   "figuresHTML": [
-   "<div class=\"figbox imagebox\"><img src=\"assets/img/rocket-page.png\" alt=\"火箭页实际运行截图（2026-12-07，Chromium 1440×900）：左侧 13 个章节、中部 3D 场景与遥测面板、右侧知识点。\"><div class=\"figcap\">火箭页实际运行截图（2026-12-07，Chromium 1440×900）：左侧 13 个章节、中部 3D 场景与遥测面板、右侧知识点。</div></div>"
+   "<div class=\"figbox imagebox\"><img src=\"https://ailu-vault.tos-cn-beijing.volces.com/milulab/course/leike-ai-research7/l6/courseware/assets/img/rocket-page.png\" alt=\"火箭页实际运行截图（2026-12-07，Chromium 1440×900）：左侧 13 个章节、中部 3D 场景与遥测面板、右侧知识点。\"><div class=\"figcap\">火箭页实际运行截图（2026-12-07，Chromium 1440×900）：左侧 13 个章节、中部 3D 场景与遥测面板、右侧知识点。</div></div>"
   ],
   "coverTitle": "",
   "chapterPoints": [],

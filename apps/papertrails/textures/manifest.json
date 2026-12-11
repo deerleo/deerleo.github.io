@@ -147,7 +147,7 @@
   }
  },
  "printAtlas": {
-  "file": "paper/print_atlas.png",
+  "file": "https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/papertrails/textures/paper/print_atlas.png",
   "type": "print-atlas",
   "colorSpace": "srgb",
   "repeat": null,
@@ -375,7 +375,7 @@
   "usage": "128 px tiling blue noise, 3 independent uniform channels (0..1). For post: grain, dither, DOF sample rotation. Sample with gl_FragCoord.xy / 128 (+ per-frame offset from state.time)."
  },
  "art": {
-  "file": "art/atlas.webp",
+  "file": "https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/papertrails/textures/art/atlas.webp",
   "type": "art-atlas",
   "colorSpace": "srgb",
   "repeat": null,

@@ -607,11 +607,11 @@ window.ATLAS_LORE_DATA = Object.assign(window.ATLAS_LORE_DATA || {}, {
     }
   ],
   "GUQIN_TRACKS": [
-    {"zh":"流水","en":"Flowing Water","mp3":"assets/audio/liu_shui.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/e/e0/Liu_Shui.ogg"},
-    {"zh":"平沙落雁","en":"Wild Geese on the Sandbank","mp3":"assets/audio/pingsha_luoyan.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/5/5a/Pingsha_Luoyan.ogg"},
-    {"zh":"阳关三叠","en":"Parting at Yangguan","mp3":"assets/audio/yangguan_sandie.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/6/60/Guqin-Yangguan_Sandie.ogg"},
-    {"zh":"醉渔唱晚","en":"Drunken Fisherman","mp3":"assets/audio/zuiyu_changwan.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/5/52/Guqin-Zuiyu_Changwan.ogg"},
-    {"zh":"酒狂","en":"Wine Madness","mp3":"assets/audio/jiu_kuang.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/8/8f/Jiu_Kuang.ogg"}
+    {"zh":"流水","en":"Flowing Water","mp3":"https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/jiangshan-map/assets/audio/liu_shui.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/e/e0/Liu_Shui.ogg"},
+    {"zh":"平沙落雁","en":"Wild Geese on the Sandbank","mp3":"https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/jiangshan-map/assets/audio/pingsha_luoyan.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/5/5a/Pingsha_Luoyan.ogg"},
+    {"zh":"阳关三叠","en":"Parting at Yangguan","mp3":"https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/jiangshan-map/assets/audio/yangguan_sandie.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/6/60/Guqin-Yangguan_Sandie.ogg"},
+    {"zh":"醉渔唱晚","en":"Drunken Fisherman","mp3":"https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/jiangshan-map/assets/audio/zuiyu_changwan.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/5/52/Guqin-Zuiyu_Changwan.ogg"},
+    {"zh":"酒狂","en":"Wine Madness","mp3":"https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/jiangshan-map/assets/audio/jiu_kuang.mp3","ogg":"https://upload.wikimedia.org/wikipedia/commons/8/8f/Jiu_Kuang.ogg"}
   ],
   "STRATEGIC_PASSES": [
     {"key":"hanguguan","ancientZh":"函谷关","ancientEn":"Hangu Pass","modernZh":"河南灵宝","modernEn":"Lingbao, Henan","coord":[110.92,34.63],"appear":-403,"vanish":200,"focusYear":-241,"align":"b","rangeZh":"崤山 · 黄河大曲南岸","rangeEn":"Mount Xiao & Yellow River Gorge"},

@@ -3,7 +3,7 @@ title: "十条原则，零个签名"
 description: "12 月 4 日，Ditchley 基金会在白金汉宫发布十条《邓弗里斯庄园 AI 原则》，查尔斯三世致辞，六家前沿实验室到场，却无一家正式签署——王室口径是「自愿支持」。同一周，其中一位出席者在美国参议院被当面告知「你觉得自己高于法律」。一份写明「权力不能免责」的文件，和一群被追问责任的人。"
 tags: [AI治理, Ditchley, 黄仁勋, AI原则]
 series: "哟哟鹿鸣"
-podcast: /assets/audio/2026-12-06-dumfries-principles.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-12-06-dumfries-principles.mp3
 date: 2026-12-06
 status: published
 ---

@@ -166,7 +166,7 @@ export async function build(ctx, plan, shared) {
   // nothing to model and everything to see.
   let brineU = null, brineSkin = null, landForms = null;
   {
-    const T = K.terraces, info = await fetch('assets/models/sky/terraces.json').then((r) => r.json());
+    const T = K.terraces, info = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/sky/terraces.json').then((r) => r.json());
     // THE CRUST'S OWN PAINTING (fourth holder: the terraces, the rafts and the shoal all wear it). In this area's light
     // nothing below the sunline casts a shade, so every rise of the crust has to be painted or it is not there; and what
     // stood here was one smooth pale sheet with ruled lines on it. Three things are painted now, largest first:
@@ -302,7 +302,7 @@ export async function build(ctx, plan, shared) {
     // of crust plates thinning away from it across the shallows toward the pans. The same crust as the terraces, in the
     // same paint. The shoal is solid (the hull stops at it); the larger plates are shallows (the hull is slowed and eased off).
     {
-      const sh = await fetch('assets/models/sky/shoal.json').then((r) => r.json()), o = sh.origin;
+      const sh = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/sky/shoal.json').then((r) => r.json()), o = sh.origin;
       const shoal = await kit.model(M + 'shoal.glb', { at: [o.s, o.d, 0], rotation: kit.headingAt(o.s), name: 'far jetty: crust shoal',
         brush: 0.9, extend: [...sky.extend({ air: 'near', salt: 'pan' }), lampFall, lanternFall, net, crisp(T.crisp[0], T.crisp[1])] });
       sky.adopt(shoal.group, { air: 'near' });

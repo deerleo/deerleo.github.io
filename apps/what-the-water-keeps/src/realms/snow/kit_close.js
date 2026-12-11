@@ -138,7 +138,7 @@ export async function build(ctx, plan, shared) {
     // snapped; d, a tall one and a seedling), each in three weights from one skeleton: every ray and spray within
     // seven metres of the boat, a plainer one to 24 m, threads and specks to 55 m. No two neighbours alike: each its
     // own turn, tilt, size and tone.
-    const table = (await (await fetch('assets/models/snow/umbel_winter.json')).json()).clumps;
+    const table = (await (await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/snow/umbel_winter.json')).json()).clumps;
     const DES = Object.keys(table).filter((k) => table[k].cups), lists = Object.fromEntries(DES.map((k) => [k, []])), rings = [];
     const want = kit.count(Q.has('umbels') ? +Q.get('umbels') : plan.umbels.stems), ru = ctx.rng(5519);
     const tones = ['#ffffff', '#f6efe9', '#eeecf3', '#fbf3ee', '#e9e2e0'];
@@ -318,7 +318,7 @@ export async function build(ctx, plan, shared) {
   // every pole exactly where that pole goes through, at the pole's own thickness, its rime leaning as the pole leans.
   if (shared.crutches && shared.crutches.some((q) => !q.prop)) {
     let table = null;
-    try { const r = await fetch('assets/models/snow/crutch_snow.json'); if (r.ok) table = (await r.json()).designs; } catch (err) { /* the Monument group's table is not there */ }
+    try { const r = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/snow/crutch_snow.json'); if (r.ok) table = (await r.json()).designs; } catch (err) { /* the Monument group's table is not there */ }
     if (!table) console.warn('snow/close: assets/models/snow/crutch_snow.json is not there: the thirteen crutches stand without their snow and their ice');
     else {
       const mine = shared.crutches.filter((q) => !q.prop), caps = {}, rings = [], lay = new THREE.Matrix4();

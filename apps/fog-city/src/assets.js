@@ -39,24 +39,24 @@ export async function loadAssets(renderer, onProgress, skyName = 'day') {
   const jobs = [];
   for (const n of TEX) {
     A.tex[n] = {};
-    jobs.push(tex(`./assets/tex/${n}_diff.jpg`, true).then((t) => { A.tex[n].map = t; }));
-    jobs.push(tex(`./assets/tex/${n}_nor.jpg`, false).then((t) => { A.tex[n].normalMap = t; }));
-    jobs.push(tex(`./assets/tex/${n}_arm.jpg`, false).then((t) => { A.tex[n].arm = t; }));
+    jobs.push(tex(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/fog-city/assets/tex/${n}_diff.jpg`, true).then((t) => { A.tex[n].map = t; }));
+    jobs.push(tex(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/fog-city/assets/tex/${n}_nor.jpg`, false).then((t) => { A.tex[n].normalMap = t; }));
+    jobs.push(tex(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/fog-city/assets/tex/${n}_arm.jpg`, false).then((t) => { A.tex[n].arm = t; }));
   }
-  jobs.push(tex('./assets/waternormals.jpg', false).then((t) => { A.waterNormals = t; }));
-  jobs.push(texLoader.loadAsync('./assets/ferrari_ao.png').then((t) => { A.carShadow = t; }));
-  jobs.push(new HDRLoader(manager).loadAsync(`./assets/sky_${skyName}_4k.hdr`).then((t) => { A.sky = t; }));
-  jobs.push(gltf.loadAsync('./assets/ferrari.glb').then((g) => { A.models.car = g.scene; }));
-  jobs.push(gltf.loadAsync('./assets/Soldier.glb').then((g) => { A.models.soldier = g; }));
-  jobs.push(gltf.loadAsync('./assets/Michelle.glb').then((g) => { A.models.michelle = g; }).catch((e) => console.warn('michelle failed', e)));
-  jobs.push(gltf.loadAsync('./assets/rpm.glb').then((g) => { A.models.rpm = g; }).catch((e) => console.warn('rpm failed', e)));
+  jobs.push(tex('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/fog-city/assets/waternormals.jpg', false).then((t) => { A.waterNormals = t; }));
+  jobs.push(texLoader.loadAsync('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/fog-city/assets/ferrari_ao.png').then((t) => { A.carShadow = t; }));
+  jobs.push(new HDRLoader(manager).loadAsync(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/fog-city/assets/sky_${skyName}_4k.hdr`).then((t) => { A.sky = t; }));
+  jobs.push(gltf.loadAsync('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/fog-city/assets/ferrari.glb').then((g) => { A.models.car = g.scene; }));
+  jobs.push(gltf.loadAsync('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/fog-city/assets/Soldier.glb').then((g) => { A.models.soldier = g; }));
+  jobs.push(gltf.loadAsync('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/fog-city/assets/Michelle.glb').then((g) => { A.models.michelle = g; }).catch((e) => console.warn('michelle failed', e)));
+  jobs.push(gltf.loadAsync('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/fog-city/assets/rpm.glb').then((g) => { A.models.rpm = g; }).catch((e) => console.warn('rpm failed', e)));
   for (const m of []) {
-    jobs.push(gltf.loadAsync(`./assets/models/${m}/${m}.gltf`).then((g) => { A.models[m] = g.scene; }).catch((e) => console.warn('model failed', m, e)));
+    jobs.push(gltf.loadAsync(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/fog-city/assets/models/${m}/${m}.gltf`).then((g) => { A.models[m] = g.scene; }).catch((e) => console.warn('model failed', m, e)));
   }
   // AI-generated facade photos and billboards (assets/gen). Missing files are skipped.
   A.gen = { vic: [], fac: [], ad: [] };
   for (const k in GEN) for (let i = 0; i < GEN[k]; i++) {
-    jobs.push(texLoader.loadAsync(`./assets/gen/${k}${i}.jpg`).then((t) => {
+    jobs.push(texLoader.loadAsync(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/fog-city/assets/gen/${k}${i}.jpg`).then((t) => {
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso;
       if (k === 'fac') t.wrapS = THREE.MirroredRepeatWrapping;      // mirrored tiling hides the seam between bays
       t.userData.wall = sampleColor(t.image, 0.54, 0.30, 0.08, 0.08);

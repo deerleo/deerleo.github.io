@@ -15,7 +15,7 @@
 // =====================================================================
 
 const Music = {
-  folder: 'Music/',
+  folder: 'https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/mini-rpg/Music/',
   maxTracks: 20,        // the most tracks it will look for per place
   volume: 1,
   muted: false,

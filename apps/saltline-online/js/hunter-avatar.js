@@ -515,7 +515,7 @@ import { clone as cloneSkinned } from '../vendor/SkeletonUtils.js';
   const failures = new Map();
   const loads = {};
   let pac9Template = null;
-  const weaponLoad = loader.loadAsync('../models/pac9-rifle.glb').then((gltf) => {
+  const weaponLoad = loader.loadAsync('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/saltline-online/models/pac9-rifle.glb').then((gltf) => {
     pac9Template = gltf.scene;
     pac9Template.updateMatrixWorld(true);
     return pac9Template;

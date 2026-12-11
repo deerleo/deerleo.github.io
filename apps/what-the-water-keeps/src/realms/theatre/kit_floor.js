@@ -61,7 +61,7 @@ async function loadSwatches(names) {
   const g = cv.getContext('2d', { willReadFrequently: true }), data = new Uint8Array(N * N * 4 * names.length), means = [];
   const lin = new Float32Array(256); for (let i = 0; i < 256; i++) { const c = i / 255; lin[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
   for (let k = 0; k < names.length; k++) {
-    const bmp = await createImageBitmap(await (await fetch(`assets/art/theatre/${names[k]}.webp`)).blob());
+    const bmp = await createImageBitmap(await (await fetch(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/art/theatre/${names[k]}.webp`)).blob());
     g.drawImage(bmp, 0, 0, N, N); bmp.close();
     const px = g.getImageData(0, 0, N, N).data; data.set(px, k * N * N * 4);
     let r = 0, gg = 0, b = 0; for (let i = 0; i < px.length; i += 4) { r += lin[px[i]]; gg += lin[px[i + 1]]; b += lin[px[i + 2]]; }
@@ -256,7 +256,7 @@ export async function build(ctx, plan, shared) {
   const { kit } = ctx, H = house(ctx, plan, shared), show = shared.show || { c: -1 };
   const only = (dev.get('kf') || '').split(',').filter(Boolean), want = (k) => !only.length || only.includes(k);
   const rnd = ctx.rng(3402);
-  const PTS = await fetch('assets/' + M + 'parterre_points.json').then((r) => r.json()).catch(() => ({}));
+  const PTS = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/' + M + 'parterre_points.json').then((r) => r.json()).catch(() => ({}));
   const K = shared.kitFloor = { bays: [], piers: [], perches: [], points: PTS };
   if (dev.second && shared.house && shared.house.U.uLanternK && shared.house.U.uWarmP) { EDGE.uKfLanK = shared.house.U.uLanternK; EDGE.uKfWarmP = shared.house.U.uWarmP; }      // (the water's edge reads the house's own lantern numbers: see EDGE)
   const SW = await loadSwatches(plan.kitFloor.art.swatches);
@@ -383,7 +383,7 @@ export async function build(ctx, plan, shared) {
     c: [],
   };
   // the places a chair model names (chair_points.json, written by chair.py), from Blender's axes to the ride's
-  const CP = await fetch('assets/' + M + 'chair_points.json').then((r) => r.json()).catch(() => ({}));
+  const CP = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/' + M + 'chair_points.json').then((r) => r.json()).catch(() => ({}));
   const rideXYZ = ([x, y, z]) => [x, z, -y];
   const chairPts = (v) => { const pt = CP['chair_' + v] || {}; return { seat: rideXYZ(pt.seat || [0, -0.03, 0.066]), back: rideXYZ(pt.back_top || [0, 0.29, 0.54]) }; };
   // THE BOX THE SKY LEANS ON (plan.kitFloor.leaning: the left side, bay 10): a piece of the painted dome leans on its rail from outside, its upper

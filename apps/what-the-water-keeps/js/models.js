@@ -31,7 +31,7 @@ import { makeGouache } from './gouache.js';
 const cache = new Map();                       // file -> record
 const loader = new GLTFLoader();
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _e = new THREE.Euler(), _c = new THREE.Color(), _loc = {};
-const resolve = (url) => (url.startsWith('http') || url.startsWith('/') || url.startsWith('assets/') ? url : 'assets/' + url);
+const resolve = (url) => (url.startsWith('http') || url.startsWith('/') || url.startsWith('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/') ? url : 'https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/' + url);
 const stem = (url) => url.split('/').pop().replace(/\.glb$/i, '');
 // gouache options a caller may pass straight through (src/engine/gouache.js lists what each does)
 const PASS = ['color', 'map', 'triplanar', 'brush', 'shade', 'steps', 'emissive', 'emissiveIntensity', 'caustics', 'backlight', 'backColor', 'rim', 'sway', 'side', 'flat', 'cutout', 'transparent', 'opacity', 'crisp', 'extend'];

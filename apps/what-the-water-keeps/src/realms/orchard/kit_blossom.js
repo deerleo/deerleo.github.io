@@ -409,8 +409,8 @@ export async function build(ctx, plan, shared) {
   const SPRAYART = /^[\w-]+$/.test(Q.get('sprayart') || '') ? Q.get('sprayart') : 'sprays';      // (developer: &sprayart=<name> loads assets/art/orchard/<name>.webp and .json in place of the cards: pack_blossom.py --name)
   const [atlas, cut, sizes] = await Promise.all([
     ctx.tex(`art/orchard/${SPRAYART}.webp`),
-    fetch(`assets/art/orchard/${SPRAYART}.json`).then((r) => { if (!r.ok) throw new Error('sprays.json: ' + r.status); return r.json(); }),
-    fetch('assets/' + DIR + 'lobes.json').then((r) => { if (!r.ok) throw new Error('lobes.json: ' + r.status); return r.json(); }),
+    fetch(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/art/orchard/${SPRAYART}.json`).then((r) => { if (!r.ok) throw new Error('sprays.json: ' + r.status); return r.json(); }),
+    fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/' + DIR + 'lobes.json').then((r) => { if (!r.ok) throw new Error('lobes.json: ' + r.status); return r.json(); }),
   ]);
   const CELL = cut.cell;                                         // metres to a cell of the cards' picture, at a spray's own size
   const SIZE = Array.from({ length: 12 }, (_, i) => sizes[`lobe_${String(i + 1).padStart(2, '0')}`].size);      // [x, y, z] of each unit shape, about its own middle

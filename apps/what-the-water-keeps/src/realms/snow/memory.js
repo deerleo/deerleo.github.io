@@ -43,7 +43,7 @@ export async function build(ctx, plan, shared) {
   // garland nine metres long, the blossom the rider sees beside the hull as the boat passes under).
   const extra = new Map(), models = { ...O.models }, outlierTrees = [];
   try {
-    const r = await fetch('assets/models/snow/outlier.json');
+    const r = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/snow/outlier.json');
     if (r.ok) {
       const info = await r.json(), at = F.at(plan.outlier.foot[0], plan.outlier.foot[1], 0), matrix = new THREE.Matrix4().makeTranslation(at.x, at.y, at.z);
       for (const part of ['crown', 'bough']) {

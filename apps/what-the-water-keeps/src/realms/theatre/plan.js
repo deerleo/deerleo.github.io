@@ -515,7 +515,7 @@ PLAN.horseshoe = HORSESHOE; PLAN.bayDesign = bayDesign; PLAN.sideFront = sideFro
 PLAN.stageRig = {
   // painted scenery as the ride loads it (source-art/theatre/scenery_pack.py cuts it from the three generated paintings)
   art: { backcloth: ['art/theatre/backcloth_l.webp', 'art/theatre/backcloth_r.webp'], border: 'art/theatre/border.webp', fly: 'art/theatre/flycloths.webp',
-    clouds: 'art/theatre/clouds.webp', wings: 'art/theatre/wings_atlas.webp', cells: 'assets/art/theatre/scenery.json' },
+    clouds: 'art/theatre/clouds.webp', wings: 'art/theatre/wings_atlas.webp', cells: 'https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/art/theatre/scenery.json' },
   border: { cellWidth: 13, cellHeight: 4.336 },            // one half of the border strip, in metres of the backcloth it was cut from
   fly: { top: 12.4, thirdTop: 10.2, thirdTilt: 0.26, shade: [0.5, 0.25, 0.1], travel: 3, lantern: 1.25, second: 0.3, nightSecond: 2.4, nightFirst: 1.6, nightLast: 4.5, last: 0.16, rake: [2.2, 0, 1, 0.3], hang: 2.1,
     head: { gone: [0.42, 0.5, 0.6], maxGap: 3.5, sag: 0.03, belly: 0.5, edge: 0.3 }, folded: [0.3, 0.14] },      // (seventh holder) head: the ties that have rotted through along each batten (heroes_stage.js headOf); folded: how far the panels between a cloth's old creases still lean, down and across (SC_ALBEDO)

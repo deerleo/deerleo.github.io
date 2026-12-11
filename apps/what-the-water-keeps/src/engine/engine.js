@@ -156,7 +156,7 @@ export class Engine {
     const key = url + (opts.data ? '|data' : '');
     let rec = this.textures.get(key);
     if (!rec) {
-      const full = url.startsWith('http') || url.startsWith('/') || url.startsWith('assets/') ? url : 'assets/' + url;
+      const full = url.startsWith('http') || url.startsWith('/') || url.startsWith('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/') ? url : 'https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/' + url;
       rec = { refs: 0, key };
       rec.promise = this.bitmapLoader.loadAsync(full).then((bitmap) => {
         const t = new THREE.Texture(bitmap);

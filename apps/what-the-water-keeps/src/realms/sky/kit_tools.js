@@ -167,7 +167,7 @@ export async function build(ctx, plan, shared) {
     // where its planks' ends and its crusted stake heads lie under the surface: the model says (plank_walk.json), for the rings and for the cast
     if (made.walk) {
       try {
-        const info = await fetch('assets/models/sky/plank_walk.json').then((r) => r.json());
+        const info = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/sky/plank_walk.json').then((r) => r.json());
         for (const e of info.ends || []) walk.ends.push(inModel(mw, e));
         for (const h of info.stakes || []) walk.stakes.push(inModel(mw, h));
       } catch (err) { console.error(`INVALID_MODEL sky/kit_tools: plank_walk.json did not come (${(err && err.message) || err}): the planks lift no rings`); }

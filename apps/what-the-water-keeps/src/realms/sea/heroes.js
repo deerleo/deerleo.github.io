@@ -289,7 +289,7 @@ export async function build(ctx, plan, shared) {
     at: [P.tower.at[0], P.tower.at[1], 0], face: 'channel', brush: 0.55, extend: [sea.extend(SKN), rockExt(SKN)],
   }).catch((err) => { console.error(`INVALID_MODEL sea/skerry_crag: the skerry stands without its colonnade (${(err && err.message) || err})`); return null; });
   if (crag) { skerry.group.add(crag.group); crag.group.position.set(0, 0, 0); crag.group.quaternion.identity(); crag.group.scale.setScalar(1); crag.group.updateMatrix(); skerry.group.updateMatrixWorld(true); }
-  const sites = await fetch(`assets/models/sea/${SK}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const sites = await fetch(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/sea/${SK}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   if (!sites) console.error('INVALID_MODEL assets/models/sea/skerry.json is missing: the skerry stands without its far columns (run source-art/models/sea/skerry.py)');
   {
     const S = P.skerry, pts = S.outline.map(([s, d]) => kit.at(s, d)), n = pts.length;

@@ -3,12 +3,12 @@ title: "他花了4.74亿美元，选民投的是电费单"
 description: "马斯克中期选举豪掷4.74亿美元创非候选人纪录，93%流向败选者。得州翻蓝、删帖、自嘲要去太空开数据中心——这场选举在他眼里是影响力的买卖，在选民眼里是生活成本的公投。"
 tags: [马斯克, 中期选举, 数据中心, AI监管, 得州]
 series: "哟哟鹿鸣"
-podcast: /assets/audio/2026-11-09-musk-midterm.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-11-09-musk-midterm.mp3
 ---
 
 ![马斯克在公开活动讲台上的资料图，本次中期选举他为共和党投入创纪录的4.74亿美元](/assets/images/2026-11-09-musk-midterm/final_01_musk-rally.jpg)
 
-<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-09-musk-midterm-cover.jpg" src="/assets/videos/2026-11-09-musk-midterm.mp4"></video>
+<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-09-musk-midterm-cover.jpg" src="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-11-09-musk-midterm.mp4"></video>
 
 *本期视频：四点七四亿美元买影响力，选民回了一张电费单（2 分 33 秒）*
 

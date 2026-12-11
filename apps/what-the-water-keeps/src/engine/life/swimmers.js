@@ -38,7 +38,7 @@ function loadFile(file) {
   let rec = files.get(file);
   if (!rec) {
     rec = { file, refs: 0 };
-    const get = (ext) => fetch(`assets/models/life/${file}.${ext}`).then((r) => { if (!r.ok) throw new Error(`swimmers: assets/models/life/${file}.${ext}: ${r.status}`); return r; });
+    const get = (ext) => fetch(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/life/${file}.${ext}`).then((r) => { if (!r.ok) throw new Error(`swimmers: assets/models/life/${file}.${ext}: ${r.status}`); return r; });
     rec.promise = Promise.all([get('glb').then((r) => r.arrayBuffer()).then((buf) => loader.parseAsync(buf, '')), get('json').then((r) => r.json())]).then(([gltf, spec]) => {
       gltf.scene.updateMatrixWorld(true);
       let mesh = null;

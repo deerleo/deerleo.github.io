@@ -192,7 +192,7 @@ export async function build(ctx, plan, shared) {
   // WHICH FILES. The flood orchard is still dividing this wood among its files (the arch and the skirt boughs were split
   // off on 7 November). The snow's script (source-art/models/snow/oldest_snow.py) lists every file of the tree it found
   // and laid snow on: the same list is loaded here, so that wood and snow are always of one making.
-  const ownNumbers = async (file) => { try { const r = await fetch('assets/' + OWN + file); return r.ok ? await r.json() : null; } catch (err) { return null; } };
+  const ownNumbers = async (file) => { try { const r = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/' + OWN + file); return r.ok ? await r.json() : null; } catch (err) { return null; } };
   const snowNumbers = await ownNumbers('oldest_snow.json');
   const FILES = (snowNumbers && snowNumbers.files) || ['oldest_trunk.glb', 'root_knuckles.glb', 'oldest_limbs.glb', 'oldest_limbs_twigs.glb', 'oldest_crown.glb', 'oldest_crown_twigs.glb', 'limb_ends.glb'];
   const wood = async (file, opts = {}) => {
@@ -214,7 +214,7 @@ export async function build(ctx, plan, shared) {
   nameAt(ctx, F, 'the oldest tree: the flood orchard\'s wood (shared)', [ts, td, 34.5]);
 
   // ---- what the wood says of itself (assets/models/orchard/*.json, written by its scripts): nothing here is copied by hand
-  const numbers = async (file) => { try { const r = await fetch('assets/' + DIR + file); return r.ok ? await r.json() : null; } catch (err) { return null; } };
+  const numbers = async (file) => { try { const r = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/' + DIR + file); return r.ok ? await r.json() : null; } catch (err) { return null; } };
   const [nL, nC, nE] = await Promise.all([numbers('oldest_limbs.json'), numbers('oldest_crown.json'), numbers('limb_ends.json')]);
   if (!nC || !nL) console.error('INVALID_MODEL snow/heroes: the oldest tree\'s numbers (oldest_crown.json, oldest_limbs.json) did not load: no perches, loads, apples or pads');
   const at = (a) => new THREE.Vector3(a[0] + treeAt.x, a[1] + treeAt.y, a[2] + treeAt.z);

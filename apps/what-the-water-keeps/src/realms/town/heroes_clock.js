@@ -42,7 +42,7 @@ const Q = new URLSearchParams(typeof location !== 'undefined' ? location.search 
 const num = (k, d) => (Q.has(k) && Q.get(k) !== '' && isFinite(+Q.get(k)) ? +Q.get(k) : d);
 
 async function sidecar(name) {
-  const r = await fetch(`assets/models/town/${name}.json`);
+  const r = await fetch(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/town/${name}.json`);
   if (!r.ok) throw new Error(`clockwork: assets/models/town/${name}.json: ${r.status}`);
   return r.json();
 }

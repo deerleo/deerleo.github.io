@@ -77,8 +77,8 @@ export function loadRower() {
   if (SRC) return Promise.resolve(SRC);
   if (!loading) {
     loading = Promise.all([
-      fetch('assets/models/life/rower.json').then((r) => { if (!r.ok) throw new Error('rower.json: ' + r.status); return r.json(); }),
-      new GLTFLoader().loadAsync('assets/models/life/rower.glb'),
+      fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/life/rower.json').then((r) => { if (!r.ok) throw new Error('rower.json: ' + r.status); return r.json(); }),
+      new GLTFLoader().loadAsync('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/life/rower.glb'),
     ]).then(([data, gltf]) => { SRC = { data, gltf }; return SRC; });
     loading.catch((err) => { console.error('INVALID_MODEL the rower could not be loaded: ' + (err && err.message)); loading = null; });
   }

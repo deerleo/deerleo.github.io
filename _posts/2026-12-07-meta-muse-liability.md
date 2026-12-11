@@ -3,7 +3,7 @@ title: "它能替你花钱，账单上却没有它的名字"
 description: "Meta 的 AI 代理 Muse 11 月 24 日在英国上线，同一天 FCA 发文说「技术供应商」不是免责牌。英国把 APP 诈骗赔付压在银行身上，平台却不在赔付链条里。这一代 Agent 的共同姿势：能力往前伸，责任往后缩。"
 tags: [AI Agent, Meta, 英国监管, 支付, 责任]
 series: "哟哟鹿鸣"
-podcast: /assets/audio/meta-muse-liability.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/meta-muse-liability.mp3
 status: published
 ---
 

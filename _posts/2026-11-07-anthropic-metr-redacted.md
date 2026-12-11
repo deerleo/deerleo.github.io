@@ -4,12 +4,12 @@ description: "METR 花十一周审计 Anthropic，门是真开了，钱是真没
 tags: [Anthropic, METR, AI安全, 透明度, 哟哟鹿鸣]
 series: "哟哟鹿鸣"
 status: published
-podcast: /assets/audio/2026-11-07-anthropic-metr-redacted.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-11-07-anthropic-metr-redacted.mp3
 ---
 
 ![旧金山 Slack 前总部大楼，Anthropic 现总部所在地——本周，一份关于这家公司的审计报告在这里被涂黑后出版（资料图）](/assets/images/2026-11-07-anthropic-metr-redacted/cover.jpg)
 
-<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-07-anthropic-metr-redacted-cover.jpg" src="/assets/videos/2026-11-07-anthropic-metr-redacted.mp4"></video>
+<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-07-anthropic-metr-redacted-cover.jpg" src="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-11-07-anthropic-metr-redacted.mp4"></video>
 
 *本期视频：三张纸拆这层合法的错位（2 分 31 秒）*
 

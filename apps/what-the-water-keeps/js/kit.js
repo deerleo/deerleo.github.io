@@ -434,7 +434,7 @@ export function makeKit(engine, inst, ctx) {
    * A prop must be one connected shape: art.py drops loose bits that stand apart from it.
    */
   kit.sheet = async (url) => {
-    const [texture, meta] = await Promise.all([ctx.tex(url), fetch('assets/' + url.replace(/\.\w+$/, '.json')).then((r) => r.json())]);
+    const [texture, meta] = await Promise.all([ctx.tex(url), fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/' + url.replace(/\.\w+$/, '.json')).then((r) => r.json())]);
     const cells = meta.cells.map((c) => ({ ...c, texture }));
     const row = [...cells].sort((a, b) => (a.source_box && b.source_box ? a.source_box[0] - b.source_box[0] : 0));
     return { texture, cells, row };

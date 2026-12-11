@@ -4,7 +4,7 @@
 :HL["/apps/earthfm/_next/static/media/86fd170c8543a779-s.p.2yee423r7ahpo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/apps/earthfm/_next/static/chunks/37sjsa01pbz2y.css","style"]
 :HL["/apps/earthfm/_next/static/chunks/1ps0pjmhu6xk2.css","style"]
-:HL["/apps/earthfm/figma/map.png","image"]
+:HL["https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/earthfm/figma/map.png","image"]
 :HL["/apps/earthfm/figma/icon-caption.svg","image"]
 :HL["/apps/earthfm/figma/icon-prev.svg","image"]
 :HL["/apps/earthfm/figma/icon-pause.svg","image"]

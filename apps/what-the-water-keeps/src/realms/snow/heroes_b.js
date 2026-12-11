@@ -140,7 +140,7 @@ export async function build(ctx, plan, shared) {
   // shared.outlier (for the cast and the staging) is listed where it is made, at the end of this block.
   {
     const O = plan.outlier, at = F.at(O.foot[0], O.foot[1], 0);
-    const info = await (await fetch('assets/models/snow/outlier.json')).json();
+    const info = await (await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/snow/outlier.json')).json();
     /** A place of the model (outlier.json: its own space as the ride sees it) in the realm. The model's frame is the page's: no turn. */
     const R3 = (p, target = new THREE.Vector3()) => target.set(at.x + p[0], at.y + p[1], at.z + p[2]);
     const base = R3(info.bough.base), tip = R3(info.bough.tip);
@@ -219,7 +219,7 @@ export async function build(ctx, plan, shared) {
       // across the legs, which under this low trunk is under the water: not hung. The sacking under the trunk carries none:
       // the trunk lies on it.)
       try {
-        const table = await fetch('assets/models/snow/crutch_snow.json').then((r) => (r.ok ? r.json() : null));
+        const table = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/snow/crutch_snow.json').then((r) => (r.ok ? r.json() : null));
         const legs = table && table.designs && table.designs.crutch_D && table.designs.crutch_D.legs, mesh = cr.meshes && cr.meshes[0];
         if (legs && mesh) {
           const m = new THREE.Matrix4(), toRealm = new THREE.Matrix4();
@@ -462,7 +462,7 @@ export async function build(ctx, plan, shared) {
     const THIN = { ...PAINT, crisp: true };
     const snowOn = (extra = []) => ({ ...SNOW([thinSnow, ...extra]), shade: 1 });
     /** A piece of the snow on what was left, if its file has been made (left_snow.py): placed exactly as its piece. */
-    const snowList = await fetch('assets/models/snow/left_snow.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    const snowList = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/snow/left_snow.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
     const has = (name) => !!(snowList.files && snowList.files[name]);
     const made = shared.left = { ladders: [], hangs: [], snow: {} };
 
@@ -493,7 +493,7 @@ export async function build(ctx, plan, shared) {
     };
     // where a tree's trunk forks (the flood orchard's own design of that tree: apple_wood.json), for a ladder's head
     let woodJson = null;
-    try { woodJson = await (await fetch('assets/models/orchard/apple_wood.json')).json(); } catch (err) { /* the page's 2.6 m of clear stem then */ }
+    try { woodJson = await (await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/orchard/apple_wood.json')).json(); } catch (err) { /* the page's 2.6 m of clear stem then */ }
     const crotchOf = (t) => {
       const m = orchardTrees && woodJson && woodJson.models[orchardTrees.modelOf(t)];
       return m && m.crotch ? V3(m.crotch[0], m.crotch[1], m.crotch[2]).applyMatrix4(orchardTrees.matrixOf(t, { heading: () => 0 })) : V3(t.x, 2.6 * (t.scale || 1), t.z);

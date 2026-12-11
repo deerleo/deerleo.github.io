@@ -3,12 +3,12 @@ title: "文心 OCR 2 的「无限」值几个钱：真突破一个，跑分打�
 description: "百度开源了能一口气读 3600 页的 OCR 模型。拆开看：KV 缓存砍 96% 是架构级的真突破；77 分对 33 分的跑分差距，一半来自自建基准和不对等的比法。单页精度反而不是它的活。"
 tags: [AI应用, 开源]
 series: 哟哟鹿鸣
-podcast: /assets/audio/2026-10-28-wenxin-ocr2-unlimited-worth.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-10-28-wenxin-ocr2-unlimited-worth.mp3
 ---
 
 ![办公桌上的成堆文件。几百页的合同、财报、卷宗，是每家公司的日常。](/assets/images/2026-10-28-ernie-ocr2/documents-pile.jpg)
 
-<video data-vsrc="/assets/videos/2026-10-28-wenxin-ocr2-unlimited-worth-v.mp4" data-vposter="/assets/videos/2026-10-28-wenxin-ocr2-unlimited-worth-v-cover.jpg" controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-10-28-wenxin-ocr2-unlimited-worth-cover.jpg" src="/assets/videos/2026-10-28-wenxin-ocr2-unlimited-worth.mp4"></video>
+<video data-vsrc="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-10-28-wenxin-ocr2-unlimited-worth-v.mp4" data-vposter="/assets/videos/2026-10-28-wenxin-ocr2-unlimited-worth-v-cover.jpg" controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-10-28-wenxin-ocr2-unlimited-worth-cover.jpg" src="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-10-28-wenxin-ocr2-unlimited-worth.mp4"></video>
 
 *本文视频版：真人开场收尾加动画拆解，170 秒讲清「无限」二字的成色。*
 

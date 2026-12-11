@@ -592,7 +592,7 @@ export async function build(ctx, plan, shared) {
     const R = ROOSTED.wood, woods = [];
     if (tree.paths) for (const l of tree.paths) woods.push({ pts: l.path, r: l.radius });
     try {
-      const res = await fetch('assets/models/orchard/oldest_crown.json'), nC = res.ok ? await res.json() : null, at = tree.at || treeAt;
+      const res = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/orchard/oldest_crown.json'), nC = res.ok ? await res.json() : null, at = tree.at || treeAt;
       if (nC && nC.boughs) for (const q of nC.boughs) woods.push({ pts: q.path.map((v) => new THREE.Vector3(v[0] + at.x, v[1] + at.y, v[2] + at.z)), r: q.path.map((v) => v[3]) });
     } catch (err) { debug.notes.push('the crown\'s numbers could not be read: the roost is on the limbs and the model\'s perches only'); }
     // (the places it is looked at from: the lane under the tree, where they are 10 to 30 m off, and the look back)

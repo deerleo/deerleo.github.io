@@ -342,7 +342,7 @@ export async function build(ctx, plan, shared) {
   // marks are the painted tile `birch` on the trunk's own UVs, each tree taking its own place on the tile.
   await piece('birches', async () => {
     const B = plan.birches, F = shared.frame, rnd = ctx.rng(733), hairGroups = [];
-    const info = await fetch('assets/' + DIR + 'birch.json').then((r) => { if (!r.ok) throw new Error('birch.json: ' + r.status); return r.json(); });
+    const info = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/' + DIR + 'birch.json').then((r) => { if (!r.ok) throw new Error('birch.json: ' + r.status); return r.json(); });
     const tex = await ctx.tex('art/snow/birch.webp', { repeat: true });
     const owl = plan.owl.perch;
     const RANGE = { A: [0.8, 1.08], B: [0.88, 1.14], C: [0.95, 1.2], D: [0.8, 1.0], E: [0.86, 1.2], A_far: [0.8, 1.08], B_far: [0.88, 1.14], C_far: [0.95, 1.25] };
@@ -525,7 +525,7 @@ export async function build(ctx, plan, shared) {
 
   await piece('fence', async () => {
     const Fe = plan.fence, F = shared.frame, rnd = ctx.rng(389), n = Fe.posts;
-    const wireAt = await fetch('assets/' + DIR + 'plain.json').then((r) => { if (!r.ok) throw new Error('plain.json: ' + r.status); return r.json(); });
+    const wireAt = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/' + DIR + 'plain.json').then((r) => { if (!r.ok) throw new Error('plain.json: ' + r.status); return r.json(); });
     const a0 = F.at(Fe.from[0], Fe.from[1]), a1 = F.at(Fe.to[0], Fe.to[1]), dir = new THREE.Vector3().subVectors(a1, a0).normalize(), along = Math.atan2(-dir.z, dir.x);
     const lists = { A: [], B: [], C: [], S: [] }, order = 'ABCBACABCACB', pass = [], v3 = new THREE.Vector3();      // (second holder: the first order, read with a stride of seven, never came to C: every post was A or B)
     for (let i = 0; i < n; i++) {

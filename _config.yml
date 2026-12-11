@@ -58,3 +58,6 @@ exclude:
   # 站点页面均不引用；随 Pages 构建会把产物推到 2GB，超过 1GB 告警线导致部署超时。
   - edulab/tools
   - edulab/docs
+  # 2026-12-11：edulab/node_modules 是本地依赖目录（未跟踪），不应进站点产物。
+  # 本地构建会把它拷进 _site（约 29MB），CI 上不存在；排除后本地与线上一致。
+  - edulab/node_modules

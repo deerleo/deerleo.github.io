@@ -25,7 +25,7 @@ import * as THREE from 'three';
 import { lobeGeometry, nameAt, merge } from './standins.js';
 
 const Q = new URLSearchParams(location.search);
-const WOOD_JSON = 'assets/models/orchard/apple_wood.json', SNOW_JSON = 'assets/models/snow/apple_snow.json';
+const WOOD_JSON = 'https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/orchard/apple_wood.json', SNOW_JSON = 'https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/snow/apple_snow.json';
 const _e = new THREE.Euler(), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color(), _v = new THREE.Vector3();
 
 /** Which of the flood orchard's designs a tree of the plan wears (that area's own rule: kit_trees.js, modelOf). */
@@ -377,7 +377,7 @@ export async function build(ctx, plan, shared) {
   if (orchard) {
     const T = plan.tree, rc = ctx.rng(4617);
     let how = null;
-    try { how = (await (await fetch('assets/models/orchard/crutches.json')).json()).designs; } catch (err) { console.error(`INVALID_MODEL snow trees: assets/models/orchard/crutches.json could not be read (${err.message}): no crutches stand`); }
+    try { how = (await (await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/orchard/crutches.json')).json()).designs; } catch (err) { console.error(`INVALID_MODEL snow trees: assets/models/orchard/crutches.json could not be read (${err.message}): no crutches stand`); }
     const lists = Object.fromEntries(Object.keys(how || {}).map((k) => [k, []])), feet = [], stood = [];
     const wear = ['#ffffff', '#ece8f1', '#f5f0ea', '#e3e5ee', '#f8f3f5'];
     const P0 = new THREE.Vector3(), W = new THREE.Vector3();

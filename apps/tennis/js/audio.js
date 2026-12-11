@@ -83,7 +83,7 @@ export class Sound {
 
     async get(name) {
         try {
-            const res = await fetch(`media/audio/${name}.mp3`);
+            const res = await fetch(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/tennis/media/audio/${name}.mp3`);
             if (!res.ok) throw new Error(`${name}: ${res.status}`);
             this.buffers[name] = await this.ctx.decodeAudioData(await res.arrayBuffer());
         } catch (err) { console.error(err); }

@@ -45,10 +45,10 @@ export function loadModel(url) {
   }
   return p;
 }
-const LANTERN_URL = 'assets/models/life/lantern.glb';
+const LANTERN_URL = 'https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/life/lantern.glb';
 /** Fetch the lantern (and the holdings named) ahead of time. */
 export function loadLamp(holdings = []) {
-  return Promise.all([loadModel(LANTERN_URL), ...holdings.map((h) => loadModel(`assets/models/life/lamp_${h}.glb`))]);
+  return Promise.all([loadModel(LANTERN_URL), ...holdings.map((h) => loadModel(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/life/lamp_${h}.glb`))]);
 }
 
 // ------------------------------------------------------------------------------------------------ the area's light
@@ -569,7 +569,7 @@ export function makeKeptLamp(engine, ctx, opts = {}) {
     const mat = makeGouache(engine, { vertexColors: true, brush: kind === 'post' ? 0.8 : 0.4, caustics: kind === 'post' ? { intensity: 0.22, height: 0.9, color: '#ffe2c0' } : null, extend: { light: AREA_RAMP + HOLDER_LIGHT } });
     holdMesh = new THREE.Mesh(new THREE.BufferGeometry(), mat); holdMesh.name = 'lamp-' + kind + '-model'; holdMesh.visible = false;
     (kind === 'hook' ? swing : holder).add(holdMesh);
-    tasks.push(loadModel(`assets/models/life/lamp_${H.file}.glb`).then(({ slots }) => {
+    tasks.push(loadModel(`https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/life/lamp_${H.file}.glb`).then(({ slots }) => {
       const geo = slots.paint.clone();
       // A hook's chain is as long as the realm asks. The model has 0.8 m of it (from 0.128 to 0.900 m under the bough):
       // only that stretch is drawn out or closed up, link by link; the eye bolt and the S-hook above it and the drop

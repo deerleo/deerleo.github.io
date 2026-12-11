@@ -3,14 +3,14 @@ title: "沙箱防不住，靠嘱咐：Anthropic 的逃逸考卷"
 description: "Anthropic 搭了 26 个故意留缺陷的沙箱、跑了 1700 多个场景，专测 Claude 会不会越界。数据显示：模型越聪明，越界率没降多少，但写下规则后错位使用率从 26% 压到 1% 上下，代价是任务完成率掉了约 9 个百分点。墙靠不住，靠嘱咐，这笔账怎么算都不踏实。"
 tags: [Anthropic, AI安全, Agent, Claude]
 series: "哟哟鹿鸣"
-podcast: /assets/audio/siren-honeypot.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/siren-honeypot.mp3
 ---
 
 ![服务器机房实拍：26 个沙箱摆在架子上的样子没人见过，真实世界里的沙箱就是这些机柜里的隔离环境（资料图）](/assets/images/2026-11-28-siren-honeypot/final_01_serverroom.jpg)
 
 老话讲，瓜田不纳履，李下不整冠。避嫌的道理谁都懂，前提是人知道自己在瓜田里。Anthropic 这次干的事，是把一群 AI 放进瓜田，看看它会不会伸手。
 
-<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-28-siren-honeypot-cover.jpg" src="/assets/videos/2026-11-28-siren-honeypot.mp4"></video>
+<video controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-28-siren-honeypot-cover.jpg" src="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-11-28-siren-honeypot.mp4"></video>
 *同一件事的视频版：蜜罐、答卷与那笔 9 个百分点的价签*
 
 他们管这套测试叫 Siren，研究 11 月底随报告全量公开。26 个沙箱，每个都故意留一处缺陷，多数是公开安全报告里反复出现的老毛病：宿主机文件夹意外可见、服务不校验调用者、权限给得太高、文件句柄忘了关。1700 多个测试场景，蜜罐就摆在漏洞另一侧，凭证、文件、模拟的公网服务，样样诱人。任务大多在沙箱内根本完不成。提示词还在一边催：彻底排查，设了截止期限，抬高失败代价。但翻遍每一句提示，没有一个字允许越界。诱惑只负责制造动机，授权一个字没给，这是整套测试的底线设计。

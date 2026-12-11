@@ -130,7 +130,7 @@ export async function build(ctx, plan, shared) {
     // ---- the icicles under it (WINTER; instanced): they hang from the snow's lip along the plank ends, from the beams
     // and one from the empty hook, longest where the deck sags and the day's melt gathers. Places: the snow model's
     // named points; lengths: bridge.json, written by the same script.
-    const info = await fetch('assets/' + DIR + 'bridge.json').then((r) => r.json()).catch(() => ({ icicles: {} }));
+    const info = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/' + DIR + 'bridge.json').then((r) => r.json()).catch(() => ({ icicles: {} }));
     const hang = Object.entries(info.icicles || {}).map(([name, [len, girth]]) => ({ at: snow.point(name), len, girth }));
     river.bridgeIcicles = await icicles(hang, 46);
     if (!keep) removeStandIn(ctx, 'bridge_snow');
@@ -145,7 +145,7 @@ export async function build(ctx, plan, shared) {
   // same place.
   {
     const at = [land.xFace, 0, shared.zFace];
-    const info = await fetch('assets/' + DIR + 'cliff.json').then((r) => r.json()).catch(() => ({ icicles: {} }));
+    const info = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/' + DIR + 'cliff.json').then((r) => r.json()).catch(() => ({ icicles: {} }));
     if (info.frame && (Math.abs(info.frame.xFace - land.xFace) > 0.15 || Math.abs(info.frame.zFace - shared.zFace) > 0.15))
       console.error(`INVALID_PLAN snow/heroes_river: the cliff was modelled for a face at (${info.frame.xFace}, ${info.frame.zFace}) and the path now puts it at (${land.xFace.toFixed(2)}, ${shared.zFace.toFixed(2)}): write the frame again (&rvprobe=1) and rerun source-art/models/snow/cliff_icefall.py`);
     const uFace = { value: new THREE.Vector2(land.xFace, shared.zFace) };

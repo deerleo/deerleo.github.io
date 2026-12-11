@@ -467,7 +467,7 @@ export async function build(ctx, plan, shared) {
     // so that the tree's OUTLINE is leaf and the masses are only the dark of its heart. Each spray shivers on its twig
     // (1.5 Hz, a few degrees, on its own clock) and each leaf turns on its stalk, now its dark face, now its paler
     // underside; under the lake they hang still. Far off a spray fills in to a soft dab, so the tips stay dark flames.
-    const anchors = await fetch('assets/models/town/poplar_leaves.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const anchors = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/town/poplar_leaves.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
     if (!anchors) console.error('INVALID_MODEL assets/models/town/poplar_leaves.json is missing: run source-art/models/town/town_square.py');
     const per = kit.count(+(Q.get('ksleaves') || 1400)), leaves = [];
     const TM = new THREE.Matrix4(), TQ = new THREE.Quaternion(), TE = new THREE.Euler(), TP = new THREE.Vector3(), TS = new THREE.Vector3(), NM = new THREE.Matrix3(), a3 = new THREE.Vector3(), n3 = new THREE.Vector3();

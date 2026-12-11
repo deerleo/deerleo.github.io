@@ -325,7 +325,7 @@ export async function build(ctx, plan, shared) {
   };
   const W = town.windows;
   if (want('parts')) {
-    const res = await fetch('assets/models/town/town_parts.json');
+    const res = await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/town/town_parts.json');
     const PJ = res.ok ? await res.json() : null;
     if (!PJ) console.error('INVALID_MODEL assets/models/town/town_parts.json is missing: run source-art/models/town/town_houses.py');
     const st = PJ ? PJ.stride : 13, c = new THREE.Color(), still = [];
@@ -368,7 +368,7 @@ export async function build(ctx, plan, shared) {
     const rnd = ctx.rng(8086);
     // the terrace's sashes are drawn where their lucarnes were built (on the straight wall of each house), not on the route's curve
     const moved = new Map();
-    await fetch('assets/models/town/town_terrace.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) for (const p of j.panes) moved.set(p[0], p); }).catch(() => {});
+    await fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/town/town_terrace.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) for (const p of j.panes) moved.set(p[0], p); }).catch(() => {});
     const list = [];
     W.forEach((w, i) => {
       const mode = ok ? +WINDOW_MODE[i] : 0, at = ok && moved.get(i);

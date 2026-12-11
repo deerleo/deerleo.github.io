@@ -3,12 +3,12 @@ title: "官方市场的官方扩展，给我装了个后门"
 description: "Cursor 市场里的正版 Claude Code 扩展被塞进 66 行后门代码，11 小时波及约 5000 名开发者。AI 时代的供应链攻击，攻击的不是漏洞，是你对「官方」两个字的信任。"
 tags: [AI安全, 供应链攻击, Claude Code, Cursor, 开发者]
 series: "哟哟鹿鸣"
-podcast: /assets/audio/2026-11-01-cursor-claudecode-supply-chain.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-11-01-cursor-claudecode-supply-chain.mp3
 ---
 
 ![Cursor 官网「The AI Code Editor」落地页：这次后门事件的事发地，正是这条官方分发渠道](/assets/images/2026-11-01-cursor-claudecode-supply-chain/hero-cursor-site.jpg)
 
-<video data-vsrc="/assets/videos/2026-11-01-cursor-claudecode-supply-chain-v.mp4" data-vposter="/assets/videos/2026-11-01-cursor-claudecode-supply-chain-v-cover.jpg" controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-01-cursor-claudecode-supply-chain-cover.jpg" src="/assets/videos/2026-11-01-cursor-claudecode-supply-chain.mp4"></video>
+<video data-vsrc="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-11-01-cursor-claudecode-supply-chain-v.mp4" data-vposter="/assets/videos/2026-11-01-cursor-claudecode-supply-chain-v-cover.jpg" controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-11-01-cursor-claudecode-supply-chain-cover.jpg" src="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-11-01-cursor-claudecode-supply-chain.mp4"></video>
 
 *视频版：真人开场收尾加动画拆解，两分半讲完这次供应链后门。*
 

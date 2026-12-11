@@ -27,7 +27,7 @@ import { makeWind, makeRibbons } from '../../engine/life/ribbons.js';
 const Q = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
 const ONLY = (Q.get('kr') || '').split(',').filter(Boolean);
 const want = (part) => !ONLY.length || ONLY.includes(part);
-const DIR = 'assets/models/town/';
+const DIR = 'https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/what-the-water-keeps/assets/models/town/';
 
 // ------------------------------------------------------------------------------------------------ this kit's paint
 // (GLSL added to the area's material. Everything is by world position, so it is exact at the surface and it crosses

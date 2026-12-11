@@ -3,12 +3,12 @@ title: "Google 发布 Gemini 4 Carbon：新榜首 59 分，但考卷没护栏，
 description: "Gemini 4 Carbon 三个外部安全基准第一，AA v5.0 拿 59 登顶，接 Opus 5.5 的 58。但分数是 Google 自己填的，模型发布当天普通用户还拿不到。拆一下这份成绩单里哪些是真的，哪些要等。"
 tags: [Gemini, Google DeepMind, AI安全, 模型评测]
 series: ""
-podcast: /assets/audio/2026-10-29-gemini-carbon-cyber-first.mp3
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-10-29-gemini-carbon-cyber-first.mp3
 ---
 
 ![Google DeepMind 品牌实拍（图源 TechCrunch）](/assets/images/2026-10-29-gemini-carbon-cyber-first/cover-deepmind.jpg)
 
-<video data-vsrc="/assets/videos/2026-10-29-gemini-carbon-cyber-first-v.mp4" data-vposter="/assets/videos/2026-10-29-gemini-carbon-cyber-first-v-cover.jpg" controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-10-29-gemini-carbon-cyber-first-cover.jpg" src="/assets/videos/2026-10-29-gemini-carbon-cyber-first.mp4"></video>
+<video data-vsrc="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-10-29-gemini-carbon-cyber-first-v.mp4" data-vposter="/assets/videos/2026-10-29-gemini-carbon-cyber-first-v-cover.jpg" controls preload="metadata" style="display:block;max-width:100%;width:720px;margin:0 auto;" poster="/assets/videos/2026-10-29-gemini-carbon-cyber-first-cover.jpg" src="https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/videos/2026-10-29-gemini-carbon-cyber-first.mp4"></video>
 
 *本文视频版：真人开场收尾加动画拆解，125 秒讲完这份榜单的疑点。*
 
@@ -34,7 +34,7 @@ podcast: /assets/audio/2026-10-29-gemini-carbon-cyber-first.mp3
 
 定价倒是实在，intro 价 2 美元每百万输入、10 美元每百万输出，缓存再打 95 折。注意脚注：intro 期结束后变 4 美元和 20 美元，截止日期没公布。
 
-![GPU 数据中心机房实拍（图源 ExtremeTech）](/assets/images/2026-10-29-gemini-carbon-cyber-first/gpu-datacenter.jpg)
+![GPU 数据中心机房实拍（图源 ExtremeTech）](https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/images/2026-10-29-gemini-carbon-cyber-first/gpu-datacenter.jpg)
 
 一个月两个旗舰，榜首只换了一天的人。Vince Cerf 说过互联网考验的是信任工程，模型榜单也一样——分数是一夜的事，验证是慢工。
 

@@ -60,17 +60,17 @@ const A={}, mgr=THREE.DefaultLoadingManager; let ready=false, loadErr=false;
 mgr.onProgress=(u,n,t)=>{ $('loadbar').style.width=Math.round(n/t*100)+'%'; };
 mgr.onError=u=>{ if(!ready&&!loadErr){ loadErr=true; fail('Some game files could not be loaded ('+u.split('/').pop()+'). Reload the page to try again.'); } };
 const gltf=new THREE.GLTFLoader(), TL=new THREE.TextureLoader();
-['bolt_action_rifle_7_62','service_pistol','stick_grenade','old_military_crate','wooden_military_crate','concrete_road_barrier_02','Barrel_01','barrel_03','ammo_box','vintage_radio_transceiver'].forEach(n=>gltf.load('assets/m/'+n+'/'+n+'.json',g=>{A[n]=g.scene;}));
-gltf.load('assets/m/soldier/soldier.json',g=>{A.soldier=g;});
+['bolt_action_rifle_7_62','service_pistol','stick_grenade','old_military_crate','wooden_military_crate','concrete_road_barrier_02','Barrel_01','barrel_03','ammo_box','vintage_radio_transceiver'].forEach(n=>gltf.load('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/dustline-outpost/assets/m/'+n+'/'+n+'.json',g=>{A[n]=g.scene;}));
+gltf.load('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/dustline-outpost/assets/m/soldier/soldier.json',g=>{A.soldier=g;});
 mgr.itemStart('sky');
-fetch('assets/sky.txt').then(r=>{ if(!r.ok) throw new Error('sky'); return r.text(); }).then(b64=>{
+fetch('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/dustline-outpost/assets/sky.txt').then(r=>{ if(!r.ok) throw new Error('sky'); return r.text(); }).then(b64=>{
   const bin=atob(b64), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
   const d=new THREE.RGBELoader().setDataType(THREE.FloatType).parse(u8.buffer);
   const t=new THREE.DataTexture(d.data,d.width,d.height,d.format,d.type); t.encoding=THREE.LinearEncoding; t.minFilter=t.magFilter=THREE.LinearFilter; t.generateMipmaps=false; t.flipY=true; t.needsUpdate=true;
   A.hdr=t; mgr.itemEnd('sky');
 }).catch(()=>{ mgr.itemError('sky.txt'); });
 function pbr(name,opts){
-  const d=TL.load('assets/t/'+name+'_diff.jpg'), n=TL.load('assets/t/'+name+'_nor.jpg'), a=TL.load('assets/t/'+name+'_arm.jpg');
+  const d=TL.load('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/dustline-outpost/assets/t/'+name+'_diff.jpg'), n=TL.load('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/dustline-outpost/assets/t/'+name+'_nor.jpg'), a=TL.load('https://ailu-vault.tos-cn-beijing.volces.com/milulab/apps/dustline-outpost/assets/t/'+name+'_arm.jpg');
   [d,n,a].forEach(t=>{ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=maxAniso; }); d.encoding=THREE.sRGBEncoding;
   return new THREE.MeshStandardMaterial(Object.assign({map:d,normalMap:n,roughnessMap:a,metalnessMap:a,aoMap:a,roughness:1,metalness:1},opts||{}));
 }
