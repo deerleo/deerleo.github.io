@@ -21,6 +21,8 @@
 <main class="wrap">
 <div class="hero"><div class="eyebrow">DeepSeek Harness · 11 步 · 每步一个验收门</div><h1>个人科研工作台搭建</h1><div class="sub">从空工作区到能自己搭、能跑多智能体，一步只做一件事。每步都先给计划、再执行、最后验收；上一关不过，不进下一步。提示词直接复制到 DSH 会话里用。</div></div>
 <nav class="subnav"><a href="../l7.html">课程主页</a><a href="claude-p-app.html">claude -p</a><a href="dsh-customize.html">界面定制</a><a href="prompts-advanced.html">高阶 10 条</a><a href="prompts.html">基础 30 条</a><a href="materials.html">教学资料</a><a href="data.html">数据下载</a><a href="courseware/">在线课件</a></nav>
+<div class="note" style="border-left:4px solid #c0392b"><b>先装起来：</b>把下面这段复制给 AI。它会检查 Node、启动 Web UI；国内网络装不上会自动切国内镜像。<br><span id="install-prompt">在这台电脑上安装并启动 DeepSeek Harness。检查 Node.js，低于 22.19 就先装 LTS。然后运行 npx @deepseek-ai/dsh web，默认地址 http://127.0.0.1:3080，用浏览器打开。如果 npm 下载超时或报错，先切国内镜像：npm config set registry https://registry.npmmirror.com，再用 npx --registry=https://registry.npmmirror.com @deepseek-ai/dsh web 重试。装不上就停，把报错原文和卡住的步骤告诉我，不要改源码。</span></div>
+<div class="actions" style="margin:10px 0 18px"><button class="btn" data-copy="install-prompt">复制安装提示词</button><a class="btn ghost" href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">官方仓库</a></div>
 <div class="note"><b>为什么单独做这一套：</b>DSH 的定位是 Agent = Model + Harness，模型负责思考，Harness 负责文件、Shell、子任务、会话和沙箱权限。搭工作台不是装插件，而是把「工作区、规则、资料、技能、模式、权限、评测」七件事按顺序固定下来。<br><b>整包下载：</b><a href="files/第7课-DSH工作台提示词.zip" download>第7课-DSH工作台提示词.zip</a>（11 条，UTF-8）</div>
 <div class="note"><b>DSH 三条边界：</b>①当前是开发者预览版，别把关键业务压上去；②工作区隔离是主安全阀，Agent 只能读写选定目录；③插件不是越多越好，每多一个插件，模型每次请求要多看一份工具定义。</div>
 <h2>十一步与验收门</h2>
