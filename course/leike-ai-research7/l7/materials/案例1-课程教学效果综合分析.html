@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>案例一 课程教学效果综合分析｜照着做</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}.doc code{font-size:13px}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第7课 · 课程教学效果综合分析</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l7.html">课程主页</a><a href="../materials.html">教学资料</a><a href="../exercises.html">学员练习</a><a href="../prompts.html">提示词</a></nav>
+<div class="doc">
+<h1>案例一　课程教学效果综合分析｜照着做</h1>
+<p><strong>这个案例教什么</strong>：四类课程数据怎么变成一条可复算的分析链。重点不是跑出一个数，而是每一步都能说清「这一行代表谁、分母是谁、数字来自哪份数据」。对应第二、三章（P13–P19、P30）。</p>
+<div class="note"><b>数据性质：</b>8 名学生、21 条学习记录、8 条反馈，全部为教学模拟数据，不对应任何真实学生。主题为人工标注，用于对照 AI 分类结果。</div>
+
+<h2>一、文件与数据</h2>
+<table>
+<thead><tr><th>文件</th><th>内容</th><th>下载</th></tr></thead>
+<tbody>
+<tr><td><code>data/成绩.csv</code></td><td>8 行，字段：学号、作业、测验、期末、总评</td><td><a href="数据/课程教学效果综合分析/data/成绩.csv" download>下载</a></td></tr>
+<tr><td><code>data/学习记录.csv</code></td><td>21 行，字段：学号、日期、学习时长_分钟、任务完成</td><td><a href="数据/课程教学效果综合分析/data/学习记录.csv" download>下载</a></td></tr>
+<tr><td><code>data/反馈.csv</code></td><td>8 条，字段：学号、提交日期、满意度、开放题、主题（人工标注）</td><td><a href="数据/课程教学效果综合分析/data/反馈.csv" download>下载</a></td></tr>
+<tr><td><code>scripts/analyze.py</code></td><td>只依赖 Python 标准库，生成综合分析表与报告</td><td><a href="数据/课程教学效果综合分析/scripts/analyze.py" download>下载</a></td></tr>
+<tr><td><code>项目模板/AGENTS.md</code></td><td>数据口径、命名、禁止动作、输出要求、检查标准</td><td><a href="数据/课程教学效果综合分析/项目模板/AGENTS.md" download>下载</a></td></tr>
+<tr><td><code>项目模板/README.md</code></td><td>项目目标、目录、数据来源、运行方法、依赖</td><td><a href="数据/课程教学效果综合分析/项目模板/README.md" download>下载</a></td></tr>
+<tr><td><code>项目模板/config.yaml</code></td><td>学期、课程、数据目录、输出目录、检查阈值</td><td><a href="数据/课程教学效果综合分析/项目模板/config.yaml" download>下载</a></td></tr>
+<tr><td><code>done/综合分析表.csv</code></td><td>8 行学生维度表：学号、总评、总学习时长、记录条数</td><td><a href="数据/课程教学效果综合分析/done/综合分析表.csv" download>下载</a></td></tr>
+<tr><td><code>done/分析报告.md</code></td><td>预置报告：数据与口径、主要结果、发现与建议、局限、复算说明</td><td><a href="数据/课程教学效果综合分析/done/分析报告.md" download>下载</a></td></tr>
+</tbody>
+</table>
+
+<h2>二、操作步骤</h2>
+<h3>第 1 步　先读规则，再动数据</h3>
+<p>打开项目模板，让 AI 先读 <code>AGENTS.md</code> 和 <code>README.md</code>，复述五条口径：平均分分母是学生数、学习时长单位是分钟、原始数据只读、报告必须含来源与局限、合并后行数等于唯一学号数。复述不对，先改规则文件，不要开始算。</p>
+
+<h3>第 2 步　数清三份表的行数</h3>
+<p>成绩 8 行、学习记录 21 行、反馈 8 条。学习记录一人多条是正常的：平台按「一次进入课程」记一条。先确认这一点，再谈合并。</p>
+
+<h3>第 3 步　先聚合，再合并</h3>
+<p>把学习记录按学号聚合，得到每名学生的总学习时长与记录条数；聚合后 8 行，再与成绩表按学号一对一合并。合并前后都打印行数与唯一学号数。</p>
+<pre class="text"><code>我给了三份表：成绩 8 行、学习记录 21 行、反馈 8 条。先不要算平均分。
+按顺序回答四个问题：
+1. 三份表按什么键关联，有没有对不上的学号；
+2. 学习记录一条代表什么，合并到学生维度前怎么聚合；
+3. 如果直接按学号把成绩和学习记录合并，会得到多少行、平均分分母变成多少；
+4. 反馈里有没有重复提交或空值。
+每回答一个，给出你实际数出来的数字和判断依据。
+最后输出一张合并粒度表：粒度、一行代表什么、分母是谁、本案例该不该用。</code></pre>
+
+<h3>第 4 步　运行脚本</h3>
+<pre class="text"><code>python3 scripts/analyze.py</code></pre>
+<p>脚本只依赖 Python 标准库。运行后生成 <code>done/综合分析表.csv</code> 与 <code>done/分析报告.md</code>，终端最后一行给出平均分、错误合并平均分、合并行数、记录行数、相关系数、满意度。</p>
+
+<h3>第 5 步　复算五个数字</h3>
+<table>
+<thead><tr><th>数字</th><th>正确值</th><th>怎么来的</th></tr></thead>
+<tbody>
+<tr><td>合并后行数 / 唯一学号</td><td>8 / 8</td><td>学习记录按学号聚合后与成绩表一对一合并</td></tr>
+<tr><td>平均总评</td><td>85.00</td><td>8 名学生总评求平均，分母 8</td></tr>
+<tr><td>错误合并平均分</td><td>83.00，分母 21</td><td>直接按学习记录展开，记录多的学生权重被放大</td></tr>
+<tr><td>学习时长与总评相关系数</td><td>-0.70</td><td>8 名学生的总学习时长与总评做 Pearson 相关</td></tr>
+<tr><td>平均满意度</td><td>3.88 / 5</td><td>8 条反馈满意度求平均</td></tr>
+</tbody>
+</table>
+
+<h3>第 6 步　换学期重跑</h3>
+<p>现有 <code>analyze.py</code> 把数据目录写死成 <code>data</code>，<code>config.yaml</code> 实际没被读取。先做最小改造：从 config 读 <code>data_dir</code> 和 <code>semester</code>，计算逻辑不动；用原数据回归，三个数字必须不变；再复制一份数据模拟秋季重跑。</p>
+<pre class="text"><code>现在 scripts/analyze.py 把数据目录写死成 data，config.yaml 里的 semester 和 data_dir 实际没被读取。
+请做最小改造：让脚本从 config.yaml 读取 data_dir 和 semester，其余计算逻辑一行不改。
+改完先用原来的 data 跑一次回归，结果必须仍然是 8 行、平均总评 85.00、相关系数 -0.70。
+再复制一份 data 到 data-2026秋，把 config 的 semester 改成 2026秋、data_dir 改成 data-2026秋，重跑并报告行数与平均分。
+输出四样东西：改动 diff、回归对照表、重跑结果、还有哪些地方仍写死。</code></pre>
+
+<h2>三、验收点</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />读完 <code>AGENTS.md</code> 后能复述五条口径，不需要再问讲师。</label></li>
+<li><label><input type="checkbox" />合并后 8 行、唯一学号 8 个；行数大于唯一学号数时能说出「一对多，必须先聚合」。</label></li>
+<li><label><input type="checkbox" />平均总评 85.00；错误合并平均分 83.00、分母 21，并说清差异原因。</label></li>
+<li><label><input type="checkbox" />相关系数 -0.70；报告里明确写了「相关只能说明一起变化，不能解释为因果」。</label></li>
+<li><label><input type="checkbox" />平均满意度 3.88 / 5；主题分布为教学节奏 2、作业负担 2、课程内容 2、平台工具 1、其他 1，合计 8。</label></li>
+<li><label><input type="checkbox" />学习时长合计 1,260 分钟，能从 21 条学习记录加总得到。</label></li>
+<li><label><input type="checkbox" />换学期只改 <code>config.yaml</code> 就能重跑，回归前后 8 行 / 85.00 / -0.70 不变。</label></li>
+<li><label><input type="checkbox" />报告含数据来源、口径、方法、结果、局限、复算方式六项，每个关键数字能追到数据与程序。</label></li>
+</ul>
+
+<h2>四、常见错误</h2>
+<table>
+<thead><tr><th>错误</th><th>后果</th><th>正确做法</th></tr></thead>
+<tbody>
+<tr><td>成绩表与学习记录直接按学号合并</td><td>变成 21 行，平均分 83.00，分母错误</td><td>先把学习记录聚合到学生维度，再一对一合并</td></tr>
+<tr><td>把记录条数当分母</td><td>用得多的学生权重被放大，结论无法解释</td><td>先问「这一行是谁」，再问「分母是谁」</td></tr>
+<tr><td>把清洗结果覆盖回原始数据</td><td>原始数据被污染，第二次使用失效</td><td>原始数据只读，所有结果写入 <code>done/</code></td></tr>
+<tr><td>把 -0.70 写成「学习记录越多成绩越差」</td><td>相关被当成因果</td><td>只写「一起变化」，并说明可能与补学、重复学习有关</td></tr>
+<tr><td>程序里写死 <code>data</code> 路径与学期</td><td>换学期、换电脑就跑不了</td><td>路径与学期抽到 <code>config.yaml</code></td></tr>
+</tbody>
+</table>
+
+<div class="note"><b>整包：</b><a href="../files/第7课-实操数据包.zip" download>第7课-实操数据包.zip</a> 内含本案例全部数据、脚本与项目模板，保持目录结构。学员产物写到自己的 <code>输出/</code>，不覆盖 <code>done/</code> 样例。</div>
+</div>
+<div class="footer">雷课 · 第 7 课 · 2026-12 · 本页内容来自第 7 课实操案例与内容源，数据为教学模拟。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

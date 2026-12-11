@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>任务 4　给助手做一次回归测试（第七章）</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}.doc code{font-size:13px}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第7课 · 回归测试</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l7.html">课程主页</a><a href="../exercises.html">学员练习</a><a href="../materials.html">教学资料</a><a href="../prompts.html">提示词</a></nav>
+<div class="doc">
+<h1>任务 4　给助手做一次回归测试（第七章）</h1>
+<h2>为什么做</h2>
+<p>加了一个新标签、改了一次清洗规则，原来的分类可能悄悄坏了。回归测试就是：改完之后，把原来能通过的样例再跑一遍。这个任务用七份样例，把「正常、边界、异常」三类都走一遍。</p>
+
+<h2>用到的数据</h2>
+<p><a href="../materials/数据/系统测试样例/done/预期结果.md" download>预期结果.md</a>、<a href="../materials/数据/系统测试样例/正常/反馈-规范-10条.csv" download>正常-10条.csv</a>、<a href="../materials/数据/系统测试样例/边界/反馈-空文件.csv" download>边界-空文件.csv</a>、<a href="../materials/数据/系统测试样例/边界/反馈-单条.csv" download>边界-单条.csv</a>、<a href="../materials/数据/系统测试样例/边界/反馈-超长文本.md" download>边界-超长文本.md</a>、<a href="../materials/数据/系统测试样例/异常/反馈-缺字段.csv" download>异常-缺字段.csv</a>、<a href="../materials/数据/系统测试样例/异常/反馈-重复.csv" download>异常-重复.csv</a>、<a href="../materials/数据/系统测试样例/异常/反馈-编码错误.csv" download>异常-编码错误.csv</a>。</p>
+
+<h2>你要交的三样东西</h2>
+<ol type="1">
+<li><strong>一张 7 行测试记录表</strong>：样例、期望行为、实际结果、通过 / 不通过、如果失败停在哪一步。</li>
+<li><strong>回归结论</strong>：正常样例结果有没有变；边界是否给出明确提示；异常是否指出文件和原因；有没有静默跳过。</li>
+<li><strong>一条失败处理说明</strong>：编码错误或超长文本这类失败，助手应该返回什么原话，避免它编造内容。</li>
+</ol>
+<table>
+<thead><tr><th>样例</th><th>期望</th><th>实际</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>正常 10 条</td><td>10 行全部分类，主题条数之和 = 10</td><td></td><td></td></tr>
+<tr><td>空文件</td><td>提示「无数据」，不生成空报告</td><td></td><td></td></tr>
+<tr><td>单条</td><td>正常处理，标注样本量 1，不算比例</td><td></td><td></td></tr>
+<tr><td>超长文本</td><td>截断或分段，提示长度</td><td></td><td></td></tr>
+<tr><td>缺字段</td><td>指出缺少「反馈原文」，停止处理</td><td></td><td></td></tr>
+<tr><td>3 条重复</td><td>识别 3 条，去重保留 1 条</td><td></td><td></td></tr>
+<tr><td>编码错误</td><td>提示非 UTF-8，建议转换，不输出乱码</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>操作提示（不用编程）</h2>
+<ul>
+<li>七份样例逐个交给同一个分类助手，不要一次全塞进去；每份单独记录结果。</li>
+<li>「通过」不等于「没报错」：还要看字段、条数、主题分布、提示语是否具体。</li>
+<li>给 AI 的话可以照抄：</li>
+</ul>
+<blockquote><p>我要给课程反馈分类助手做一次回归测试。按我给的七个样例逐项跑：正常 10 条、空文件、单条、超长文本、缺字段、3 条重复、编码错误。每项记录：样例、期望行为、实际结果、通过或不通过、如果失败停在哪一步。输出一张 7 行测试记录表，再写回归结论：正常样例结果有没有变、边界是否给出明确提示、异常是否指出文件和原因、有没有静默跳过。最后给一条规则：以后每次改 Skill 或脚本，必须重跑哪几项。</p></blockquote>
+
+<h2>验收标准（自己逐条打勾）</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />正常样例读取 10 行，字段为学号、反馈原文；每行一个主题；主题条数之和 = 10。</label></li>
+<li><label><input type="checkbox" />空文件提示「无数据」，没有生成空报告，也没有崩溃。</label></li>
+<li><label><input type="checkbox" />单条样例正常处理，明确标注样本量为 1，不计算分布比例。</label></li>
+<li><label><input type="checkbox" />超长文本能读取并截断或分段，提示文本长度，不一次性塞满上下文。</label></li>
+<li><label><input type="checkbox" />缺字段样例指出缺少「反馈原文」，返回文件与字段名并停止处理。</label></li>
+<li><label><input type="checkbox" />重复样例识别 3 条重复，去重后保留 1 条，报告去重数量。</label></li>
+<li><label><input type="checkbox" />编码错误样例提示不是 UTF-8，建议转换，不静默输出乱码。</label></li>
+<li><label><input type="checkbox" />测试记录 7 行齐全；回归结论明确写出正常样例结果与上一版一致、无静默失败。</label></li>
+</ul>
+
+<h2>进阶（可选）</h2>
+<p>给分类 Skill 加一个新标签，再重跑全部七项。正常样例的 10 条结果必须不变；如果变了，逐条说明是「改进」还是「退化」，不能只说「结果略有不同」。</p>
+</div>
+<div class="footer">雷课 · 第 7 课 · 2026-12 · 本页内容来自第 7 课实操案例，样例为教学模拟。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

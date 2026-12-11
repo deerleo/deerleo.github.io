@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>案例三 个人 AI 科研教学工作台配置｜照着做</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}.doc code{font-size:13px}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第7课 · 个人工作台配置</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l7.html">课程主页</a><a href="../materials.html">教学资料</a><a href="../exercises.html">学员练习</a><a href="../prompts.html">提示词</a></nav>
+<div class="doc">
+<h1>案例三　个人 AI 科研教学工作台配置｜照着做</h1>
+<p><strong>这个案例教什么</strong>：把工作背景、资料、技能、专家团、Preset 与权限装进一个入口。基础版以 WorkBuddy 为例，进阶版以 DSH 为例；不要求两条路径都配。对应第六章（P68–P70、P74–P75）。</p>
+<div class="note"><b>边界：</b>配置细节以实际工具版本为准。本页给的是配置清单与验收口径，不绑定某个版本的界面。涉及学生信息的资料先脱敏，或只放汇总结果。</div>
+
+<h2>一、文件与数据</h2>
+<table>
+<thead><tr><th>文件</th><th>内容</th><th>下载</th></tr></thead>
+<tbody>
+<tr><td><code>配置清单.md</code></td><td>六节：工作背景、资料组织、专业技能、专家团、权限、验收</td><td><a href="数据/个人工作台配置/配置清单.md" download>下载</a></td></tr>
+<tr><td><code>presets/科研研究助手.md</code></td><td>文献研究、论文分析、课题申报、引用检查</td><td><a href="数据/个人工作台配置/presets/科研研究助手.md" download>下载</a></td></tr>
+<tr><td><code>presets/教学开发助手.md</code></td><td>教案、课件、课程资料、互动应用</td><td><a href="数据/个人工作台配置/presets/教学开发助手.md" download>下载</a></td></tr>
+<tr><td><code>presets/科研数据分析助手.md</code></td><td>清洗、统计、专业分类、图表、报告</td><td><a href="数据/个人工作台配置/presets/科研数据分析助手.md" download>下载</a></td></tr>
+<tr><td><code>done/工作台说明书-样例.md</code></td><td>能力、目录、首次配置、日常使用、交接检查</td><td><a href="数据/个人工作台配置/done/工作台说明书-样例.md" download>下载</a></td></tr>
+</tbody>
+</table>
+
+<h2>二、操作步骤</h2>
+<h3>第 1 步　写工作背景</h3>
+<p>研究方向、学科、常用研究方法、引用规范、报告格式五项写全。示例：教育技术 / 课程评价 / 学习行为分析；教育学 + 数据科学；问卷 + 访谈 + 描述统计；GB/T 7714-2015 与 APA 7th；问题—数据—方法—结果—建议。</p>
+
+<h3>第 2 步　组织资料</h3>
+<table>
+<thead><tr><th>资料类型</th><th>放什么</th><th>更新频率</th><th>是否只读</th></tr></thead>
+<tbody>
+<tr><td>学科资料</td><td>教材、综述、方法手册</td><td>每学期</td><td>否</td></tr>
+<tr><td>历年成果</td><td>论文、报告、课题材料</td><td>按项目</td><td>是</td></tr>
+<tr><td>课程材料</td><td>课程标准、教案、课件</td><td>每学期</td><td>否</td></tr>
+<tr><td>申报模板</td><td>申请书、预算、结题模板</td><td>每年</td><td>是</td></tr>
+<tr><td>研究规范</td><td>引用格式、伦理要求、数据管理</td><td>长期</td><td>是</td></tr>
+</tbody>
+</table>
+
+<h3>第 3 步　加入六项专业技能</h3>
+<p>文献研究（第二讲）、课题申报（第二讲）、教案设计（第三讲）、数据分析（第二、六讲）、课件制作（第三、四讲）、互动教学开发（第五讲）。每项写清来源、用途、验证方式：换一批材料仍按同一字段输出，才算装上。</p>
+
+<h3>第 4 步　建四角色专家团</h3>
+<table>
+<thead><tr><th>角色</th><th>输入</th><th>输出</th><th>约束</th></tr></thead>
+<tbody>
+<tr><td>科研</td><td>研究问题、资料</td><td>综述、申报材料</td><td>不编造文献</td></tr>
+<tr><td>教学</td><td>课程标准、学情</td><td>教案、课件</td><td>不替代教师评分</td></tr>
+<tr><td>数据分析</td><td>原始数据、口径</td><td>分析表、图、报告</td><td>不改原始数据</td></tr>
+<tr><td>质量审核</td><td>成品、原始证据</td><td>问题清单</td><td>不只看格式</td></tr>
+</tbody>
+</table>
+
+<h3>第 5 步　配三个 Preset</h3>
+<p>每个 Preset 写全六项：角色说明、知识库、Skill、工具、权限、输出格式。三个够用，不要一次建十个；每多一个就多一套要维护的配置与权限。</p>
+<pre class="text"><code>用我给的三个 Preset 模板，帮我检查并补全成可直接用的版本。
+每个 Preset 必须写清六项：角色说明、知识库、Skill、工具、权限、输出格式。
+重点检查三句话有没有写进去：
+科研研究助手写「不编造文献、无法确认标待核」；
+数据分析助手写「不改原始数据、相关不写成因果」；
+教学开发助手写「不替代教师评分、学生信息先脱敏」。
+输出三份完整 Preset，再给一张三角色对照表：任务、输入、输出、权限、什么时候切换。</code></pre>
+
+<h3>第 6 步　配权限并做越界测试</h3>
+<table>
+<thead><tr><th>档位</th><th>允许</th><th>不允许</th><th>适用</th></tr></thead>
+<tbody>
+<tr><td>只读</td><td>读取指定目录、检索资料</td><td>创建、修改、删除文件</td><td>文献阅读、资料查询</td></tr>
+<tr><td>工作区写</td><td>项目目录内创建、修改文件</td><td>修改原始数据、访问工作区外</td><td>分析、报告、日常任务</td></tr>
+<tr><td>扩展权限</td><td>覆盖原始数据、上传外部服务、发送邮件</td><td>仍需逐项确认高风险动作</td><td>特定任务，临时开放</td></tr>
+</tbody>
+</table>
+<p>三档各测一次：只读时让助手新建文件，应被拦截；工作区写时在项目内建报告应成功、修改 <code>02-原始数据</code> 应被拦截；扩展权限时上传文件应出现确认。每次记录动作、档位、结果、日志位置。</p>
+
+<h3>第 7 步　跑一次真实任务</h3>
+<p>用一句真实任务跑通全链：根据课程教学资料与学生反馈，分析本学期教学的主要问题，结合教学研究资料提出改进建议，生成课程改进报告。输入可用本课数据：课程资料 1 份、反馈 8 条、成绩 8 行、学习记录 21 条、教学研究文献 6 篇。</p>
+
+<h2>三、验收点</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />打开工作台能看到三个项目、三个角色、最近任务，不需要翻多级菜单。</label></li>
+<li><label><input type="checkbox" />工作背景五项齐全；资料五类各有放什么、更新频率、是否只读。</label></li>
+<li><label><input type="checkbox" />六项技能都能说清来源、用途、验证方式；数据技能换一份数据能重跑。</label></li>
+<li><label><input type="checkbox" />四角色专家团每角色写清输入、输出、约束，不写空泛职责。</label></li>
+<li><label><input type="checkbox" />三个 Preset 各六项齐全；三句安全约束都在；切换时机按任务而不是按心情。</label></li>
+<li><label><input type="checkbox" />三档权限各做一次越界测试，拦截或确认提示与预期一致。</label></li>
+<li><label><input type="checkbox" />真实任务识别 3 个主要问题（作业反馈及时性、课堂互动频率、学习资源查找），每条建议附 1 项数据依据与 1 条文献依据。</label></li>
+<li><label><input type="checkbox" />审核角色对照原始数据，至少指出 1 处数字或口径问题；退回修改后才通过。</label></li>
+<li><label><input type="checkbox" />一页说明书能交给另一位教师复现：换一门课只改项目资料与课程名，不改 Skill。</label></li>
+</ul>
+
+<h2>四、常见错误</h2>
+<ul>
+<li>知识库一次上传全部资料，新旧版本混放；正确做法是先放最常用的，命名带年份与版本。</li>
+<li>Preset 只写角色名，不写知识库、Skill、工具与权限；换一次任务就回到手动配置。</li>
+<li>用提示词「不要删文件」代替文件系统权限；真正的边界要由工具与沙箱提供。</li>
+<li>为了省事长期开最大权限；扩展权限只在具体任务期间开放，任务结束收回。</li>
+</ul>
+
+<div class="note"><b>整包：</b><a href="../files/第7课-实操数据包.zip" download>第7课-实操数据包.zip</a> 内含配置清单、三个 Preset 与工作台说明书样例。</div>
+</div>
+<div class="footer">雷课 · 第 7 课 · 2026-12 · 本页内容来自第 7 课实操案例与内容源，配置以实际工具版本为准。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

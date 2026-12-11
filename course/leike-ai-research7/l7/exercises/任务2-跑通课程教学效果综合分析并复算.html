@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>任务 2　跑通课程教学效果综合分析并复算（第二、三章）</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}.doc code{font-size:13px}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第7课 · 课程教学效果综合分析</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l7.html">课程主页</a><a href="../exercises.html">学员练习</a><a href="../materials.html">教学资料</a><a href="../prompts.html">提示词</a></nav>
+<div class="doc">
+<h1>任务 2　跑通课程教学效果综合分析并复算（第二、三章）</h1>
+<h2>为什么做</h2>
+<p>多源数据最容易出错的地方不是统计公式，而是「两份数据说的不是同一件事」。成绩 8 行、学习记录 21 行，直接合并会把平均分的分母从 8 变成 21。这个任务让你亲手跑一遍，再把五个关键数字逐个复算。</p>
+
+<h2>用到的数据</h2>
+<p><a href="../materials/数据/课程教学效果综合分析/data/成绩.csv" download>成绩.csv</a>、<a href="../materials/数据/课程教学效果综合分析/data/学习记录.csv" download>学习记录.csv</a>、<a href="../materials/数据/课程教学效果综合分析/data/反馈.csv" download>反馈.csv</a>、<a href="../materials/数据/课程教学效果综合分析/scripts/analyze.py" download>analyze.py</a>、<a href="../materials/数据/课程教学效果综合分析/项目模板/AGENTS.md" download>AGENTS.md</a>、<a href="../materials/数据/课程教学效果综合分析/项目模板/config.yaml" download>config.yaml</a>。</p>
+
+<h2>你要交的四样东西</h2>
+<ol type="1">
+<li><strong><code>综合分析表.csv</code></strong>：8 行，字段为学号、总评、总学习时长、记录条数。</li>
+<li><strong><code>分析报告.md</code></strong>：含数据与口径、主要结果、发现与建议、局限、复算说明。</li>
+<li><strong>复算表</strong>：逐项写出下面五个数字，并给出来源文件与算法。</li>
+<li><strong>换学期重跑结果</strong>：只改 <code>config.yaml</code> 的 <code>semester</code> 与 <code>data_dir</code>，重跑一次，报告行数与平均分。</li>
+</ol>
+<table>
+<thead><tr><th>数字</th><th>你的结果</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>合并后行数 / 唯一学号</td><td></td><td></td></tr>
+<tr><td>平均总评</td><td></td><td></td></tr>
+<tr><td>错误合并平均分 / 分母</td><td></td><td></td></tr>
+<tr><td>学习时长与总评相关系数</td><td></td><td></td></tr>
+<tr><td>平均满意度 / 学习时长合计</td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>操作提示（不用编程）</h2>
+<ul>
+<li>先运行 <code>python3 scripts/analyze.py</code>，看终端最后一行；再打开 <code>done/综合分析表.csv</code> 对照。</li>
+<li>想自己核一遍：用 Excel 打开学习记录，按学号做数据透视，求和「学习时长_分钟」、计数「日期」，得到 8 行；再与成绩表按学号对上。</li>
+<li>给 AI 的话可以照抄：</li>
+</ul>
+<blockquote><p>运行我上传的 scripts/analyze.py，不要改代码。跑完把终端最后两行和 done/综合分析表.csv 的前三行贴给我。然后做四件核对：① 合并后是不是 8 行、唯一学号是不是 8 个；② 平均总评是不是 85.00，直接按学习记录展开的错误平均分是不是 83.00、分母 21；③ 学习时长与总评相关系数是不是 -0.70，平均满意度是不是 3.88/5；④ 打开 done/分析报告.md，指出哪一句明确写了「相关不等于因果」。四件事逐条回答，对不上就停下来说明差在哪，不要猜。</p></blockquote>
+
+<h2>验收标准（自己逐条打勾）</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />合并后 8 行、唯一学号 8 个；能解释「行数大于唯一学号数就是一对多，必须先聚合」。</label></li>
+<li><label><input type="checkbox" />平均总评 85.00；错误合并 83.00、分母 21，能说清差异来自记录条数与成绩的相关性。</label></li>
+<li><label><input type="checkbox" />相关系数 -0.70；报告里明确写了「相关只能说明一起变化，不能解释为因果」。</label></li>
+<li><label><input type="checkbox" />平均满意度 3.88 / 5；学习时长合计 1,260 分钟，能从 21 条记录加总得到。</label></li>
+<li><label><input type="checkbox" />主题分布：教学节奏 2、作业负担 2、课程内容 2、平台工具 1、其他 1，合计 8。</label></li>
+<li><label><input type="checkbox" />换学期只改 <code>config.yaml</code>，<code>analyze.py</code> 一行不改（脚本已在任务 1 完成参数化）；重跑成功并报告新行数与平均分。</label></li>
+<li><label><input type="checkbox" />报告每个关键数字能追到原始数据与处理程序；原始 CSV 没有被改写。</label></li>
+</ul>
+
+<h2>进阶（可选）</h2>
+<p>把这次执行写成五段工作流（输入、执行、处理、检查、输出），每段写产物文件名，再给四类检查点各一条可执行判据。检查点不要写「检查数据质量」，要写成「合并后行数等于唯一学号数」这种能判真假的条件。</p>
+</div>
+<div class="footer">雷课 · 第 7 课 · 2026-12 · 本页内容来自第 7 课实操案例，数据为教学模拟。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

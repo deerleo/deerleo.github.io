@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>任务 1　建一个能交接的科研项目（第二章）</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}.doc code{font-size:13px}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第7课 · 建一个能交接的科研项目</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l7.html">课程主页</a><a href="../exercises.html">学员练习</a><a href="../materials.html">教学资料</a><a href="../prompts.html">提示词</a></nav>
+<div class="doc">
+<h1>任务 1　建一个能交接的科研项目（第二章）</h1>
+<h2>为什么做</h2>
+<p>在对话框里做分析，换一批数据、换一个人接手，口径就变了。项目不是多建一个文件夹，而是把目录、规则、数据、程序、结果、记录六件事固定下来。这个任务让你从零建一个别人能接手的项目。</p>
+
+<h2>用到的数据</h2>
+<p><a href="../materials/数据/课程教学效果综合分析/项目模板/AGENTS.md" download>AGENTS.md 模板</a>、<a href="../materials/数据/课程教学效果综合分析/项目模板/README.md" download>README.md 模板</a>、<a href="../materials/数据/课程教学效果综合分析/项目模板/config.yaml" download>config.yaml</a>、<a href="../materials/数据/课程教学效果综合分析/data/成绩.csv" download>成绩.csv（8 行）</a>、<a href="../materials/数据/课程教学效果综合分析/data/学习记录.csv" download>学习记录.csv（21 行）</a>、<a href="../materials/数据/课程教学效果综合分析/data/反馈.csv" download>反馈.csv（8 条）</a>、<a href="../materials/数据/课程教学效果综合分析/scripts/analyze.py" download>analyze.py</a>。</p>
+
+<h2>你要交的四样东西</h2>
+<ol type="1">
+<li><strong>目录树</strong>：五类目录 <code>01-研究资料</code>、<code>02-原始数据</code>、<code>03-分析工具</code>、<code>04-分析结果</code>、<code>05-研究报告</code>，每个目录至少放一样东西。</li>
+<li><strong><code>AGENTS.md</code></strong>：至少写清五件事——平均分分母是学生数不是学习记录条数；学习时长单位是分钟；原始数据不得修改；报告必须含数据来源、方法、局限、复算方式；合并后行数必须等于唯一学号数。</li>
+<li><strong><code>README.md</code></strong>：项目目标、五个目录各放什么、三份数据来源、运行顺序、依赖。</li>
+<li><strong><code>config.yaml</code></strong>：至少有 <code>semester</code> 与 <code>data_dir</code> 两个参数，并让脚本真的读到它们。</li>
+</ol>
+
+<h2>操作提示（不用编程）</h2>
+<ul>
+<li>五类目录可以手动建，也可以让 AI 按上面的名字建；建完让它打印目录树。</li>
+<li>把三份 CSV 放进 <code>02-原始数据</code>，之后所有清洗、合并结果都写到 <code>04-分析结果</code>，不要覆盖原表。</li>
+<li>给 AI 的话可以照抄：</li>
+</ul>
+<blockquote><p>我下载了你给的 AGENTS.md、README.md、config.yaml 和三份课程数据。请在这个目录里按五类内容建项目：01-研究资料、02-原始数据、03-分析工具、04-分析结果、05-研究报告。把三份 CSV 放进 02-原始数据 并设为只读；把 AGENTS.md 补成能直接用的版本，必须写清：平均分分母是学生数不是学习记录条数、学习时长单位分钟、原始数据不得修改、报告必须含数据来源与方法和局限与复算方式、合并后行数等于唯一学号数。README.md 写项目目标、五个目录各放什么、数据来源、运行顺序、依赖。config.yaml 保留 semester 和 data_dir。建完打印目录树，逐条告诉我每份文件放在哪、为什么。</p></blockquote>
+
+<h2>验收标准（自己逐条打勾）</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />五类目录齐全，目录树打印出来能一眼看出每类放什么。</label></li>
+<li><label><input type="checkbox" /><code>AGENTS.md</code> 五项口径齐全；「平均分分母 = 学生数」与「原始数据只读」两条能原样找到。</label></li>
+<li><label><input type="checkbox" /><code>README.md</code> 能让人不看代码跑通：先读规则、再跑脚本、结果写到哪，三步写清。</label></li>
+<li><label><input type="checkbox" /><code>config.yaml</code> 的 <code>semester</code> 与 <code>data_dir</code> 真被脚本读取；改 <code>semester</code> 不需要改 <code>analyze.py</code>。</label></li>
+<li><label><input type="checkbox" />回归：改完配置后跑 <code>python3 scripts/analyze.py</code>，仍是 8 行、唯一学号 8 个、平均总评 85.00。</label></li>
+<li><label><input type="checkbox" />三份原始 CSV 没有被改写；所有输出都在 <code>04-分析结果</code> 或 <code>done/</code>。</label></li>
+</ul>
+
+<h2>进阶（可选）</h2>
+<p>把 <code>README.md</code> 改成「交接说明」：假设接手人三个月后才打开项目，他需要知道什么？加一节「上次做到哪、下一步是什么、哪个数字已经核过」。</p>
+</div>
+<div class="footer">雷课 · 第 7 课 · 2026-12 · 本页内容来自第 7 课实操案例，数据为教学模拟。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# 课程分析项目参数（换学期只改这里）
+semester: "2026春"
+course: "教育数据分析方法"
+data_dir: "data"
+output_dir: "done"
+score_field: "总评"
+study_minutes_field: "学习时长_分钟"
+feedback_topic_field: "主题（人工标注）"
+satisfaction_field: "满意度"
+# 检查阈值
+max_missing_ratio: 0.05
+expected_students: 8

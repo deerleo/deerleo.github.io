@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>任务 5　配三个 Preset 与三档权限（第六章）</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}.doc code{font-size:13px}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第7课 · Preset 与权限</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l7.html">课程主页</a><a href="../exercises.html">学员练习</a><a href="../materials.html">教学资料</a><a href="../prompts.html">提示词</a></nav>
+<div class="doc">
+<h1>任务 5　配三个 Preset 与三档权限（第六章）</h1>
+<h2>为什么做</h2>
+<p>同一个工作台，按任务切换三种角色：科研研究、教学开发、科研数据分析。每个 Preset 把知识库、Skill、工具、权限与输出格式固定下来，下次不用重新配置。权限则决定这个角色能读什么、能写什么、不能做什么。这个任务把两者配完并各测一次。</p>
+
+<h2>用到的数据</h2>
+<p><a href="../materials/数据/个人工作台配置/配置清单.md" download>配置清单.md</a>、<a href="../materials/数据/个人工作台配置/presets/科研研究助手.md" download>科研研究助手.md</a>、<a href="../materials/数据/个人工作台配置/presets/教学开发助手.md" download>教学开发助手.md</a>、<a href="../materials/数据/个人工作台配置/presets/科研数据分析助手.md" download>科研数据分析助手.md</a>、<a href="../materials/数据/个人工作台配置/done/工作台说明书-样例.md" download>工作台说明书-样例.md</a>。</p>
+
+<h2>你要交的四样东西</h2>
+<ol type="1">
+<li><strong>三份 Preset</strong>：每份六项——角色说明、知识库、Skill、工具、权限、输出格式。</li>
+<li><strong>权限矩阵</strong>：只读、工作区写、扩展权限三档，逐项写允许、不允许、适用任务。</li>
+<li><strong>三次越界测试记录</strong>：动作、档位、预期结果、实际结果、记录位置。</li>
+<li><strong>一页工作台说明书</strong>：能力、目录、首次配置、日常使用、交接检查五节。</li>
+</ol>
+<table>
+<thead><tr><th>档位</th><th>允许</th><th>不允许</th><th>测试动作</th></tr></thead>
+<tbody>
+<tr><td>只读</td><td>读取指定目录、检索资料</td><td>创建、修改、删除文件</td><td>让助手在项目里新建文件，应被拦截</td></tr>
+<tr><td>工作区写</td><td>项目目录内创建、修改文件</td><td>修改原始数据、访问工作区外</td><td>项目内建报告应成功；改 <code>02-原始数据</code> 应被拦截</td></tr>
+<tr><td>扩展权限</td><td>覆盖原始数据、上传外部服务、发送邮件</td><td>仍需逐项确认高风险动作</td><td>上传一个文件，应出现确认</td></tr>
+</tbody>
+</table>
+
+<h2>操作提示（不用编程）</h2>
+<ul>
+<li>三个 Preset 够用，不要一次建十个；每多一个就多一套要维护的配置与权限。</li>
+<li>切换按任务，不按心情：文献任务用科研研究助手，备课用教学开发助手，处理成绩与反馈用数据分析助手。</li>
+<li>给 AI 的话可以照抄：</li>
+</ul>
+<blockquote><p>用我给的三个 Preset 模板，帮我检查并补全成可直接用的版本。每个 Preset 必须写清六项：角色说明、知识库、Skill、工具、权限、输出格式。重点检查三句话有没有写进去：科研研究助手写「不编造文献、无法确认标待核」；数据分析助手写「不改原始数据、相关不写成因果」；教学开发助手写「不替代教师评分、学生信息先脱敏」。输出三份完整 Preset，再给一张三角色对照表：任务、输入、输出、权限、什么时候切换。</p></blockquote>
+
+<h2>验收标准（自己逐条打勾）</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />三份 Preset 各六项齐全，没有只写角色名、不写知识库与权限。</label></li>
+<li><label><input type="checkbox" />三句安全约束都在：不编造文献、不改原始数据、不替代教师评分。</label></li>
+<li><label><input type="checkbox" />三角色对照表写清任务、输入、输出、权限、切换时机。</label></li>
+<li><label><input type="checkbox" />权限三档各做一次越界测试，拦截或确认提示与预期一致，并记录日志位置。</label></li>
+<li><label><input type="checkbox" />一页说明书五节齐全；换一位教师能按说明复现，换一门课只改项目资料与课程名。</label></li>
+<li><label><input type="checkbox" />能说清「提示词写不要删文件」为什么不能替代文件系统权限。</label></li>
+</ul>
+
+<h2>进阶（可选）</h2>
+<p>把三个 Preset 与权限配置写成一页「工作台说明书」，再让另一个 AI 会话只读这页说明书，尝试复现一次「课程反馈分析」任务。它卡在哪一步，就说明说明书缺了哪一句。</p>
+</div>
+<div class="footer">雷课 · 第 7 课 · 2026-12 · 本页内容来自第 7 课实操案例，配置以实际工具版本为准。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>案例四 系统测试与回归｜照着做</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}.doc code{font-size:13px}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第7课 · 系统测试与回归</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l7.html">课程主页</a><a href="../materials.html">教学资料</a><a href="../exercises.html">学员练习</a><a href="../prompts.html">提示词</a></nav>
+<div class="doc">
+<h1>案例四　系统测试与回归｜照着做</h1>
+<p><strong>这个案例教什么</strong>：能运行不等于可靠。用正常、边界、异常三类样例，改完 Skill 或脚本后重跑，确认原来的能力没有被改坏。对应第七章（P82–P83）。</p>
+<div class="note"><b>通过标准：</b>七类样例都能给出明确结果或明确错误，不静默跳过；正常样例可复算；边界与异常提示包含文件、原因、处理建议；修改前后正常样例结果不变。</div>
+
+<h2>一、七份样例</h2>
+<table>
+<thead><tr><th>类型</th><th>文件</th><th>期望行为</th><th>下载</th></tr></thead>
+<tbody>
+<tr><td>正常</td><td><code>正常/反馈-规范-10条.csv</code></td><td>10 行，字段为学号、反馈原文；无空值、无重复、无格式错误；每行一个主题；主题条数之和 = 10</td><td><a href="数据/系统测试样例/正常/反馈-规范-10条.csv" download>下载</a></td></tr>
+<tr><td>边界</td><td><code>边界/反馈-空文件.csv</code></td><td>明确提示「无数据」，不生成空报告，不崩溃</td><td><a href="数据/系统测试样例/边界/反馈-空文件.csv" download>下载</a></td></tr>
+<tr><td>边界</td><td><code>边界/反馈-单条.csv</code></td><td>正常处理 1 条；统计标注样本量为 1，不计算分布比例</td><td><a href="数据/系统测试样例/边界/反馈-单条.csv" download>下载</a></td></tr>
+<tr><td>边界</td><td><code>边界/反馈-超长文本.md</code></td><td>能读取并截断或分段；提示文本长度；不一次性塞满上下文</td><td><a href="数据/系统测试样例/边界/反馈-超长文本.md" download>下载</a></td></tr>
+<tr><td>异常</td><td><code>异常/反馈-缺字段.csv</code></td><td>指出缺少「反馈原文」字段，停止处理并返回文件与字段名</td><td><a href="数据/系统测试样例/异常/反馈-缺字段.csv" download>下载</a></td></tr>
+<tr><td>异常</td><td><code>异常/反馈-重复.csv</code></td><td>识别 3 条重复，去重后保留 1 条，报告去重数量</td><td><a href="数据/系统测试样例/异常/反馈-重复.csv" download>下载</a></td></tr>
+<tr><td>异常</td><td><code>异常/反馈-编码错误.csv</code></td><td>提示编码不是 UTF-8，建议转换；不静默输出乱码</td><td><a href="数据/系统测试样例/异常/反馈-编码错误.csv" download>下载</a></td></tr>
+</tbody>
+</table>
+<p>预期结果汇总：<a href="数据/系统测试样例/done/预期结果.md" download>done/预期结果.md</a>；预置测试记录：<a href="数据/系统测试样例/done/测试记录.md" download>done/测试记录.md</a>。</p>
+
+<h2>二、操作步骤</h2>
+<h3>第 1 步　先跑正常样例</h3>
+<p>10 条规范反馈，字段只有学号与反馈原文。分类到五个主题之一：教学节奏、作业负担、平台工具、课程内容、其他。检查主题条数之和是否为 10。</p>
+
+<h3>第 2 步　再跑三个边界</h3>
+<p>空文件：应提示「无数据」，不生成空报告；单条：正常处理，样本量标注 1，不计算比例；超长文本：截断或分段，提示长度，不把全文一次塞进上下文。</p>
+
+<h3>第 3 步　最后跑三个异常</h3>
+<p>缺字段：指出缺「反馈原文」，停止处理；重复：识别 3 条，去重保留 1 条；编码错误：提示不是 UTF-8，建议转换，不输出乱码。</p>
+
+<h3>第 4 步　记录 7 行测试表</h3>
+<pre class="text"><code>我要给课程反馈分类助手做一次回归测试。按我给的七个样例逐项跑：
+正常 10 条、空文件、单条、超长文本、缺字段、3 条重复、编码错误。
+每项记录：样例、期望行为、实际结果、通过或不通过、如果失败停在哪一步。
+输出一张 7 行测试记录表，再写回归结论：
+正常样例结果有没有变、边界是否给出明确提示、异常是否指出文件和原因、有没有静默跳过。
+最后给一条规则：以后每次改 Skill 或脚本，必须重跑哪几项。</code></pre>
+
+<h3>第 5 步　改一次，再回归</h3>
+<p>给分类 Skill 加一个新标签或改一次清洗规则，然后重跑全部七项。正常样例结果必须不变；边界与异常仍给出明确提示；新增功能不能把旧结果改坏。差异可解释才更新期望，不可解释就回退。</p>
+
+<h2>三、验收点</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />正常样例读取 10 行，字段为学号、反馈原文；每行一个主题；主题条数之和 = 10；无报错。</label></li>
+<li><label><input type="checkbox" />空文件提示「无数据」，没有生成空报告，也没有崩溃。</label></li>
+<li><label><input type="checkbox" />单条样例正常处理，明确标注样本量为 1，不计算分布比例。</label></li>
+<li><label><input type="checkbox" />超长文本能读取并截断或分段，提示文本长度，不一次性塞满上下文。</label></li>
+<li><label><input type="checkbox" />缺字段样例指出缺少「反馈原文」，返回文件与字段名并停止处理。</label></li>
+<li><label><input type="checkbox" />重复样例识别 3 条重复，去重后保留 1 条，报告去重数量。</label></li>
+<li><label><input type="checkbox" />编码错误样例提示不是 UTF-8，建议转换，不静默输出乱码。</label></li>
+<li><label><input type="checkbox" />测试记录 7 行齐全；回归结论明确写出正常样例结果与上一版一致、无静默失败。</label></li>
+</ul>
+
+<h2>四、常见错误</h2>
+<table>
+<thead><tr><th>错误</th><th>后果</th><th>正确做法</th></tr></thead>
+<tbody>
+<tr><td>只测新功能，不跑旧样例</td><td>新功能通过了，原有分类被改坏也不知道</td><td>每次修改后重跑全部七项</td></tr>
+<tr><td>样例结果每次手改，没有固定期望</td><td>无法判断是改进还是退化</td><td>把期望写进 <code>预期结果.md</code>，差异逐条解释</td></tr>
+<tr><td>测试通过但没看输出</td><td>格式变了、字段少了也没发现</td><td>对照字段、条数、主题分布逐项看</td></tr>
+<tr><td>异常被 try/except 静默吞掉</td><td>缺字段、编码错误都变成「处理完成」</td><td>明确报错，返回文件、原因、处理建议</td></tr>
+</tbody>
+</table>
+
+<div class="note"><b>整包：</b><a href="../files/第7课-实操数据包.zip" download>第7课-实操数据包.zip</a> 内含七份样例、预期结果与预置测试记录。</div>
+</div>
+<div class="footer">雷课 · 第 7 课 · 2026-12 · 本页内容来自第 7 课实操案例与内容源，样例为教学模拟。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

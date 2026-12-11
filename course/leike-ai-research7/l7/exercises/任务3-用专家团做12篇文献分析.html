@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>任务 3　用专家团做 12 篇文献分析（第四章）</title>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<link rel="stylesheet" href="../../assets/css/extra.css">
+<link rel="icon" href="../../assets/img/leike-logo.png">
+<style>.doc{max-width:860px}.doc table{font-size:14px}.doc pre{font-size:12.5px}.doc h1{font-size:24px}.doc h2{font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}.doc h3{font-size:16px}.doc ul,.doc ol{padding-left:1.4em}.doc li{margin:.3em 0}.doc code{font-size:13px}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../../assets/img/leike-logo.png" alt="雷课"><div class="brand">第7课 · 用专家团做文献分析</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<nav class="subnav"><a href="../../l7.html">课程主页</a><a href="../exercises.html">学员练习</a><a href="../materials.html">教学资料</a><a href="../prompts.html">提示词</a></nav>
+<div class="doc">
+<h1>任务 3　用专家团做 12 篇文献分析（第四章）</h1>
+<h2>为什么做</h2>
+<p>任务大到一个人做不完，或者结论重要到需要第二双眼睛，才值得拆多智能体。12 篇文献正好能分头读：两位研究员各 6 篇，团长合并分歧，审核只看成品与原文。这个任务让你走一遍分工、隔离、汇总与独立复核。</p>
+
+<h2>用到的数据</h2>
+<p><a href="../materials/数据/科研文献分析专家团/AGENTS.md" download>专家团 AGENTS.md</a>、<a href="../materials/数据/科研文献分析专家团/委派单-文献研究员.md" download>委派单-文献研究员.md</a>、<a href="../files/第7课-实操数据包.zip" download>12 篇文献（数据包）</a>、<a href="../materials/数据/科研文献分析专家团/done/文献分析表.csv" download>预置文献分析表.csv</a>、<a href="../materials/数据/科研文献分析专家团/done/运行记录.md" download>预置运行记录.md</a>。</p>
+
+<h2>你要交的四样东西</h2>
+<ol type="1">
+<li><strong>一张委派单</strong>：角色与任务、输入材料、工作要求、输出成果、验收标准、交回方式六项齐全。</li>
+<li><strong><code>文献分析表.csv</code></strong>：12 行 × 7 列——编号、作者、年份、方法、样本、主要结论、局限。</li>
+<li><strong>方法分布表</strong>：每种方法几篇、分别是哪几号；样本规模的最小值与最大值。</li>
+<li><strong>独立复核记录</strong>：至少 1 处同会话自评查不出、独立复核才查出的事实或数字问题，写清原文依据与裁决。</li>
+</ol>
+
+<h2>操作提示（不用编程）</h2>
+<ul>
+<li>先读 <code>AGENTS.md</code>，确认团队结构与运行规则；再填委派单，最后才派活。</li>
+<li>文献研究员 A 处理 L01–L06，B 处理 L07–L12；两人只读自己那组，不读对方结果。</li>
+<li>审核助手只拿报告成品与 12 篇原文，不拿写作过程与前序推理。</li>
+<li>给 AI 的话可以照抄：</li>
+</ul>
+<blockquote><p>按我给的委派单模板，为「文献研究员」写这次任务的委派单：处理 文献样例/ 下 12 篇 Markdown（L01–L12），提取编号、作者、年份、方法、样本、主要结论、局限七个字段。输入写路径，不写「相关文献」；输出写清七个字段和文件名 done/文献分析表.csv；验收写「12 篇全覆盖、每条结论有原文依据、缺项写明原因」；约束写「只提取原文明确写出的信息、无法确认标待核、不改原文、不访问学生数据」。填完检查：负责人是否知道做哪一部分、材料是否恰好够用、产物能否直接汇总、出错能否判断责任。</p></blockquote>
+
+<h2>验收标准（自己逐条打勾）</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />委派单六项齐全；输入是路径，输出是字段，验收是判据，不是「质量要高」。</label></li>
+<li><label><input type="checkbox" />文献分析表 12 行 × 7 列，L01–L12 全覆盖，没有缺号、重号或空字段（无法确认的标「待核」）。</label></li>
+<li><label><input type="checkbox" />方法分布合计 12：问卷/量表 2（L02、L06）、准实验 2（L03、L12）、文本分析/文本分类 2（L01、L07）、访谈 1（L04）、聚类 1（L05）、前后测+访谈 1（L08）、个案 1（L09）、日志 1（L10）、混合方法 1（L11）。</label></li>
+<li><label><input type="checkbox" />样本规模：最小 3 名教师（L09）；最大 3,600 条课程评价（L07）；学生样本 64–2,106 人；教师样本 3–18 人。</label></li>
+<li><label><input type="checkbox" />L03 的方法分歧被对照原文统一为「准实验」，不是拼接或取平均。</label></li>
+<li><label><input type="checkbox" />独立复核至少查出 1 处事实或数字问题；同会话自评与独立复核分开记录，结论形成前不交换答案。</label></li>
+<li><label><input type="checkbox" />每条主要结论有原文依据；没有编造作者、年份、期刊或数字。</label></li>
+</ul>
+
+<h2>进阶（可选）</h2>
+<p>把 12 篇分成三组（L01–L04、L05–L08、L09–L12），用三个独立会话分别提取，再开第四个会话只拿合并表与 12 篇原文做复核。比较「两个研究员」与「三个子智能体」两种分法的汇总开销与出错位置。</p>
+</div>
+<div class="footer">雷课 · 第 7 课 · 2026-12 · 本页内容来自第 7 课实操案例，文献为教学模拟文本。</div>
+</main>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>
