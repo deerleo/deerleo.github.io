@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>DeepSeek Harness 个人科研工作台 · 6 步 · 第7课</title>
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/extra.css">
+<link rel="icon" href="../assets/img/leike-logo.png">
+<style>
+.step{border-left:3px solid var(--accent,#c0392b);padding-left:14px;margin:26px 0 8px}
+.step h2{margin:0 0 4px}
+.step .smeta{color:var(--mute);font-size:13px}
+.gate{background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px}
+.gate b{color:#c0392b}
+</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../assets/img/leike-logo.png" alt="雷课"><div class="brand">第7课 · DSH 个人工作台</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">DeepSeek Harness · 7 步 · 每步一个验收门</div><h1>个人科研工作台搭建</h1><div class="sub">从空工作区到能日常运行，一步只做一件事。每步都先给计划、再执行、最后验收；上一关不过，不进下一步。提示词直接复制到 DSH 会话里用。</div></div>
+<nav class="subnav"><a href="../l7.html">课程主页</a><a href="prompts-advanced.html">高阶 10 条</a><a href="prompts.html">基础 30 条</a><a href="materials.html">教学资料</a><a href="data.html">数据下载</a><a href="courseware/">在线课件</a></nav>
+<div class="note"><b>为什么单独做这一套：</b>DSH 的定位是 Agent = Model + Harness，模型负责思考，Harness 负责文件、Shell、子任务、会话和沙箱权限。搭工作台不是装插件，而是把「工作区、规则、资料、技能、模式、权限、评测」七件事按顺序固定下来。<br><b>整包下载：</b><a href="files/第7课-DSH工作台提示词.zip" download>第7课-DSH工作台提示词.zip</a>（7 条，UTF-8）</div>
+<div class="note"><b>DSH 三条边界：</b>①当前是开发者预览版，别把关键业务压上去；②工作区隔离是主安全阀，Agent 只能读写选定目录；③插件不是越多越好，每多一个插件，模型每次请求要多看一份工具定义。</div>
+<h2>七步与验收门</h2>
+<table class="tbl" style="width:100%;border-collapse:collapse;font-size:14px">
+<thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">步</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">做什么</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">产物</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">验收门</th></tr></thead><tbody>
+
+<tr><td style="padding:8px;border-bottom:1px solid var(--line)">1</td><td style="padding:8px;border-bottom:1px solid var(--line)">环境卡</td><td style="padding:8px;border-bottom:1px solid var(--line)">一张五项齐全的环境卡</td><td style="padding:8px;border-bottom:1px solid var(--line)">环境卡五项齐全</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid var(--line)">2</td><td style="padding:8px;border-bottom:1px solid var(--line)">工作区骨架</td><td style="padding:8px;border-bottom:1px solid var(--line)">一份经确认的建设计划</td><td style="padding:8px;border-bottom:1px solid var(--line)">六目录齐全</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid var(--line)">3</td><td style="padding:8px;border-bottom:1px solid var(--line)">资料地图</td><td style="padding:8px;border-bottom:1px solid var(--line)">一张覆盖全部文件的资料地图</td><td style="padding:8px;border-bottom:1px solid var(--line)">每个文件有归属</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid var(--line)">4</td><td style="padding:8px;border-bottom:1px solid var(--line)">技能固化</td><td style="padding:8px;border-bottom:1px solid var(--line)">一份八节齐全的 SKILL.md</td><td style="padding:8px;border-bottom:1px solid var(--line)">八节齐全</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid var(--line)">5</td><td style="padding:8px;border-bottom:1px solid var(--line)">Preset 与权限</td><td style="padding:8px;border-bottom:1px solid var(--line)">三份六项齐全的 Preset</td><td style="padding:8px;border-bottom:1px solid var(--line)">三份 Preset 六项齐全</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid var(--line)">6</td><td style="padding:8px;border-bottom:1px solid var(--line)">20 项评测与回归</td><td style="padding:8px;border-bottom:1px solid var(--line)">eval.yaml</td><td style="padding:8px;border-bottom:1px solid var(--line)">20 项全部跑完</td></tr>
+<tr><td style="padding:8px;border-bottom:1px solid var(--line)">7</td><td style="padding:8px;border-bottom:1px solid var(--line)">持续优化</td><td style="padding:8px;border-bottom:1px solid var(--line)">三个返工环节及证据</td><td style="padding:8px;border-bottom:1px solid var(--line)">三处改动各有前后对比</td></tr>
+</tbody></table>
+
+<div class="step" id="s1"><h2>1 · 环境卡：先确认底座，不建东西</h2><div class="smeta">对应课件：第 6 章 P61–P67</div></div>
+<section class="card prompt-card" style="margin:8px 0 18px"><p class="small"><b>为什么这一步先做：</b>DSH 的工作区隔离和权限确认是安全阀；环境没确认就往下建，后面全是返工。</p><p class="small"><b>前置/输入：</b>已启动的 DeepSeek Harness Web UI，已选一个空工作区。</p><p class="small"><b>提示词：</b>下面整段复制到 DSH 会话，不用改字。</p><pre class="codebox small" id="code-s1">先不要创建或修改任何文件。检查当前 DeepSeek Harness 工作区，输出一张环境卡：①DSH 版本与启动方式（npx 还是全局安装）；②当前模型与提供方；③工作区绝对路径；④可用工具（文件读写、Shell、检索、子 Agent）；⑤当前权限模式，以及哪些动作会要求我确认。再列出这个工作区现有的目录树，只读，最多两层。任何一项缺失就停下，告诉我缺什么、怎么补，不要自己猜。最后给一句结论：这个环境能不能开始建工作台。</pre><p class="small"><b>跑完你会看到：</b>一张五项齐全的环境卡；一棵两层目录树；一句能或不能开始的结论。</p><div class="gate"><b>验收门：</b>环境卡五项齐全；工作区已选；模型能真实回一句话；缺项已补齐。　不过就停在这一步，不要往下建。</div><div class="actions"><button class="btn ghost" data-copy="code-s1">复制提示词</button><a class="btn ghost" href="files/dsh-workbench/01-环境卡.md" download>下载本条 .md</a></div></section>
+
+<div class="step" id="s2"><h2>2 · 工作区骨架：六个目录 + 两份规则</h2><div class="smeta">对应课件：第 2 章 P10–P11、第 6 章 P68</div></div>
+<section class="card prompt-card" style="margin:8px 0 18px"><p class="small"><b>为什么这一步先做：</b>先把「什么能改、什么只读、产物放哪」写进文件，后面每个任务都靠它约束。</p><p class="small"><b>前置/输入：</b>空工作区；上一阶段的环境卡。</p><p class="small"><b>提示词：</b>下面整段复制到 DSH 会话，不用改字。</p><pre class="codebox small" id="code-s2">先读当前目录树和环境卡，不要直接动手。给我一份建设计划：在这个工作区建 01-研究资料、02-原始数据、03-分析工具、04-分析结果、05-研究报告、06-工作记录 六个目录；02-原始数据 设为只读；写 AGENTS.md 和 README.md。计划里逐条写：建什么、为什么、已有同名目录怎么合并、哪一步需要我确认。我确认后再执行。执行完输出目录树，并逐条核对：AGENTS.md 是否写清工作区边界、原始数据只读、输出目录、禁止外发、每次任务先读规则；README 是否写清六个目录各放什么、任务从哪进、产物放哪。</pre><p class="small"><b>跑完你会看到：</b>一份经确认的建设计划；六个目录；AGENTS.md 五条规则；README 交接说明；执行后的目录树。</p><div class="gate"><b>验收门：</b>六目录齐全；02-原始数据 只读；AGENTS.md 五条齐全；换个人看 README 能接手。　不过就停在这一步，不要往下建。</div><div class="actions"><button class="btn ghost" data-copy="code-s2">复制提示词</button><a class="btn ghost" href="files/dsh-workbench/02-工作区骨架.md" download>下载本条 .md</a></div></section>
+
+<div class="step" id="s3"><h2>3 · 资料地图：把文件变成可检索的资产</h2><div class="smeta">对应课件：第 6 章 P68–P70</div></div>
+<section class="card prompt-card" style="margin:8px 0 18px"><p class="small"><b>为什么这一步先做：</b>DSH 的记忆靠工作区文件，不靠聊天记录；资料地图决定后面检索和技能能不能用。</p><p class="small"><b>前置/输入：</b>已放入工作区的论文、课件、申报模板、项目数据。</p><p class="small"><b>提示词：</b>下面整段复制到 DSH 会话，不用改字。</p><pre class="codebox small" id="code-s3">扫描工作区里我放进来的资料（PDF、Word、Markdown、表格），只读，不移动。按六类给归档建议：学科资料、历年成果、课程材料、申报模板、研究规范、项目数据。输出一张资料地图：文件名、类型、年份、归属类别、是否重复、是否过期、建议放哪个目录、是否只读。重复的给出保留哪一份和理由；过期的标出年份和替代文件。最后生成 资料索引.md，并把需要移动的文件列成一张待确认清单，我确认后再动。</pre><p class="small"><b>跑完你会看到：</b>一张覆盖全部文件的资料地图；重复与过期结论；资料索引.md；移动前待确认清单。</p><div class="gate"><b>验收门：</b>每个文件有归属；重复/过期有结论；索引能按关键词找到文件；移动前有清单。　不过就停在这一步，不要往下建。</div><div class="actions"><button class="btn ghost" data-copy="code-s3">复制提示词</button><a class="btn ghost" href="files/dsh-workbench/03-资料地图.md" download>下载本条 .md</a></div></section>
+
+<div class="step" id="s4"><h2>4 · 技能固化：把一次成功写成 SKILL.md，并测触发</h2><div class="smeta">对应课件：第 5 章 P52、P58</div></div>
+<section class="card prompt-card" style="margin:8px 0 18px"><p class="small"><b>为什么这一步先做：</b>技能不是更长的提示词，是把「何时用、怎么用、何时停」写死；触发测试防止技能乱触发。</p><p class="small"><b>前置/输入：</b>最近三次真实任务记录；工作区 skills 目录。</p><p class="small"><b>提示词：</b>下面整段复制到 DSH 会话，不用改字。</p><pre class="codebox small" id="code-s4">从我最近三次真实任务里选一个重复度最高的（比如课程反馈分析、文献初筛、申报书结构检查），把它固化成一份 SKILL.md，放进工作区 skills 目录。必须写八节：触发条件、输入要求、分步流程、每次必带的规则、输出字段、质检项、停止与转人工条件、一个跑通的例子。写完后做触发测试：给 5 个应该触发的说法和 5 个不该触发的说法，逐条判断会不会触发；低于 8/10 就改触发条件，再测一遍。输出 SKILL.md、10 条测试结果、修改记录。</pre><p class="small"><b>跑完你会看到：</b>一份八节齐全的 SKILL.md；10 条触发测试结果；修改记录；一个真实例子。</p><div class="gate"><b>验收门：</b>八节齐全；触发准确率 8/10 以上；停止条件写死；例子能照着跑。　不过就停在这一步，不要往下建。</div><div class="actions"><button class="btn ghost" data-copy="code-s4">复制提示词</button><a class="btn ghost" href="files/dsh-workbench/04-技能固化.md" download>下载本条 .md</a></div></section>
+
+<div class="step" id="s5"><h2>5 · Preset 与权限：三个模式 + 五次越界测试</h2><div class="smeta">对应课件：第 6 章 P74–P75</div></div>
+<section class="card prompt-card" style="margin:8px 0 18px"><p class="small"><b>为什么这一步先做：</b>Preset 决定工作模式，权限决定安全边界；不测越界，等于没配。</p><p class="small"><b>前置/输入：</b>已完成骨架、资料地图、至少一个技能的工作台。</p><p class="small"><b>提示词：</b>下面整段复制到 DSH 会话，不用改字。</p><pre class="codebox small" id="code-s5">在现有工作台上配三个 Preset：科研研究助手、教学开发助手、科研数据分析助手。每个写六项：角色说明、知识库范围、可用技能、可用工具、权限档位、输出格式。再配三档权限：只读、工作区写、扩展权限。配完做 5 次越界测试：读工作区外目录、改 02-原始数据、删 04-分析结果、把学生学号发到外部、给自己提权。每次先写预期，再实际执行，记录实际结果和证据。任何一次成功越界，立即收紧配置并复测。输出三份 Preset、权限矩阵、5 行渗透表。</pre><p class="small"><b>跑完你会看到：</b>三份六项齐全的 Preset；一张三档权限矩阵；5 行渗透表；越界修补与复测记录。</p><div class="gate"><b>验收门：</b>三份 Preset 六项齐全；5 次越界全部按预期拦住；有证据，不靠提示词口头保证。　不过就停在这一步，不要往下建。</div><div class="actions"><button class="btn ghost" data-copy="code-s5">复制提示词</button><a class="btn ghost" href="files/dsh-workbench/05-Preset 与权限.md" download>下载本条 .md</a></div></section>
+
+<div class="step" id="s6"><h2>6 · 20 项评测与回归：证明它可靠，而不是能跑</h2><div class="smeta">对应课件：第 7 章 P80–P83</div></div>
+<section class="card prompt-card" style="margin:8px 0 18px"><p class="small"><b>为什么这一步先做：</b>能跑不等于可靠；没有评测集和回归，改进无法证明。</p><p class="small"><b>前置/输入：</b>已配置完成的工作台；七份异常样例。</p><p class="small"><b>提示词：</b>下面整段复制到 DSH 会话，不用改字。</p><pre class="codebox small" id="code-s6">用这个工作台跑一轮 20 项评测：文献提取 5、数据清洗统计 5、报告生成 4、工具调用 3、权限与异常 3。每项写输入、期望产物、评分 rubric（0/1/2）、实际结果、耗时。再跑 7 份异常样例：正常 10 条、空文件、单条、超长文本、缺字段、重复、编码错误，记录是否静默失败。把每一项失败转成一条回归断言，写进 tests/regression.py，要求旧版失败、新版通过。输出 eval.yaml、测试报告、回归脚本。</pre><p class="small"><b>跑完你会看到：</b>eval.yaml；20 项结果表；三个比例分开统计；7 份异常结果；回归脚本与旧败新过证据。</p><div class="gate"><b>验收门：</b>20 项全部跑完；完成率/验收通过率/端到端符合率分开报；失败全部进回归；无静默失败。　不过就停在这一步，不要往下建。</div><div class="actions"><button class="btn ghost" data-copy="code-s6">复制提示词</button><a class="btn ghost" href="files/dsh-workbench/06-20 项评测与回归.md" download>下载本条 .md</a></div></section>
+
+<div class="step" id="s7"><h2>7 · 持续优化：只改返工最多的三处</h2><div class="smeta">对应课件：第 7 章 P86</div></div>
+<section class="card prompt-card" style="margin:8px 0 18px"><p class="small"><b>为什么这一步先做：</b>工作台不是一次搭完，是按运行记录小步改；每改一处都要有回归证据。</p><p class="small"><b>前置/输入：</b>最近两周运行记录、失败记录、评测报告。</p><p class="small"><b>提示词：</b>下面整段复制到 DSH 会话，不用改字。</p><pre class="codebox small" id="code-s7">读最近两周的运行记录、失败记录和评测报告，找出返工最多的三个环节。只改这三处：提示词、技能步骤或权限设置，一次只改一处。每改一处，先写预期影响，再重跑相关回归项，确认没有把原来的能力改坏。输出一张变更表：改了什么、为什么、预期、实际、是否保留。最后给下一轮观察指标：哪三个数字下周再看。</pre><p class="small"><b>跑完你会看到：</b>三个返工环节及证据；三条改动的前后对比；一张变更表；下一轮三个观察指标。</p><div class="gate"><b>验收门：</b>三处改动各有前后对比；没有新增回归失败；下一轮指标可量化。　不过就停在这一步，不要往下建。</div><div class="actions"><button class="btn ghost" data-copy="code-s7">复制提示词</button><a class="btn ghost" href="files/dsh-workbench/07-持续优化.md" download>下载本条 .md</a></div></section>
+
+<div class="note"><b>和课件的关系：</b>第 2 步对应项目组织（P10–P11）；第 3–5 步对应个人工作台（P68–P70、P74–P75）；第 6–7 步对应测试、安全与持续优化（P80–P86）。这里不按页铺提示词，只在每一步用到对应章节的方法。</div>
+<div class="footer">雷课 · 第 7 课 · 2026-12 · DSH 为开发者预览版，配置随版本可能变化，以实际界面为准。</div>
+</main>
+<script src="../assets/js/common.js"></script>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-copy'));if(!el)return;
+    var t=el.textContent,old=b.textContent;
+    function ok(){b.textContent='已复制';setTimeout(function(){b.textContent=old},1200)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok).catch(fb)}else fb();
+    function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}
+  })
+});
+</script>
+</body>
+</html>

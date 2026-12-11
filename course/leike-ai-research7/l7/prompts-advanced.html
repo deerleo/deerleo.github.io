@@ -13,7 +13,7 @@
 <header class="topbar"><img class="tb-logo no-print" src="../assets/img/leike-logo.png" alt="雷课"><div class="brand">第7课 · 高阶提示词</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
 <main class="wrap">
 <div class="hero"><div class="eyebrow">10 条 · 不按课件页铺，只收用户自己干不了的</div><h1>高阶提示词</h1><div class="sub">每条都要 AI 操作文件、运行代码、开隔离会话、做对抗测试或留下可复现证据。没有一条是「帮我分析一下」——那种用户自己就能写。</div></div>
-<nav class="subnav"><a href="../l7.html">课程主页</a><a href="prompts.html">基础 30 条</a><a href="materials.html">教学资料</a><a href="exercises.html">学员练习</a><a href="data.html">数据下载</a><a href="courseware/">在线课件</a></nav>
+<nav class="subnav"><a href="../l7.html">课程主页</a><a href="dsh-workbench.html">DSH 工作台</a><a href="prompts.html">基础 30 条</a><a href="materials.html">教学资料</a><a href="exercises.html">学员练习</a><a href="data.html">数据下载</a><a href="courseware/">在线课件</a></nav>
 <div class="note"><b>入选标准：</b>至少满足两条——①要操作文件或运行代码，不只是说话；②有机器可判定的验收（断言、测试、校验和）；③需要多会话或多角色隔离；④涉及故障、越权、注入等对抗场景；⑤产出可复用资产（脚本、测试、复现包）。<br><b>整包下载：</b><a href="files/第7课-高阶提示词.zip" download>第7课-高阶提示词.zip</a>（10 条，UTF-8）<span class="cite">· 基础 30 条见 <a href="prompts.html">基础提示词页</a></span></div>
 <div class="note"><b>设计依据：</b>契约断言参考 NVIDIA NeMo Guardrails 的 self-check（每条只回 yes/no，统计假接受/假拒绝，重复跑查不一致）；故障注入参考 AgentCheck（EMNLP 2026，reproduce–intervene–confirm）；双盲校准参考 MLflow 的 LLM judge calibration（30 条独立标注、Cohen's kappa，先修 rubric 再怪评审）；注入防御参考 Prompt Engineering Guide 的对抗提示章节（分隔块、角色声明、检测器）。</div>
 <div class="pindex"><b>按组索引</b>
