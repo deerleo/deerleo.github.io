@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>封装 claude -p：工具 + 本地 AI 小应用 · 第7课</title>
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/extra.css">
+<link rel="icon" href="../assets/img/leike-logo.png">
+<style>pre.codebox{overflow-x:auto}</style>
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../assets/img/leike-logo.png" alt="雷课"><div class="brand">第7课 · 封装 claude -p</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">除了 DSH · 100 行 Python 把 claude -p 封成工作台</div><h1>工具 + 本地 AI 的完整小应用</h1><div class="sub">Claude 负责编排，Bash 调本地工具，Ollama 在 127.0.0.1 做摘要，外壳负责授权和校验。输入一个目录，输出一张表 + 一份 HTML 报告；不通过校验就退出非 0。</div></div>
+<nav class="subnav"><a href="../l7.html">课程主页</a><a href="video-agents.html">视频 Agent</a><a href="dsh-workbench.html">DSH 工作台</a><a href="prompt-gallery.html">8 种写法</a><a href="prompts-advanced.html">高阶 10 条</a><a href="data.html">数据下载</a></nav>
+
+<div class="note"><b>为什么讲这个：</b>DSH 是「现成的 Agent 底座」；`claude -p` 是「自己造一个小底座」。两者解决同一个问题——让模型能动手，但后者更容易嵌进你已有的系统：一个目录、一个脚本、一个可校验的产物。<br><b>下载：</b><a href="files/第7课-claude-p工作台.zip" download>第7课-claude-p工作台.zip</a>（含 README、源码、样例、演示产物，约 14 KB）</div>
+
+<h2>四个鲜活的封装例子</h2>
+<div class="cards">
+  <div class="card"><h3>1 · 官方 headless：一行命令就是一个 Agent</h3><p>脚本和 CI 最常用。`-p` 传入任务，`--allowedTools` 只放行需要的工具，`--output-format stream-json` 拿过程事件。</p><pre class="codebox small">claude -p "修复 auth.py 的 bug" \
+  --allowedTools "Read,Edit,Bash"</pre><div class="actions"><a class="btn ghost" href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener">官方文档</a></div></div>
+  <div class="card"><h3>2 · 本地模型 MCP：Ollama 变成 Claude 的工具</h3><p>不写胶水代码，直接把本机 Ollama 注册成 MCP server；Claude 需要本地模型时自己调用，正文不出机器。</p><pre class="codebox small">claude mcp add ollama -- \
+  npx -y @ask-llm/ollama-mcp</pre><div class="actions"><a class="btn ghost" href="https://www.npmjs.com/package/@ask-llm/ollama-mcp" target="_blank" rel="noopener">包说明</a></div></div>
+  <div class="card"><h3>3 · GitHub Action：PR 里直接跑 Agent</h3><p>把同一套 headless 能力放进 CI：新 PR 自动读代码、改代码、跑测试、留评论。适合团队把「审查」变成流水线。</p><pre class="codebox small">- uses: anthropics/claude-code-action@v1
+  with:
+    anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}</pre><div class="actions"><a class="btn ghost" href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener">仓库</a></div></div>
+  <div class="card"><h3>4 · Agent SDK：把 Agent 嵌进自己的服务</h3><p>Python / TypeScript 包，拿流式消息、工具回调和结构化输出；不用拼命令行，适合做 Web 后端或桌面应用。</p><pre class="codebox small">from claude_agent_sdk import query, ClaudeAgentOptions
+
+async for msg in query(prompt="分析这个目录", options=ClaudeAgentOptions(...)):
+    ...</pre><div class="actions"><a class="btn ghost" href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener">SDK 文档</a></div></div>
+</div>
+
+<h2>完整小应用：文献批处理工作台</h2>
+<p>这不是「调一次 API」，是一条完整链路：扫描目录 → 写任务 → Claude 编排 → 调工具 → 本地摘要 → 写 CSV/HTML → 校验。源码在下载包里，下面只挑关键段。</p>
+
+<h3>架构</h3>
+<pre class="codebox small">用户
+  │  python3 workbench.py run --input sample --out out
+  ▼
+workbench.py（外壳：扫描、授权、校验）
+  ├─ 写任务清单
+  ├─ claude -p（编排器）
+  │     ├─ Bash → tools/extract.py      抽正文
+  │     ├─ Bash → tools/local_ai.py     本机 Ollama 摘要
+  │     └─ Write → 文献分析表.csv / 报告.html
+  └─ 校验：行数 = 文件数、列名固定、报告存在
+        └─ 不通过 → 退出非 0</pre>
+
+<h3>关键 1：给 Agent 的工作区规则</h3>
+<pre class="codebox small">你在一个受限工作区里工作。
+- 只读写当前工作区内的文件；不得访问工作区外目录。
+- 只允许运行 python3 tools/ 下的脚本；不得联网。
+- 不得修改 sample/ 下的原始文件。
+- 任何无法从原文确认的信息写「待核」，禁止编造。
+- 输出必须可验证：CSV 行数等于文件数，列名固定。</pre>
+
+<h3>关键 2：一行命令把权限收紧</h3>
+<pre class="codebox small">claude -p "$TASK" \
+  --append-system-prompt "$SYSTEM" \
+  --allowedTools "Read,Write,Edit,Glob,Grep,Bash(python3 *)" \
+  --permission-mode acceptEdits \
+  --add-dir "$WORKDIR" \
+  --output-format stream-json --verbose</pre>
+<p class="small">三件事同时发生：工作区被限定在 <code>--add-dir</code>；工具只放行读、写、检索和 <code>python3</code>；过程以 JSON 流输出，外壳能实时看到它调了什么。</p>
+
+<h3>关键 3：本地 AI 是一个 CLI 工具，不是一段提示词</h3>
+<pre class="codebox small">python3 tools/local_ai.py summarize \
+  --file sample/01-课程反馈文本的主题结构研究.md \
+  --model qwen2.5:0.5b</pre>
+<p class="small"><code>local_ai.py</code> 只向 <code>127.0.0.1:11434</code> 发请求，正文不出机器；Ollama 不可用时自动退化为抽取式摘要，整条流水线不会因为本地模型挂了而中断。</p>
+
+<h3>关键 4：产物必须可校验</h3>
+<pre class="codebox small">if len(rows) != len(files):        fail("行数不等于文件数")
+if list(rows[0].keys()) != NEED:   fail("列名不符")
+if not (out / "报告.html").exists(): fail("报告缺失")</pre>
+<p class="small">校验不过就退出非 0——这是「应用」和「一次对话」的分界线：前者能进流水线，后者只能人看。</p>
+
+<h3>跑起来</h3>
+<pre class="codebox small"># 不调用 Claude，验证工具链和产物格式
+python3 workbench.py run --input sample --out out --mock
+
+# 真实模式：Claude 编排，工具照旧
+python3 workbench.py run --input sample --out out --model qwen2.5:0.5b</pre>
+<p class="small">演示产物在下载包的 <code>demo-output/</code>：3 行文献分析表 + 一份 HTML 报告。本次 mock 实跑：3 篇全部抽取、本地摘要、校验 PASS。</p>
+
+<h2>三个改造提示词</h2>
+<div class="cards">
+  <div class="card"><h3>加一个 OCR 工具</h3><pre class="codebox small">在现有工作台里加一个 OCR 工具：新建 tools/ocr.py，输入图片路径，调用本机可用的 OCR，输出纯文本；不要改 workbench.py 之外的文件结构。同步更新 system prompt 的工具说明和 --allowedTools。用一张扫描件测试，把识别结果和耗时贴给我。任何识别不出的字段写「待核」，不要猜。</pre></div>
+  <div class="card"><h3>把 CLI 改成 Web 服务</h3><pre class="codebox small">把这个 CLI 改成 Web 服务：用 Python 标准库 http.server，不要引入新依赖。页面一个输入框（目录路径）+ 一个运行按钮；提交后后台线程执行，状态页轮询显示当前阶段（扫描/抽取/摘要/写报告/校验）；完成后提供产物 zip 下载。保留原来的 CLI 入口。</pre></div>
+  <div class="card"><h3>加回归测试</h3><pre class="codebox small">给这个工作台加回归测试：准备 3 个正常样例和 3 个异常样例（空文件、缺字段、乱码），每次改工具或提示词后跑一遍；断言包括行数、列名、异常是否被明确报出、有没有静默跳过。输出 tests/regression.py 和一条运行命令，要求 10 秒内跑完。</pre></div>
+</div>
+
+<div class="note"><b>边界：</b>这是教学演示，不是生产系统——没有队列、并发控制、鉴权。真实使用时把 <code>real_agent()</code> 换成任务队列，把 <code>claude -p</code> 放进容器或沙箱；凭据用环境变量，不写进配置。</div>
+<div class="footer">雷课 · 第 7 课 · 2026-12 · 示例源码可自由修改用于教学。</div>
+</main>
+<script src="../assets/js/common.js"></script>
+</body>
+</html>
