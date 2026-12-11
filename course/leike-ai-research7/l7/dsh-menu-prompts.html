@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>定制 DSH 科研工作台 · 9 条提示词 · 第7课</title>
+<link rel="stylesheet" href="../assets/css/course.css">
+<link rel="stylesheet" href="../assets/css/extra.css">
+<link rel="icon" href="../assets/img/leike-logo.png">
+</head>
+<body class="mode-read">
+<header class="topbar"><img class="tb-logo no-print" src="../assets/img/leike-logo.png" alt="雷课"><div class="brand">第7课 · DSH 菜单定制</div><button class="tb-btn" data-act="theme">深色</button><div class="progress"></div></header>
+<main class="wrap">
+<div class="hero"><div class="eyebrow">9 条 · 只说需求，不写代码</div><h1>给 DSH 加一套自己的科研工作台</h1><div class="sub">每条只说两件事：左侧菜单加什么、右侧界面长什么样。全部要求用插件实现、不改 DSH 源码，所以不用会写代码，也不用懂插件 API。</div></div>
+<nav class="subnav"><a href="../l7.html">课程主页</a><a href="dsh-workbench.html">DSH 工作台</a><a href="dsh-customize.html">界面与模块定制</a><a href="prompts.html">基础提示词</a><a href="prompts-advanced.html">高阶提示词</a><a href="materials.html">教学资料</a></nav>
+
+<div class="note"><b>怎么发：</b>① 先发第 1 条「总装」，一次把 8 个菜单立起来；② 确认左侧菜单能点开、右侧能打开，再逐条发第 2–9 条补界面；③ 想加自己的菜单，用第 10 条模板填空。<br><b>一次只发一条</b>，上一条跑通再发下一条——一次发九条，出问题时分不清是哪条引起的。</div>
+<div class="note"><b>整包下载：</b><a href="files/第7课-DSH科研工作台菜单提示词.zip" download>第7课-DSH科研工作台菜单提示词.zip</a>（10 条，UTF-8）<span class="cite">· 每条也能单独下载 .md</span><br><b>原理：</b>DSH 的界面本身也是插件，左侧菜单一项就是一个插件；具体五类插件怎么分工，见 <a href="dsh-customize.html">界面与模块定制</a>。</div>
+
+<section class="card prompt-card" style="margin:16px 0" id="p0"><h3>1 · 总装：一次装完 8 个菜单</h3><p class="meta">先发这条，后面 8 条都是它的细化</p><p class="small"><b>为什么这么写：</b>先只要求「能点开」，不描述细节——菜单骨架先立住，再逐个补界面，出问题容易定位。</p><p class="small"><b>指令：</b>下面整段复制，不用改字。</p><pre class="codebox small" id="code-p0">用插件方式给 DSH 加一套科研工作台，不要改 DSH 源码。
+
+在左侧菜单新增 8 项：文献库、实验记录、任务看板、周报、数据监控、写作区、Agent 工具、设置中心。
+
+每个模块先做成「左侧列表 + 右侧详情」的基本形态，能点开、能显示示例数据即可，界面细节我随后逐个补。装完告诉我在哪里刷新或重启生效。</pre><p class="small"><b>跑完你会看到：</b>左侧多出 8 个菜单项；每个点开右侧有一个空列表或示例数据；一条「怎么重启生效」的说明。</p><div class="actions"><button class="btn ghost" data-copy="code-p0">复制提示词</button><a class="btn ghost" href="files/dsh-menu-prompts/00-总装.md" download>下载本条 .md</a></div></section>
+
+<section class="card prompt-card" style="margin:16px 0" id="p1"><h3>2 · 文献库</h3><p class="meta">搜索 + 列表 + 详情抽屉</p><p class="small"><b>指令：</b>下面整段复制，不用改字。</p><pre class="codebox small" id="code-p1">在左侧菜单新增「文献库」。用插件方式实现，不要改 DSH 源码。
+
+右侧界面三块：顶部一行搜索框和标签筛选；中间是文献列表，每条显示标题、作者、年份、标签；点开某条时从右侧滑出详情，显示摘要和我的笔记。底部显示已选条数。</pre><p class="small"><b>跑完你会看到：</b>搜索框输入能过滤列表；点一条右侧滑出详情；底部随勾选变化计数。</p><div class="actions"><button class="btn ghost" data-copy="code-p1">复制提示词</button><a class="btn ghost" href="files/dsh-menu-prompts/01-文献库.md" download>下载本条 .md</a></div></section>
+
+<section class="card prompt-card" style="margin:16px 0" id="p2"><h3>3 · 实验记录</h3><p class="meta">按日期分组 + 四段固定编辑器</p><p class="small"><b>为什么这么写：</b>固定「目的 / 参数 / 结果 / 结论」四块，比让 AI 自由排版更能保证每次记录结构一致。</p><p class="small"><b>指令：</b>下面整段复制，不用改字。</p><pre class="codebox small" id="code-p2">在左侧菜单新增「实验记录」。用插件方式实现，不要改 DSH 源码。
+
+右侧界面：左边是按日期分组的记录列表；右边是编辑器，固定四块——目的、参数、结果、结论。顶部放「新建实验」和「导出」两个按钮。</pre><p class="small"><b>跑完你会看到：</b>左侧按日期分组的列表；右侧四段编辑器；新建后出现在今天这组；导出得到一个文件。</p><div class="actions"><button class="btn ghost" data-copy="code-p2">复制提示词</button><a class="btn ghost" href="files/dsh-menu-prompts/02-实验记录.md" download>下载本条 .md</a></div></section>
+
+<section class="card prompt-card" style="margin:16px 0" id="p3"><h3>4 · 任务看板</h3><p class="meta">五列拖拽</p><p class="small"><b>指令：</b>下面整段复制，不用改字。</p><pre class="codebox small" id="code-p3">在左侧菜单新增「任务看板」。用插件方式实现，不要改 DSH 源码。
+
+右侧界面是五列可拖拽的看板：待办、进行中、待审、阻塞、完成。卡片显示标题、负责人、到期日。点卡片在右侧打开详情面板。</pre><p class="small"><b>跑完你会看到：</b>五列；卡片能拖动换列；点卡片右侧出现详情；刷新后位置保持。</p><div class="actions"><button class="btn ghost" data-copy="code-p3">复制提示词</button><a class="btn ghost" href="files/dsh-menu-prompts/03-任务看板.md" download>下载本条 .md</a></div></section>
+
+<section class="card prompt-card" style="margin:16px 0" id="p4"><h3>5 · 周报</h3><p class="meta">自动汇总 + Markdown 编辑</p><p class="small"><b>指令：</b>下面整段复制，不用改字。</p><pre class="codebox small" id="code-p4">在左侧菜单新增「周报」。用插件方式实现，不要改 DSH 源码。
+
+右侧界面上下两半：上半部分自动汇总本周的实验数、完成任务数、新增文献数，三个数字并排显示；下半部分是 Markdown 编辑区，顶部一个「导出周报」按钮。</pre><p class="small"><b>跑完你会看到：</b>三个数字跟着前面的模块变化；编辑区能写能存；导出得到一份周报文件。</p><div class="actions"><button class="btn ghost" data-copy="code-p4">复制提示词</button><a class="btn ghost" href="files/dsh-menu-prompts/04-周报.md" download>下载本条 .md</a></div></section>
+
+<section class="card prompt-card" style="margin:16px 0" id="p5"><h3>6 · 数据监控</h3><p class="meta">数字卡 + 趋势图 + 异常列表</p><p class="small"><b>指令：</b>下面整段复制，不用改字。</p><pre class="codebox small" id="code-p5">在左侧菜单新增「数据监控」。用插件方式实现，不要改 DSH 源码。
+
+右侧界面从上到下：三个数字卡（今日任务数、失败数、平均耗时）；一条最近 14 天的趋势折线图；最下面是异常列表，每条带时间和原因。</pre><p class="small"><b>跑完你会看到：</b>三个数字卡；一条 14 天折线；异常列表按时间倒序。</p><div class="actions"><button class="btn ghost" data-copy="code-p5">复制提示词</button><a class="btn ghost" href="files/dsh-menu-prompts/05-数据监控.md" download>下载本条 .md</a></div></section>
+
+<section class="card prompt-card" style="margin:16px 0" id="p6"><h3>7 · 写作区</h3><p class="meta">三栏：文稿 / 编辑器 / 大纲</p><p class="small"><b>指令：</b>下面整段复制，不用改字。</p><pre class="codebox small" id="code-p6">在左侧菜单新增「写作区」。用插件方式实现，不要改 DSH 源码。
+
+右侧界面三栏：左边文稿列表；中间 Markdown 编辑器；右边大纲和字数统计。编辑器里能插入文献库的条目做引用。</pre><p class="small"><b>跑完你会看到：</b>三栏布局；输入时字数实时变化；插入引用后出现文献编号。</p><div class="actions"><button class="btn ghost" data-copy="code-p6">复制提示词</button><a class="btn ghost" href="files/dsh-menu-prompts/06-写作区.md" download>下载本条 .md</a></div></section>
+
+<section class="card prompt-card" style="margin:16px 0" id="p7"><h3>8 · Agent 工具</h3><p class="meta">工具清单 + 就地试跑</p><p class="small"><b>为什么这么写：</b>要求「点一行就能试跑」，装完立刻能验证工具真的通，不是只看到一个名字。</p><p class="small"><b>指令：</b>下面整段复制，不用改字。</p><pre class="codebox small" id="code-p7">在左侧菜单新增「Agent 工具」。用插件方式实现，不要改 DSH 源码。
+
+右侧界面：一个已安装工具列表，每行显示名称、用途、调用次数；点某一行，右侧直接出现试跑输入框，跑完在下方显示返回结果。</pre><p class="small"><b>跑完你会看到：</b>工具清单；点一行出现输入框；填入参数后能看到真实返回。</p><div class="actions"><button class="btn ghost" data-copy="code-p7">复制提示词</button><a class="btn ghost" href="files/dsh-menu-prompts/07-Agent工具.md" download>下载本条 .md</a></div></section>
+
+<section class="card prompt-card" style="margin:16px 0" id="p8"><h3>9 · 设置中心</h3><p class="meta">配置 + 插件开关</p><p class="small"><b>指令：</b>下面整段复制，不用改字。</p><pre class="codebox small" id="code-p8">在左侧菜单新增「设置中心」。用插件方式实现，不要改 DSH 源码。
+
+右侧界面：上半部分是三项配置——工作区路径、模型、权限模式；下半部分是当前插件清单，每行带启用/停用开关。</pre><p class="small"><b>跑完你会看到：</b>三项配置可改可存；插件清单与左侧菜单一致；关掉一个插件后菜单同步消失。</p><div class="actions"><button class="btn ghost" data-copy="code-p8">复制提示词</button><a class="btn ghost" href="files/dsh-menu-prompts/08-设置中心.md" download>下载本条 .md</a></div></section>
+
+<section class="card prompt-card" style="margin:16px 0" id="p9"><h3>10 · 通用模板：加自己的菜单</h3><p class="meta">填空即用</p><p class="small"><b>指令：</b>把两处尖括号换成你的内容，其余照抄。</p><pre class="codebox small" id="code-p9">在左侧菜单新增「<菜单名>」。用插件方式实现，不要改 DSH 源码。
+
+右侧界面：<一句话写清布局和主要控件，比如：顶部搜索框，中间列表显示哪几列，点开右侧显示什么>。</pre><p class="small"><b>示例（基金申报）：</b></p><pre class="codebox small" id="code-p9b">在左侧菜单新增「基金申报」。用插件方式实现，不要改 DSH 源码。
+
+右侧界面：上半部分是申报清单（项目名、截止日期、状态），按截止日期倒序；点一条在右侧显示材料清单勾选表；底部显示距最近截止还有几天。</pre><p class="small"><b>写界面描述的三句口诀：</b>先说分几块（上中下 / 左右）、再说每块放什么控件、最后说点一下会发生什么。</p><div class="actions"><button class="btn ghost" data-copy="code-p9">复制模板</button><button class="btn ghost" data-copy="code-p9b">复制示例</button><a class="btn ghost" href="files/dsh-menu-prompts/09-通用模板.md" download>下载本条 .md</a></div></section>
+
+<div class="note"><b>下一步：</b>菜单和界面都有了，再回到 <a href="dsh-workbench.html">11 步工作台</a>把技能、权限和评测补上；或者看 <a href="dsh-customize.html">界面与模块定制</a>了解插件是怎么挂到菜单上的。</div>
+
+<div class="footer">雷课 · 第 7 课 · 2026-12 · 提示词可自由修改用于教学。</div>
+</main>
+<script src="../assets/js/common.js"></script>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-copy'));if(!el)return;
+    var t=el.textContent,old=b.textContent;
+    function ok(){b.textContent='已复制';setTimeout(function(){b.textContent=old},1200)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok).catch(fb)}else fb();
+    function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}
+  })
+});
+</script>
+</body>
+</html>
