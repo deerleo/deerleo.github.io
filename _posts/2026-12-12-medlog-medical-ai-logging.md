@@ -3,6 +3,7 @@ title: "验证报告交得齐，运行记录没人写"
 description: "哈佛医学院在《Nature》提出给医疗 AI 配一本病历，九字段、四地实测。伯尔尼 ICU 那个模型，病人越差打分越低，从 0.18 掉到 0.01，全程没报错。它照出了漂移，却照不进最需要它的地方：厂商内置的黑盒，合同里连导出权都没有。"
 tags: [医疗AI, 部署后监测, 日志协议, EU AI Act, FDA]
 series: "哟哟鹿鸣"
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-12-12-medlog-medical-ai-logging.mp3
 status: published
 ---
 
