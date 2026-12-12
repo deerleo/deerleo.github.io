@@ -3,6 +3,7 @@ title: "证据全是真的，结论是提前定好的"
 description: "Dan Shapiro 让 11 个模型查同一个数，1,075 次运行里 579 次先把答案写进搜索词，引用的来源还全是真的。Fidian 审了约 5 万次 agent 评分，官方评分器平均放掉三成正确解、放进两成错的，排行榜被改写。两端都漏，中间那张榜还在被当结论用。"
 tags: [AI评测, 基准测试, 搜索夹带, 可信度, 排行榜]
 series: "哟哟鹿鸣"
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-12-13-search-smuggling-benchmark-graders.mp3
 ---
 
 ![一名男子在自然光下盯着笔记本上的数据看板。我们常常拿这样查来的一个数做决定，却很少问它是怎么被查出来的（资料图）](/assets/images/2026-12-13-search-smuggling-benchmark-graders/01-head-data-desk.jpg)
