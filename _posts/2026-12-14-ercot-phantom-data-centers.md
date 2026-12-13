@@ -5,6 +5,7 @@ tags: [数据中心, ERCOT, 得州电网, AI基建, 电力]
 series: "哟哟鹿鸣"
 date: 2026-12-14
 status: published
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/2026-12-14-ercot-phantom-data-centers.mp3
 ---
 
 ![高压输电线路与绝缘子。得州电网的历史峰值是 91.1 吉瓦，2026 年 7 月 22 日创下，而 429 个数据中心申请的是 177.4 吉瓦（资料图）](/assets/images/2026-12-14-ercot-phantom-data-centers/01-head-powerline.jpg)
