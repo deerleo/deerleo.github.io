@@ -5,6 +5,7 @@ tags: [AI芯片, 芯片抵押融资, 穆迪评级, SpaceX, 算力成本]
 series: "哟哟鹿鸣"
 date: 2026-12-15
 status: published
+podcast: https://ailu-vault.tos-cn-beijing.volces.com/milulab/assets/audio/chip-backed-debt-moody-rating.mp3
 ---
 
 ![机房里的 GPU 机柜长廊。据《金融时报》统计，以这类设备为抵押的融资到 2026 年 12 月已达 2320 亿美元（资料图）](/assets/images/2026-12-15-chip-backed-debt-moody-rating/01-head-gpu-rack.jpg)
