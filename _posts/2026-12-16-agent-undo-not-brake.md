@@ -5,6 +5,7 @@ tags: [AI智能体, 企业治理, 安永, 回滚, 权限]
 series: "哟哟鹿鸣"
 date: 2026-12-16
 status: published
+podcast: /assets/audio/2026-12-16-agent-undo-not-brake.mp3
 ---
 
 ![机床操作面板上的红色急停按钮，面板上印的字只有 EMERGENCY STOP。按下去只切断动力，让主轴停在原地；把半截活收干净、把已经写进去的东西退回来，是另一套流程（资料图）](/assets/images/2026-12-16-agent-undo-not-brake/01-head-estop.jpg)
