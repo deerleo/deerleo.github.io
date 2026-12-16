@@ -19,7 +19,7 @@ status: published
 
 ## 它把最贵的那块，扛了二十五年
 
-这一段我抬得心服口服，不然后面的账算不清。
+这一段我夸得心服口服，不然后面的账算不清。
 
 维基百科不收钱，二十五年了。原文里有一句自己交代身份：a non-profit of our size, with one of the Top 10 websites in the world。全世界前十的网站，挂着 non-profit 的牌子。它不上广告，不卖会员，不搞增值包。
 
