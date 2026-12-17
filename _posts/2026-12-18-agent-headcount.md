@@ -7,7 +7,7 @@ date: 2026-12-18
 status: published
 ---
 
-![一本 1985 年的旧账本，摊开的两页盖满了印章，每一枚章都配着日期和一家具体单位。印章是责任落到某个具体人头上的物证，agent 没有这一栏（资料图）](/assets/images/2026-12-18-agent-headcount/01-head-stamp-ledger.jpg)
+![一本 1985 年的旧簿册，摊开的两页盖满各单位的印章，每一枚都配着日期，有的还压着手写签名。印章是责任落到某个具体人头上的物证，agent 没有这一栏（资料图）](/assets/images/2026-12-18-agent-headcount/01-head-stamp-ledger.jpg)
 
 上个月客户来开会，IT 负责人问了一句：agent 把活干完了，验收单上签谁的名。
 
@@ -99,7 +99,7 @@ agent 未必按你预期行事，出问题时你未必有通常的投诉或索�
 
 英格兰银行副行长 Sarah Breeden 说得更直。她 6 月 30 日在辛特拉那场演讲里讲：Our frameworks were not built to contemplate autonomous agents, and relying on a human in the loop for all agent actions is unlikely to be realistic。我们的框架不是为自主 agent 设计的，指望所有的 agent 动作都有人在场，不现实。
 
-![一间香港网点的服务柜台，编号灯亮着，柜台后是正在办理业务的人。这类窗口现在多了一项工作：把客户手机里的 agent 挡在门外（资料图）](/assets/images/2026-12-18-agent-headcount/04-bank-counter.jpg)
+![香港一家银行网点的服务柜台，1 到 4 号窗口的灯亮着，柜台内有柜员，柜外是排队的人。这类窗口现在多了一项工作：把客户手机里的 agent 挡在门外（资料图）](/assets/images/2026-12-18-agent-headcount/04-bank-counter.jpg)
 
 一个央行副行长说人盯不住，一家银行的首席 AI 官说没有身份就没有权限。两个人隔着大西洋，说的是同一件事。
 
