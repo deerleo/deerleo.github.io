@@ -5,6 +5,7 @@ tags: [AI智能体, Anthropic, 责任归属, 银行, 组织]
 series: "哟哟鹿鸣"
 date: 2026-12-18
 status: published
+podcast: /assets/audio/2026-12-18-agent-headcount.mp3
 ---
 
 ![一本 1985 年的旧簿册，摊开的两页盖满各单位的印章，每一枚都配着日期，有的还压着手写签名。印章是责任落到某个具体人头上的物证，agent 没有这一栏（资料图）](/assets/images/2026-12-18-agent-headcount/01-head-stamp-ledger.jpg)
