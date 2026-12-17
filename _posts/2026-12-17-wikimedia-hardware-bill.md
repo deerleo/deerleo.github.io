@@ -5,6 +5,7 @@ tags: [维基百科, AI爬虫, 开源许可, 硬件涨价, 非营利]
 series: "哟哟鹿鸣"
 date: 2026-12-17
 status: published
+podcast: /assets/audio/2026-12-17-wikimedia-hardware-bill.mp3
 ---
 
 ![维基媒体基金会机房的鱼眼视角：两侧机柜成排，成束的网线与光纤在头顶汇入配线区，机柜上的运行指示灯亮成一片蓝绿。这些机器由基金会自己采购、自己上架，不托管给云厂商（资料图）](/assets/images/2026-12-17-wikimedia-hardware-bill/01-head-servers.jpg)
