@@ -3,6 +3,7 @@ title: "分不开的不是技术，是没人罚它"
 description: "11 月初 Google 教育业务负责人对《纽约时报》说「搜索和 AI 已经深度整合」，关掉 AI 学校就没有搜索。12 月 16 日，同一个人给了个不含 AI 摘要、AI 模式和 Lens 的搜索版本。中间没新技术，多了一张十亿美元罚单。"
 tags: [Google, FTC, COPPA, AI搜索, 默认值]
 series: "哟哟鹿鸣"
+podcast: /assets/audio/2026-12-20-google-ai-separation-fine.mp3
 date: 2026-12-20
 status: published
 ---
