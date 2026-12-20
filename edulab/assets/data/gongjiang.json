@@ -1,0 +1,2220 @@
+{
+ "generated": "2026-12-20",
+ "total": 116,
+ "implemented": [
+  "abs-system",
+  "absorption-column",
+  "adas-sensors",
+  "aircraft-installation",
+  "at-transmission",
+  "auto-ac",
+  "auto-painting",
+  "auto-panel-repair",
+  "auto-production-line",
+  "auto-wiring",
+  "battery-maintenance",
+  "bearing-maintenance",
+  "blasting-safety",
+  "boiler",
+  "boiler-water",
+  "boring",
+  "brake-system",
+  "building-electrical",
+  "carbon-fiber",
+  "carbon-management",
+  "centrifugal-pump",
+  "charging-system",
+  "chem-safety",
+  "chemical-analysis",
+  "cnc-lathe",
+  "cnc-lathe-disc",
+  "cnc-lathe-grooving",
+  "cnc-lathe-shaft",
+  "cnc-lathe-thread",
+  "cnc-lathe-toolsetting",
+  "cnc-mill",
+  "cnc-mill-macro",
+  "cnc-mill-pocket",
+  "coal-gasification",
+  "coffee-processing",
+  "compressor",
+  "concrete-pouring",
+  "copier-assembly",
+  "cotton-opening",
+  "coupling-alignment",
+  "ctl-process",
+  "decorative-coating",
+  "distillation",
+  "drilling",
+  "drone-swarm",
+  "e-bike-assembly",
+  "edm-wire-cut",
+  "electric-panel",
+  "elevator-assembly",
+  "elevator-maintenance",
+  "engine-cooling",
+  "engine-parts",
+  "ev-battery",
+  "ev-charger",
+  "ev-pack-assembly",
+  "ferrite-magnet",
+  "flange-joint",
+  "formwork",
+  "gear-machining",
+  "genai-testing",
+  "glass-working",
+  "gmaw-welding",
+  "grinding",
+  "heat-exchanger",
+  "herbal-tea",
+  "housekeeping-mgmt",
+  "hydraulic",
+  "hydro-turbine",
+  "ignition-system",
+  "indoor-env",
+  "injection-molding",
+  "inspection-mgmt",
+  "jewelry-making",
+  "lacquer-ware",
+  "lock-making",
+  "machining-center",
+  "masonry",
+  "masonry-openings",
+  "material-testing",
+  "motor-reversing",
+  "mto-process",
+  "packed-column",
+  "perfumery",
+  "plasma-cutting",
+  "plc-control",
+  "plumbing",
+  "powder-metallurgy",
+  "power-reliability",
+  "prefab-construction",
+  "printing-press",
+  "reactor-batch",
+  "reactor-cstr",
+  "rebar",
+  "reducer-assembly",
+  "reducer-disassembly",
+  "refrigeration",
+  "renovation-butler",
+  "saw-welding",
+  "scaffold",
+  "sensor-tech",
+  "servo-drive",
+  "slaughter-processing",
+  "smart-warehouse",
+  "smaw-welding",
+  "solar-pv",
+  "stamping-die",
+  "star-delta",
+  "tig-welding",
+  "tower-crane",
+  "turbo-system",
+  "vfd",
+  "virtual-power-plant",
+  "wastewater",
+  "wheel-alignment",
+  "wind-turbine",
+  "work-injury-prevention"
+ ],
+ "subjects": [
+  "机械加工",
+  "电工电子",
+  "汽车维修",
+  "焊接",
+  "化工",
+  "建筑"
+ ],
+ "labs": [
+  {
+   "slug": "gongjiang/abs-system",
+   "path": "gongjiang/abs-system/",
+   "name": "ABS 防抱死制动实训",
+   "subtitle": "汽车维修工方向",
+   "subject": "电工电子",
+   "desc": "抱死原理、点刹控制、湿滑对比、附着系数、轮速传感、故障退化、随堂检测",
+   "points": [
+    "ABS 系统组成",
+    "抱死与滑移率",
+    "湿滑路面急刹对比（核心实验）",
+    "附着系数与制动距离"
+   ],
+   "fullname": "ABS 防抱死制动实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/absorption-column",
+   "path": "gongjiang/absorption-column/",
+   "name": "吸收塔操作实训",
+   "subtitle": "化工",
+   "subject": "化工",
+   "desc": "化工方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "填料吸收塔与气液逆流",
+    "填料类型与气液接触",
+    "液气比与传质推动力（核心联动）",
+    "吸收系数与出口浓度"
+   ],
+   "fullname": "吸收塔操作实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/adas-sensors",
+   "path": "gongjiang/adas-sensors/",
+   "name": "ADAS 辅助驾驶传感器实训",
+   "subtitle": "智能汽车方向",
+   "subject": "电工电子",
+   "desc": "三传感器结构、感知可视化、距离-速度-TTC 告警分级、传感器污损失效分支、随堂检测",
+   "points": [
+    "岗位与 ADAS 认知",
+    "三传感器结构与布置",
+    "感知可视化与点云",
+    "距离-速度-TTC 分级联动"
+   ],
+   "fullname": "ADAS 辅助驾驶传感器实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/aircraft-installation",
+   "path": "gongjiang/aircraft-installation/",
+   "name": "飞机系统安装调试实训",
+   "subtitle": "飞机系统安装调试工方向",
+   "subject": "机械加工",
+   "desc": "机身结构、参数联动、管路安装、线束敷设、力矩流程、密封记录、检测",
+   "points": [
+    "机身结构与安装环境",
+    "座舱气压与液压参数联动",
+    "管路安装（耐压与密封）",
+    "电缆线束敷设（分支）"
+   ],
+   "fullname": "飞机系统安装调试实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/at-transmission",
+   "path": "gongjiang/at-transmission/",
+   "name": "自动变速器（AT）实训",
+   "subtitle": "汽车维修工方向",
+   "subject": "汽车维修",
+   "desc": "总体构造、液力变矩器、行星齿轮机构、升挡点联动、执行元件与打滑、换挡品质、随堂检测",
+   "points": [
+    "AT 变速器总体构造",
+    "液力变矩器与锁止",
+    "行星齿轮机构（核心演示）",
+    "升挡点与节气门联动"
+   ],
+   "fullname": "自动变速器（AT）实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/auto-ac",
+   "path": "gongjiang/auto-ac/",
+   "name": "汽车空调实训",
+   "subtitle": "汽车维修",
+   "subject": "汽车维修",
+   "desc": "汽车维修方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "汽车空调 R134a 回路",
+    "冷媒回路与鼓风机风道",
+    "压缩机转速与出风温度（核心联动）",
+    "冷媒泄漏分支（双向）"
+   ],
+   "fullname": "汽车空调实训",
+   "chapters": 6,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/auto-painting",
+   "path": "gongjiang/auto-painting/",
+   "name": "汽车涂装实训",
+   "subtitle": "汽车涂装生产线操作工方向",
+   "subject": "汽车维修",
+   "desc": "前处理/电泳/中涂/面漆/清漆五段线、喷涂机器人轨迹粒子、漆膜厚度联动、流挂/针孔分支",
+   "points": [
+    "涂装车间五段线总览",
+    "前处理与电泳：防腐打底",
+    "喷涂机器人：旋杯雾化",
+    "面漆喷涂与漆膜厚度联动"
+   ],
+   "fullname": "汽车涂装实训（涂装车间五段线）",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/auto-panel-repair",
+   "path": "gongjiang/auto-panel-repair/",
+   "name": "汽车钣金修复实训",
+   "subtitle": "汽车维修方向",
+   "subject": "汽车维修",
+   "desc": "车门板固定、凹陷拉拔、打磨腻子、拉拔力度-平整度联动、过度拉拔分支、随堂检测",
+   "points": [
+    "岗位与钣金修复认知",
+    "工位与板件结构",
+    "拉拔修复原理与流程",
+    "力度-次数-平整度联动"
+   ],
+   "fullname": "汽车钣金修复实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/auto-production-line",
+   "path": "gongjiang/auto-production-line/",
+   "name": "汽车焊装生产线操作实训",
+   "subtitle": "汽车维修",
+   "subject": "汽车维修",
+   "desc": "汽车维修方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "焊装线组成与安全",
+    "输送系统与工件流转",
+    "焊接机器人与生产节拍",
+    "工装夹具与定位"
+   ],
+   "fullname": "汽车焊装生产线操作实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/auto-wiring",
+   "path": "gongjiang/auto-wiring/",
+   "name": "汽车电气线路实训",
+   "subtitle": "汽车维修",
+   "subject": "汽车维修",
+   "desc": "汽车维修方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "整车线束台架与保险丝盒",
+    "汽车电气回路认知",
+    "前照灯/喇叭/雨刮三回路原理",
+    "线束布线与保险丝规格选择"
+   ],
+   "fullname": "汽车电气线路实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/battery-maintenance",
+   "path": "gongjiang/battery-maintenance/",
+   "name": "电池系统维修保养实训",
+   "subtitle": "电池维保师方向",
+   "subject": "电工电子",
+   "desc": "系统组成、簇与包、BMS 采样、均衡维护、热失控三级、更换决策、检测",
+   "points": [
+    "储能电池系统组成",
+    "电池簇与电池包结构",
+    "BMS 与采样线可靠性",
+    "SOC·内阻与均衡维护"
+   ],
+   "fullname": "电池系统维修保养实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/bearing-maintenance",
+   "path": "gongjiang/bearing-maintenance/",
+   "name": "轴承安装与维护实训",
+   "subtitle": "装配钳工方向",
+   "subject": "机械加工",
+   "desc": "轴承认知、工位工具、清洗检查、感应加热安装、热装游隙、冷装分支、随堂检测",
+   "points": [
+    "轴承认知与装配工位",
+    "装配工位与工具认知",
+    "清洗检查（工序①）",
+    "感应加热安装（工序②·本页核心）"
+   ],
+   "fullname": "轴承安装与维护实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/blasting-safety",
+   "path": "gongjiang/blasting-safety/",
+   "name": "爆破作业安全实训",
+   "subtitle": "焊接",
+   "subject": "焊接",
+   "desc": "焊接方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "露天台阶爆破场景（教学示意）",
+    "钻孔阵列与孔距参数",
+    "装药结构与单耗联动",
+    "起爆网络与微差时序"
+   ],
+   "fullname": "爆破作业安全实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/boiler",
+   "path": "gongjiang/boiler/",
+   "name": "列管式换热器实训",
+   "subtitle": "化工",
+   "subject": "化工",
+   "desc": "化工方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "燃气锅炉结构（剖视）",
+    "锅炉附件与仪表",
+    "点火与升压操作",
+    "水位控制与给水调节（核心）"
+   ],
+   "fullname": "列管式换热器实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/boiler-water",
+   "path": "gongjiang/boiler-water/",
+   "name": "锅炉水质处理实训",
+   "subtitle": "工业水处理方向",
+   "subject": "化工",
+   "desc": "钠离子交换器、除氧器、加药装置、硬度-加药-结垢联动、传热恶化分支、随堂检测",
+   "points": [
+    "岗位与锅炉水质认知",
+    "水处理间结构与流程",
+    "软化-除氧-加药三环节",
+    "加药-硬度-结垢联动"
+   ],
+   "fullname": "锅炉水质处理实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/boring",
+   "path": "gongjiang/boring/",
+   "name": "镗削加工实训",
+   "subtitle": "数控镗铣方向（箱体孔系）",
+   "subject": "机械加工",
+   "desc": "设备认知、面板回零、镗杆悬伸与挠度、程序 G85、孔系仿真、参数与孔径精度、随堂检测",
+   "points": [
+    "箱体镗削与机床安全",
+    "操作面板与箱体装夹",
+    "镗杆悬伸与挠度（本页核心）",
+    "程序结构与 G85 镗孔循环"
+   ],
+   "fullname": "镗削加工实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/brake-system",
+   "path": "gongjiang/brake-system/",
+   "name": "汽车制动系统实训",
+   "subtitle": "汽车维修工方向",
+   "subject": "汽车维修",
+   "desc": "总体构造、主缸助力器、盘式制动器、鼓式制动器、管路与 ABS、排气实训、随堂检测",
+   "points": [
+    "制动系统总体构造",
+    "制动主缸与助力器",
+    "盘式制动器",
+    "鼓式制动器"
+   ],
+   "fullname": "汽车制动系统实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/building-electrical",
+   "path": "gongjiang/building-electrical/",
+   "name": "建筑电气敷设实训",
+   "subtitle": "建筑安装方向",
+   "subject": "电工电子",
+   "desc": "表箱配电箱、线管敷设桥架、导线选型-载流量联动、相零反接分支、随堂检测",
+   "points": [
+    "岗位与建筑电气认知",
+    "配电系统与部件",
+    "隐蔽工程验收排序（双向）",
+    "导线选型-载流量联动"
+   ],
+   "fullname": "建筑电气敷设实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/carbon-fiber",
+   "path": "gongjiang/carbon-fiber/",
+   "name": "碳纤维制品成型实训",
+   "subtitle": "碳纤维制品成型制作工方向",
+   "subject": "电工电子",
+   "desc": "碳布/预浸料、铺层顺序排序、热压罐固化、孔隙率分支",
+   "points": [
+    "岗位认知与工位总览",
+    "材料认知（碳布/预浸料）",
+    "铺层顺序排序（分支·双向）",
+    "热压罐固化联动"
+   ],
+   "fullname": "碳纤维制品成型实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/carbon-management",
+   "path": "gongjiang/carbon-management/",
+   "name": "碳排放管理实训",
+   "subtitle": "碳排放管理员方向",
+   "subject": "化工",
+   "desc": "锅炉烟囱碳流、盘查排序、配额履约联动、CCER 补足（教学口径演示值）",
+   "points": [
+    "碳管理岗位认知与厂区总览",
+    "厂区碳源认知（锅炉/车间/运输）",
+    "碳汇与碳流光带",
+    "碳盘查排序（双向）"
+   ],
+   "fullname": "碳排放管理实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/centrifugal-pump",
+   "path": "gongjiang/centrifugal-pump/",
+   "name": "列管式换热器实训",
+   "subtitle": "机械加工",
+   "subject": "机械加工",
+   "desc": "机械加工方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "离心泵结构与原理",
+    "泵站附件与仪表",
+    "启动操作与灌泵（分支）",
+    "性能曲线与工况调节（核心）"
+   ],
+   "fullname": "列管式换热器实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/charging-system",
+   "path": "gongjiang/charging-system/",
+   "name": "充电系统实训",
+   "subtitle": "汽车维修工方向",
+   "subject": "电工电子",
+   "desc": "系统组成、发电机剖视、整流原理、调节器稳压、负载联动、过充分支、随堂检测",
+   "points": [
+    "充电系统组成",
+    "发电机与整流原理",
+    "启动与怠速充电（调压）",
+    "负载联动与调节器稳压（核心）"
+   ],
+   "fullname": "充电系统实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/chem-safety",
+   "path": "gongjiang/chem-safety/",
+   "name": "化工安全员实训",
+   "subtitle": "化工",
+   "subject": "化工",
+   "desc": "化工方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "厂区总平面与危险源辨识",
+    "储罐区与围堰",
+    "泄漏扩散与警戒区（参数联动）",
+    "风向与疏散路线"
+   ],
+   "fullname": "化工安全员实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/chemical-analysis",
+   "path": "gongjiang/chemical-analysis/",
+   "name": "化学检验实训",
+   "subtitle": "化学检验员方向",
+   "subject": "化工",
+   "desc": "仪器认知、分析天平、洗涤排序、移液制备、酸碱滴定、平行样、检测",
+   "points": [
+    "化验室与玻璃仪器认知",
+    "分析天平与称量",
+    "玻璃仪器洗涤（排序练习）",
+    "移液与溶液制备"
+   ],
+   "fullname": "化学检验实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/cnc-lathe",
+   "path": "gongjiang/cnc-lathe/",
+   "name": "数控车床实训",
+   "subtitle": "数控车工方向",
+   "subject": "机械加工",
+   "desc": "机床组成、操作面板、对刀与坐标系、程序与 G 代码、仿真加工、刀补与参数、随堂检测",
+   "points": [
+    "数控车床组成与安全",
+    "机床操作面板",
+    "对刀与工件坐标系",
+    "程序结构与 G 代码"
+   ],
+   "fullname": "数控车床实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/cnc-lathe-disc",
+   "path": "gongjiang/cnc-lathe-disc/",
+   "name": "盘类零件车削实训",
+   "subtitle": "数控车工方向（法兰盘加工）",
+   "subject": "机械加工",
+   "desc": "零件与装夹、操作面板、对刀与坐标系、程序与 G 代码、端面外圆内孔仿真、内孔参数联动、随堂检测",
+   "points": [
+    "法兰盘零件与装夹认知",
+    "机床操作面板",
+    "对刀与工件坐标系",
+    "程序结构与 G 代码"
+   ],
+   "fullname": "盘类零件车削实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/cnc-lathe-grooving",
+   "path": "gongjiang/cnc-lathe-grooving/",
+   "name": "切槽与切断车削实训",
+   "subtitle": "数控车工方向",
+   "subject": "机械加工",
+   "desc": "泵轴密封槽情境、一夹一顶装夹、切槽受力与支承、三道密封槽、切断掉落、刀宽匹配、随堂检测",
+   "points": [
+    "泵轴加工与机床安全",
+    "操作面板与一夹一顶装夹",
+    "切槽受力与顶尖支承",
+    "程序结构与切槽切断指令"
+   ],
+   "fullname": "切槽与切断车削实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/cnc-lathe-shaft",
+   "path": "gongjiang/cnc-lathe-shaft/",
+   "name": "细长轴车削实训",
+   "subtitle": "数控车工方向",
+   "subject": "机械加工",
+   "desc": "传动轴情境、一夹一顶装夹、细长轴变形与顶尖支承、G32 螺纹、切槽、参数与导程、随堂检测",
+   "points": [
+    "传动轴加工与机床安全",
+    "操作面板与一夹一顶装夹",
+    "细长轴变形与顶尖支承",
+    "程序结构与 G32 螺纹指令"
+   ],
+   "fullname": "细长轴车削实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/cnc-lathe-thread",
+   "path": "gongjiang/cnc-lathe-thread/",
+   "name": "车螺纹实训",
+   "subtitle": "车工方向（M30×2 普通三角螺纹）",
+   "subject": "机械加工",
+   "desc": "牙型视图、导程联动、走刀分配、G32 仿真、干涉分支、随堂检测",
+   "points": [
+    "螺纹轴加工与机床安全",
+    "操作面板与一夹一顶装夹",
+    "螺纹几何与牙型放大视图（核心）",
+    "程序结构与 G32 螺纹指令"
+   ],
+   "fullname": "车螺纹（G32/G92）实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/cnc-lathe-toolsetting",
+   "path": "gongjiang/cnc-lathe-toolsetting/",
+   "name": "数控车床对刀深化实训",
+   "subtitle": "车工方向",
+   "subject": "机械加工",
+   "desc": "试切法对刀、刀补输入、对刀误差→超差联动、多刀顺序分支、首件复核",
+   "points": [
+    "对刀岗位认知与工位总览",
+    "机床坐标与回参考点",
+    "试切法 X 向对刀",
+    "Z 向对刀与刀补输入"
+   ],
+   "fullname": "数控车床对刀深化实训",
+   "chapters": 8,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/cnc-mill",
+   "path": "gongjiang/cnc-mill/",
+   "name": "数控铣床实训",
+   "subtitle": "数控铣工方向",
+   "subject": "机械加工",
+   "desc": "机床组成、面板回零、装夹找正、对刀坐标系、G 代码、轮廓铣削、随堂检测",
+   "points": [
+    "数控铣床组成与安全",
+    "操作面板与回零",
+    "工件装夹与找正",
+    "对刀与坐标系"
+   ],
+   "fullname": "数控铣床实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/cnc-mill-macro",
+   "path": "gongjiang/cnc-mill-macro/",
+   "name": "数控铣床宏程序实训",
+   "subtitle": "数控铣工方向",
+   "subject": "机械加工",
+   "desc": "宏变量、循环步进、正弦曲线槽联动、除零保护分支、首件调试",
+   "points": [
+    "宏程序岗位认知与工位总览",
+    "宏变量与赋值",
+    "循环步进与轨迹密度",
+    "正弦曲线槽幅值联动"
+   ],
+   "fullname": "数控铣床宏程序实训",
+   "chapters": 8,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/cnc-mill-pocket",
+   "path": "gongjiang/cnc-mill-pocket/",
+   "name": "型腔铣削实训",
+   "subtitle": "数控铣工方向",
+   "subject": "机械加工",
+   "desc": "60×40×8 矩形型腔、装夹找正与对刀、G41 半径补偿、分层环切刀路、仿真加工、安全检测",
+   "points": [
+    "数控铣床与型腔加工认知",
+    "操作面板与回零",
+    "装夹找正与对刀",
+    "G41 刀具半径补偿（分支）"
+   ],
+   "fullname": "型腔铣削实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/coal-gasification",
+   "path": "gongjiang/coal-gasification/",
+   "name": "煤制气工艺实训",
+   "subtitle": "煤制气工方向",
+   "subject": "化工",
+   "desc": "气化炉剖视、氧煤比联动、激冷超温分支、净化甲烷化、检测",
+   "points": [
+    "煤制气工艺流程",
+    "气化炉剖视（烧嘴/耐火衬/激冷室）",
+    "氧煤比与炉温联动",
+    "激冷水不足超温分支"
+   ],
+   "fullname": "煤制气工艺实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/coffee-processing",
+   "path": "gongjiang/coffee-processing/",
+   "name": "咖啡加工实训",
+   "subtitle": "咖啡加工工方向",
+   "subject": "汽车维修",
+   "desc": "水洗日晒、脱壳、烘焙曲线一爆二爆、风味雷达、焦苦预警分支",
+   "points": [
+    "咖啡加工岗位与处理线总览",
+    "水洗与日晒（处理法）",
+    "脱壳与生豆存储",
+    "烘焙曲线（一爆/二爆联动）"
+   ],
+   "fullname": "咖啡加工实训",
+   "chapters": 8,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/compressor",
+   "path": "gongjiang/compressor/",
+   "name": "间歇反应釜操作实训",
+   "subtitle": "化工总控工方向",
+   "subject": "机械加工",
+   "desc": "反应釜结构、投料准备、升温反应、冷却出料、联锁保护、异常处置、随堂检测",
+   "points": [
+    "螺杆空压机组结构",
+    "压缩原理与机组流程",
+    "加载与卸载（核心）",
+    "排气压力与用气量调节"
+   ],
+   "fullname": "间歇反应釜操作实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/concrete-pouring",
+   "path": "gongjiang/concrete-pouring/",
+   "name": "混凝土浇筑实训",
+   "subtitle": "建筑方向（混凝土工）",
+   "subject": "建筑",
+   "desc": "总体构造、工序排序、坍落度联动、分层振捣、蜂窝分支、收面养护、随堂检测",
+   "points": [
+    "浇筑工位总体构造",
+    "浇筑工序排序练习（核心）",
+    "坍落度与工作性联动",
+    "分层布料与振捣要点"
+   ],
+   "fullname": "混凝土浇筑实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/copier-assembly",
+   "path": "gongjiang/copier-assembly/",
+   "name": "复印设备制造实训",
+   "subtitle": "静电成像复印机剖视",
+   "subject": "机械加工",
+   "desc": "感光鼓/显影/定影/输纸道剖视、六步成像动画链、定影温度联动、掉粉分支",
+   "points": [
+    "复印设备与静电成像链",
+    "充电与曝光：静电潜像",
+    "显影与墨粉：潜像变可见",
+    "转印与输纸道：像到纸"
+   ],
+   "fullname": "复印设备制造实训（静电成像复印机剖视）",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/cotton-opening",
+   "path": "gongjiang/cotton-opening/",
+   "name": "棉纺开清棉实训",
+   "subtitle": "开清棉工方向",
+   "subject": "机械加工",
+   "desc": "抓棉混棉、豪猪打手开松、尘棒隔距、金属探测分支、成卷均匀度",
+   "points": [
+    "开清棉总览与联合机工艺链",
+    "抓棉机与混棉配比",
+    "豪猪打手开松（打手速度联动）",
+    "尘棒隔距与除杂"
+   ],
+   "fullname": "棉纺开清棉实训（联合机）",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/coupling-alignment",
+   "path": "gongjiang/coupling-alignment/",
+   "name": "联轴器对中实训",
+   "subtitle": "装配钳工方向（离心泵检修）",
+   "subject": "机械加工",
+   "desc": "机组认知、误差源、双表测法、流程排序、垫片调整、复测试运转、随堂检测",
+   "points": [
+    "泵-电机机组与联轴器认知",
+    "两种误差源：平行与角度",
+    "双表测法与转动读数",
+    "对中流程排序练习"
+   ],
+   "fullname": "联轴器对中实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/ctl-process",
+   "path": "gongjiang/ctl-process/",
+   "name": "煤制油工艺实训",
+   "subtitle": "煤制油生产工方向",
+   "subject": "化工",
+   "desc": "费托合成路线、气化净化、选择性联动、积碳失活分支、精制罐区、检测",
+   "points": [
+    "煤制油工艺流程（费托路线）",
+    "气化与净化",
+    "费托反应器与参数联动",
+    "催化剂积碳失活分支"
+   ],
+   "fullname": "煤制油工艺实训（费托合成）",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/decorative-coating",
+   "path": "gongjiang/decorative-coating/",
+   "name": "内墙面艺术涂装实训",
+   "subtitle": "艺术涂装师方向",
+   "subject": "建筑",
+   "desc": "工位组成、基层腻子、底漆面漆、滚涂缺陷、样板对照、工序排序、检测",
+   "points": [
+    "内墙涂装工位组成",
+    "基层处理与腻子批刮",
+    "底漆与面漆（层次剖视）",
+    "滚涂工艺与缺陷联动"
+   ],
+   "fullname": "内墙面艺术涂装实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/distillation",
+   "path": "gongjiang/distillation/",
+   "name": "精馏塔单元操作实训",
+   "subtitle": "化工总控工方向",
+   "subject": "化工",
+   "desc": "精馏原理流程、塔设备结构、温度分布、回流比调节、产品控制、异常工况辨识、随堂检测",
+   "points": [
+    "精馏原理与流程",
+    "塔设备结构",
+    "温度分布与操作线",
+    "回流比调节"
+   ],
+   "fullname": "精馏单元操作实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/drilling",
+   "path": "gongjiang/drilling/",
+   "name": "钻削加工实训",
+   "subtitle": "数控钻铣方向（连接板多孔）",
+   "subject": "机械加工",
+   "desc": "设备认知、面板回零、刀具库、对刀坐标系、孔循环 G81/G84、6 孔仿真、随堂检测",
+   "points": [
+    "钻削设备认知（台钻/摇臂钻/数控钻）",
+    "操作面板与回零",
+    "刀具库：麻花钻 vs 丝锥",
+    "对刀与坐标系"
+   ],
+   "fullname": "钻削加工实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/drone-swarm",
+   "path": "gongjiang/drone-swarm/",
+   "name": "无人机群飞行规划实训",
+   "subtitle": "无人机群飞行规划员方向",
+   "subject": "电工电子",
+   "desc": "城市夜空、编队变换、可行性三因子、禁区侵入返航、检测",
+   "points": [
+    "城市夜空与飞行空域",
+    "建筑群与障碍数据",
+    "禁飞区与空域规则",
+    "编队变换与目标位插值"
+   ],
+   "fullname": "无人机群飞行规划实训（城市夜空）",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/e-bike-assembly",
+   "path": "gongjiang/e-bike-assembly/",
+   "name": "电动自行车整车装配实训",
+   "subtitle": "装配工方向",
+   "subject": "汽车维修",
+   "desc": "工位组成、车架前叉、轮组辐条、传动刹车、电池分支、装配排序、检测",
+   "points": [
+    "整车装配工位组成",
+    "车架与前叉（上下碗）",
+    "轮组与辐条张力（参数联动）",
+    "传动与刹车"
+   ],
+   "fullname": "电动自行车整车装配实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/edm-wire-cut",
+   "path": "gongjiang/edm-wire-cut/",
+   "name": "慢走丝线切割实训",
+   "subtitle": "数控加工方向",
+   "subject": "机械加工",
+   "desc": "机床结构、放电蚀除原理、脉冲参数-Ra 联动、断丝保护分支、加工循环、随堂检测",
+   "points": [
+    "岗位与线切割认知",
+    "机床结构与走丝路径",
+    "放电蚀除原理",
+    "脉冲参数与粗糙度联动"
+   ],
+   "fullname": "慢走丝线切割实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/electric-panel",
+   "path": "gongjiang/electric-panel/",
+   "name": "低压配电与安全用电实训",
+   "subtitle": "电工方向",
+   "subject": "电工电子",
+   "desc": "配电箱结构、低压电器认知、一次接线原理、布线工艺、通电测试与故障排查、安全验电、随堂检测",
+   "points": [
+    "配电箱结构与部件",
+    "低压电器认知",
+    "一次接线原理",
+    "布线工艺实训"
+   ],
+   "fullname": "低压配电实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/elevator-assembly",
+   "path": "gongjiang/elevator-assembly/",
+   "name": "电梯装配调试实训",
+   "subtitle": "电梯装配调试工方向",
+   "subject": "建筑",
+   "desc": "系统组成、曳引系统、轿厢与对重、门系统、安全保护、安装调试、随堂检测",
+   "points": [
+    "电梯系统组成（井道剖视）",
+    "曳引系统：曳引机·曳引轮·钢丝绳",
+    "轿厢与对重：升降·平衡系数",
+    "门系统：层门·门锁·光幕"
+   ],
+   "fullname": "电梯装配调试实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/elevator-maintenance",
+   "path": "gongjiang/elevator-maintenance/",
+   "name": "电梯维保实训",
+   "subtitle": "电梯装配调试工方向（维保情境）",
+   "subject": "建筑",
+   "desc": "维保流程反转、曳引绳判废分支、限速器安全钳试验、排序与联锁、检测",
+   "points": [
+    "电梯维保总览与安全准备",
+    "机房曳引机检查（参数联动）",
+    "曳引绳磨损检测与判废分支",
+    "层门与门锁检查"
+   ],
+   "fullname": "电梯维保实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/engine-cooling",
+   "path": "gongjiang/engine-cooling/",
+   "name": "发动机冷却系统实训",
+   "subtitle": "汽车维修工方向",
+   "subject": "汽车维修",
+   "desc": "冷却回路、节温器开闭、大小循环、开锅处置、冷却液排气、随堂检测",
+   "points": [
+    "冷却系统总体构造",
+    "冷却回路与大小循环",
+    "节温器开度与水温联动",
+    "散热器与风扇"
+   ],
+   "fullname": "发动机冷却系统实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/engine-parts",
+   "path": "gongjiang/engine-parts/",
+   "name": "汽车发动机构造实训",
+   "subtitle": "汽车维修工方向",
+   "subject": "汽车维修",
+   "desc": "总体构造、曲柄连杆机构、配气机构、冷却与润滑、四行程原理、维护检查、随堂检测",
+   "points": [
+    "发动机总体构造",
+    "曲柄连杆机构",
+    "配气机构",
+    "冷却与润滑系统"
+   ],
+   "fullname": "发动机构造实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/ev-battery",
+   "path": "gongjiang/ev-battery/",
+   "name": "新能源动力电池包实训",
+   "subtitle": "汽车维修工方向",
+   "subject": "电工电子",
+   "desc": "总体构造、电芯模组、充放电原理、倍率与温升、BMS 与热管理、热失控与绝缘分支、随堂检测",
+   "points": [
+    "动力电池包总体构造",
+    "电芯模组与单体结构",
+    "充放电原理与锂离子迁移（核心演示）",
+    "充电倍率与温升联动（教学式）"
+   ],
+   "fullname": "新能源动力电池包实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/ev-charger",
+   "path": "gongjiang/ev-charger/",
+   "name": "新能源汽车充电桩实训",
+   "subtitle": "汽车维修方向",
+   "subject": "电工电子",
+   "desc": "桩体结构、充电流程四阶段、充电曲线联动、绝缘检测分支、急停流程排序、随堂检测",
+   "points": [
+    "岗位与充电桩认知",
+    "桩体结构与部件",
+    "充电流程四阶段",
+    "充电曲线与参数联动"
+   ],
+   "fullname": "新能源汽车充电桩实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/ev-pack-assembly",
+   "path": "gongjiang/ev-pack-assembly/",
+   "name": "电池模组与电池包装配实训",
+   "subtitle": "电池制造工方向",
+   "subject": "电工电子",
+   "desc": "装配线、电芯堆叠、清洗涂胶、扭矩三态、包总装、绝缘分支、检测",
+   "points": [
+    "电池装配线组成",
+    "电芯堆叠与模组装配",
+    "涂胶与激光清洗工艺",
+    "拧紧扭矩三态联动"
+   ],
+   "fullname": "动力电池模组与电池包装配实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/ferrite-magnet",
+   "path": "gongjiang/ferrite-magnet/",
+   "name": "铁氧体磁体制造实训",
+   "subtitle": "铁氧体磁体制造工方向",
+   "subject": "机械加工",
+   "desc": "六工位产线、烧结温度 Br 联动、充磁磁通、开裂分支",
+   "points": [
+    "岗位认知与产线总览",
+    "六工位认知",
+    "烧结温度联动（剩磁 Br）",
+    "充磁联动（磁通）"
+   ],
+   "fullname": "铁氧体磁体制造实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/flange-joint",
+   "path": "gongjiang/flange-joint/",
+   "name": "管道法兰连接实训",
+   "subtitle": "工艺管道安装（蒸汽管线）",
+   "subject": "机械加工",
+   "desc": "结构与部件、垫片选型、紧固流程排序、星形顺序与错序、力矩联动、水压试验、随堂检测",
+   "points": [
+    "法兰连接结构与部件",
+    "垫片选型（按工况）",
+    "紧固流程排序练习",
+    "星形顺序与错序演示"
+   ],
+   "fullname": "管道法兰连接实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/formwork",
+   "path": "gongjiang/formwork/",
+   "name": "模板工程实训",
+   "subtitle": "建筑方向（模板工）",
+   "subject": "建筑",
+   "desc": "总体构造、模板体系、支模顺序排序、螺栓间距联动、校正与验收、涨模分支、随堂检测",
+   "points": [
+    "模板工程总体构造",
+    "模板体系组成与受力",
+    "支模顺序排序练习（核心）",
+    "对拉螺栓间距与变形联动"
+   ],
+   "fullname": "模板工程（柱梁支模）实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/gear-machining",
+   "path": "gongjiang/gear-machining/",
+   "name": "滚齿加工实训",
+   "subtitle": "数控铣工方向（直齿圆柱齿轮）",
+   "subject": "机械加工",
+   "desc": "滚齿与展成、面板回零、齿轮参数与齿形、分度切槽循环、展成动画、分度链分支、随堂检测",
+   "points": [
+    "滚齿加工与机床安全",
+    "操作面板与齿坯装夹",
+    "齿轮参数与齿形几何",
+    "程序结构与分度切槽循环"
+   ],
+   "fullname": "滚齿加工实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/genai-testing",
+   "path": "gongjiang/genai-testing/",
+   "name": "生成式 AI 系统测试实训",
+   "subtitle": "生成式人工智能系统测试员方向",
+   "subject": "电工电子",
+   "desc": "测试用例墙、陷阱注入、幻觉率联动、敏感拦截分支、评测报告（数据全部示意）",
+   "points": [
+    "测试岗位认知与控制室总览",
+    "测试用例设计（三类用例）",
+    "陷阱注入执行（强度联动）",
+    "幻觉识别与读数判读"
+   ],
+   "fullname": "生成式 AI 系统测试实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/glass-working",
+   "path": "gongjiang/glass-working/",
+   "name": "玻璃制品热加工实训",
+   "subtitle": "建筑",
+   "subject": "建筑",
+   "desc": "建筑方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "热加工工位组成",
+    "料滴与压制成型",
+    "退火曲线（参数联动）",
+    "应力仪检验"
+   ],
+   "fullname": "玻璃制品热加工实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/gmaw-welding",
+   "path": "gongjiang/gmaw-welding/",
+   "name": "二氧化碳气体保护焊实训",
+   "subtitle": "焊接",
+   "subject": "焊接",
+   "desc": "焊接方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "GMAW 设备组成与安全防护",
+    "CO₂ 气体保护与气路",
+    "起弧操作与干伸长",
+    "熔滴过渡形式（电压×送丝联动）"
+   ],
+   "fullname": "二氧化碳气体保护焊实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/grinding",
+   "path": "gongjiang/grinding/",
+   "name": "磨削加工实训",
+   "subtitle": "机械加工",
+   "subject": "机械加工",
+   "desc": "机械加工方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "外圆磨床组成与安全",
+    "双顶尖装夹与工线速度",
+    "磨削运动与火花（核心动画）",
+    "磨削用量与 Ra 联动（核心）"
+   ],
+   "fullname": "磨削加工实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/heat-exchanger",
+   "path": "gongjiang/heat-exchanger/",
+   "name": "列管式换热器实训",
+   "subtitle": "化工",
+   "subject": "化工",
+   "desc": "化工方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "列管式换热器结构（剖视）",
+    "壳程与管程（折流板作用）",
+    "逆流 vs 并流（切换对比）",
+    "传热参数联动（简化 NTU 法）"
+   ],
+   "fullname": "列管式换热器实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/herbal-tea",
+   "path": "gongjiang/herbal-tea/",
+   "name": "代用茶加工实训",
+   "subtitle": "代用茶加工工方向",
+   "subject": "化工",
+   "desc": "四工位产线、烘焙水分香气联动、拼配包装、霉变预警分支",
+   "points": [
+    "代用茶加工岗位与产线总览",
+    "原料筛选",
+    "烘焙联动（水分与香气）",
+    "拼配与包装"
+   ],
+   "fullname": "代用茶加工实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/housekeeping-mgmt",
+   "path": "gongjiang/housekeeping-mgmt/",
+   "name": "家政服务管理实训",
+   "subtitle": "家政服务经理人方向",
+   "subject": "建筑",
+   "desc": "街区沙盘派单、人均单量/响应时长联动、投诉处置排序",
+   "points": [
+    "岗位认知与调度中心总览",
+    "城市街区沙盘认知",
+    "派单联动（人均单量/响应时长）",
+    "投诉处置排序（分支·双向）"
+   ],
+   "fullname": "家政服务管理实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/hydraulic",
+   "path": "gongjiang/hydraulic/",
+   "name": "液压传动实训",
+   "subtitle": "制造业（液压机/升降平台）",
+   "subject": "机械加工",
+   "desc": "回路构造、泵与油箱、溢流阀钳制、换向阀往复、液压缸推力、综合演练、随堂检测",
+   "points": [
+    "液压传动回路总体构造",
+    "液压泵与油箱",
+    "溢流阀与压力钳制（本页核心）",
+    "换向阀与活塞往复"
+   ],
+   "fullname": "液压传动实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/hydro-turbine",
+   "path": "gongjiang/hydro-turbine/",
+   "name": "水电站机组实训",
+   "subtitle": "清洁能源方向",
+   "subject": "电工电子",
+   "desc": "蜗壳导水机构、转轮发电机剖视、水头流量-出力联动、甩负荷飞逸分支、随堂检测",
+   "points": [
+    "岗位与水电运维认知",
+    "机组结构与剖视",
+    "水能转换原理",
+    "水头流量-出力联动"
+   ],
+   "fullname": "水电站机组实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/ignition-system",
+   "path": "gongjiang/ignition-system/",
+   "name": "涡轮增压系统实训",
+   "subtitle": "汽车维修工方向（柴油机）",
+   "subject": "汽车维修",
+   "desc": "系统组成、涡轮与压气机、中冷器、旁通阀保护、机油浮油膜、转速增压联动、随堂检测",
+   "points": [
+    "点火系统组成",
+    "点火线圈与高压电产生",
+    "火花塞与电极间隙（核心）",
+    "跳火演示与火花强度"
+   ],
+   "fullname": "涡轮增压系统实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/indoor-env",
+   "path": "gongjiang/indoor-env/",
+   "name": "室内环境治理实训",
+   "subtitle": "室内环境治理员方向",
+   "subject": "建筑",
+   "desc": "甲醛检测仪、雾化喷洒、通风窗开合、CADC 浓度联动、超标告警分支（教学口径演示值）",
+   "points": [
+    "治理岗位认知与实训室总览",
+    "甲醛释放源认知（板式+布艺）",
+    "治理剂喷洒（剂量联动）",
+    "通风衰减（时长联动）"
+   ],
+   "fullname": "室内环境治理实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/injection-molding",
+   "path": "gongjiang/injection-molding/",
+   "name": "注塑成型实训",
+   "subtitle": "塑料成型方向",
+   "subject": "机械加工",
+   "desc": "注塑机剖视、注射-保压-冷却-开模循环、缩水/飞边联动、飞边保护分支、随堂检测",
+   "points": [
+    "岗位与注塑成型认知",
+    "注塑机结构与剖视",
+    "注射-保压-冷却-开模循环",
+    "保压/模温与缩水飞边联动"
+   ],
+   "fullname": "注塑成型实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/inspection-mgmt",
+   "path": "gongjiang/inspection-mgmt/",
+   "name": "检验检测管理实训",
+   "subtitle": "检验检测管理工程技术人员方向",
+   "subject": "机械加工",
+   "desc": "样品流转链、周期产能联动、留样管理、超期预警分支、报告签发",
+   "points": [
+    "检测管理岗位与大厅总览",
+    "样品接收与编码",
+    "流转与检测",
+    "审核与留样"
+   ],
+   "fullname": "检验检测管理实训",
+   "chapters": 8,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/jewelry-making",
+   "path": "gongjiang/jewelry-making/",
+   "name": "贵金属首饰制作实训",
+   "subtitle": "贵金属首饰制作工方向",
+   "subject": "机械加工",
+   "desc": "工位组成、熔金分支、浇铸、压片錾刻、抛光检验、工序排序、检测",
+   "points": [
+    "首饰制作工位组成",
+    "配料熔金（过火分支）",
+    "浇铸成型",
+    "压片与錾刻（力度联动）"
+   ],
+   "fullname": "贵金属首饰制作实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/lacquer-ware",
+   "path": "gongjiang/lacquer-ware/",
+   "name": "漆器制作实训",
+   "subtitle": "漆器髹漆工方向",
+   "subject": "机械加工",
+   "desc": "漆胎清理、刮灰髹漆、荫房湿度管控、缺陷分支、工序排序",
+   "points": [
+    "漆器工位总览与制漆工艺链",
+    "漆胎清理与刮灰",
+    "髹漆与漆层厚度联动",
+    "荫房荫干与湿度管控（缺陷双向）"
+   ],
+   "fullname": "漆器制作实训（髹漆工位）",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/lock-making",
+   "path": "gongjiang/lock-making/",
+   "name": "锁具制作实训",
+   "subtitle": "锁具制作工方向",
+   "subject": "机械加工",
+   "desc": "弹子锁解剖、牙花齿形联动、配匙误差分支、装配检验、检测",
+   "points": [
+    "弹子锁结构与制作流程",
+    "锁芯解剖：弹子·弹簧·剪切线",
+    "钥匙牙花与齿形联动",
+    "配钥匙误差与开启失败分支"
+   ],
+   "fullname": "锁具制作实训（弹子锁）",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/machining-center",
+   "path": "gongjiang/machining-center/",
+   "name": "加工中心换刀实训",
+   "subtitle": "机械加工",
+   "subject": "机械加工",
+   "desc": "机械加工方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "加工中心组成与安全",
+    "刀库与机械手结构（核心）",
+    "换刀四步与 T 代码（核心动画）",
+    "换刀干涉分支（双向）"
+   ],
+   "fullname": "加工中心换刀实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/masonry",
+   "path": "gongjiang/masonry/",
+   "name": "砌筑工艺实训",
+   "subtitle": "砌筑工方向",
+   "subject": "建筑",
+   "desc": "工具材料、组砌形式、放线准备、盘角挂线、砌筑实训、质量检查、随堂检测",
+   "points": [
+    "砌筑工具与材料",
+    "组砌形式（一顺一丁/三顺一丁/梅花丁）",
+    "施工准备与放线",
+    "盘角与挂线（分支练习）"
+   ],
+   "fullname": "砌筑工艺实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/masonry-openings",
+   "path": "gongjiang/masonry-openings/",
+   "name": "门窗洞口与拱券砌筑实训",
+   "subtitle": "砌筑工方向",
+   "subject": "建筑",
+   "desc": "洞口排砖、七分头、砖过梁、拱券发璇、皮数杆、清水墙、随堂检测",
+   "points": [
+    "洞口墙与窗间墙总体",
+    "洞口排砖与七分头",
+    "钢筋砖过梁",
+    "拱券发璇原理"
+   ],
+   "fullname": "门窗洞口与拱券砌筑实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/material-testing",
+   "path": "gongjiang/material-testing/",
+   "name": "材料拉伸试验实训",
+   "subtitle": "机械加工",
+   "subject": "机械加工",
+   "desc": "机械加工方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "试验室与万能试验机",
+    "试样与尺寸测量",
+    "装夹与引伸计（偏心分支）",
+    "拉伸试验过程（四阶段曲线）"
+   ],
+   "fullname": "材料拉伸试验实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/motor-reversing",
+   "path": "gongjiang/motor-reversing/",
+   "name": "电机正反转控制实训",
+   "subtitle": "电工方向",
+   "subject": "电工电子",
+   "desc": "控制柜组成、控制回路、换相接线、互锁分支、正反转操作流、热继过载、随堂检测",
+   "points": [
+    "电动机控制柜组成与安全",
+    "控制回路与接触器",
+    "正反转主回路与换相接线",
+    "互锁与按钮联锁（分支）"
+   ],
+   "fullname": "电机正反转控制实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/mto-process",
+   "path": "gongjiang/mto-process/",
+   "name": "煤制烯烃 MTO 工艺实训",
+   "subtitle": "煤制烯烃生产工方向",
+   "subject": "化工",
+   "desc": "五单元流程、气化净化、反应参数、失活分支、急冷火炬、检测",
+   "points": [
+    "MTO 工艺流程（五单元）",
+    "气化与净化",
+    "甲醇合成与 MTO 反应",
+    "催化剂失活分支"
+   ],
+   "fullname": "煤制烯烃 MTO 工艺实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/packed-column",
+   "path": "gongjiang/packed-column/",
+   "name": "填料塔精馏实训",
+   "subtitle": "化工总控工方向",
+   "subject": "化工",
+   "desc": "填料结构、膜式接触、压降与液泛、回流比、开车排序、异常工况、随堂检测",
+   "points": [
+    "填料塔结构与部件",
+    "填料类型与膜式接触",
+    "压降曲线与液泛点",
+    "回流比与最小回流比"
+   ],
+   "fullname": "填料塔精馏实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/perfumery",
+   "path": "gongjiang/perfumery/",
+   "name": "调香实训",
+   "subtitle": "调香师方向",
+   "subject": "化工",
+   "desc": "香原料瓶阵、三调配比、香调金字塔、失衡分支、试香陈化",
+   "points": [
+    "调香工作台总览与调香师职责",
+    "香原料瓶阵与感官辨别",
+    "前中后三调与金字塔联动",
+    "称量与天平（配方化）"
+   ],
+   "fullname": "调香实训（香精调配）",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/plasma-cutting",
+   "path": "gongjiang/plasma-cutting/",
+   "name": "等离子切割实训",
+   "subtitle": "焊接",
+   "subject": "焊接",
+   "desc": "焊接方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "等离子切割机组成与安全防护",
+    "防护检查与起弧穿孔",
+    "等离子弧柱与气流吹渣（核心动画）",
+    "电流×气压×割速→切口质量（核心联动）"
+   ],
+   "fullname": "等离子切割实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/plc-control",
+   "path": "gongjiang/plc-control/",
+   "name": "PLC 控制实训",
+   "subtitle": "电工电子",
+   "subject": "电工电子",
+   "desc": "电工电子方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "PLC 控制系统认知",
+    "送电操作与 PLC 电源",
+    "梯形图基础与 I/O 分配",
+    "启保停回路通电视化（核心）"
+   ],
+   "fullname": "PLC 控制实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/plumbing",
+   "path": "gongjiang/plumbing/",
+   "name": "建筑给排水安装实训",
+   "subtitle": "建筑安装方向",
+   "subject": "建筑",
+   "desc": "给水立管排水横管、存水弯通气管、坡度-流速联动、闭水试验排序、随堂检测",
+   "points": [
+    "岗位与给排水认知",
+    "系统组成与部件",
+    "闭水试验排序（双向）",
+    "坡度-流速联动"
+   ],
+   "fullname": "建筑给排水安装实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/powder-metallurgy",
+   "path": "gongjiang/powder-metallurgy/",
+   "name": "粉末冶金压制烧结实训",
+   "subtitle": "粉末冶金制品制造工方向",
+   "subject": "机械加工",
+   "desc": "工艺流程、混料筛析、压制密度、表观质量、烧结分支、密度检验、检测",
+   "points": [
+    "粉末冶金工艺流程",
+    "混料与粒度检查",
+    "压制成型（密度联动）",
+    "压坯表观质量检查"
+   ],
+   "fullname": "粉末冶金压制烧结实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/power-reliability",
+   "path": "gongjiang/power-reliability/",
+   "name": "电力可靠性管理实训",
+   "subtitle": "电力可靠性管理员方向",
+   "subject": "电工电子",
+   "desc": "电源塔、变电站、馈线转供演练、SAIDI/SAIFI 联动、N-1 校验（教学口径演示值）",
+   "points": [
+    "可靠性岗位认知与电网总览",
+    "网架结构认知（电源-变电-馈线-用户）",
+    "故障隔离-转供演练（双向）",
+    "N-1 校验"
+   ],
+   "fullname": "电力可靠性管理实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/prefab-construction",
+   "path": "gongjiang/prefab-construction/",
+   "name": "装配式建筑施工实训",
+   "subtitle": "建筑工业化方向",
+   "subject": "建筑",
+   "desc": "预制墙板吊装、灌浆套筒斜支撑、吊装顺序排序、漏灌浆分支、随堂检测",
+   "points": [
+    "岗位与装配式认知",
+    "墙板与连接节点",
+    "吊装流程排序（双向）",
+    "灌浆饱满度-锚固力联动"
+   ],
+   "fullname": "装配式建筑施工实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/printing-press",
+   "path": "gongjiang/printing-press/",
+   "name": "印刷设备装配调试实训",
+   "subtitle": "印刷设备装配调试工方向",
+   "subject": "机械加工",
+   "desc": "胶印机组剖视、水墨平衡联动、糊版脏版分支、套印收纸、检测",
+   "points": [
+    "胶印机机组总览",
+    "给纸与输纸系统",
+    "润湿与着墨装置",
+    "三滚筒压印与参数联动"
+   ],
+   "fullname": "印刷设备装配调试实训（胶印机）",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/reactor-batch",
+   "path": "gongjiang/reactor-batch/",
+   "name": "间歇反应釜操作实训",
+   "subtitle": "化工总控工方向",
+   "subject": "化工",
+   "desc": "反应釜结构、投料准备、升温反应、冷却出料、联锁保护、异常处置、随堂检测",
+   "points": [
+    "反应釜结构与部件",
+    "投料准备与开车顺序（排序练习）",
+    "升温与反应控制",
+    "冷却与出料"
+   ],
+   "fullname": "间歇反应釜操作实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/reactor-cstr",
+   "path": "gongjiang/reactor-cstr/",
+   "name": "连续反应釜（CSTR）实训",
+   "subtitle": "化工总控工方向",
+   "subject": "化工",
+   "desc": "CSTR 结构、稳态操作、扰动响应、一阶惯性、切连续开车、安全阀、随堂检测",
+   "points": [
+    "CSTR 结构与部件",
+    "稳态操作与液位控制",
+    "切连续开车排序（三步）",
+    "稳态扰动实验（阶跃响应）"
+   ],
+   "fullname": "连续反应釜（CSTR）实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/rebar",
+   "path": "gongjiang/rebar/",
+   "name": "钢筋加工与绑扎实训",
+   "subtitle": "建筑方向",
+   "subject": "建筑",
+   "desc": "加工设备、绑扎排序、散架分支、间距联动、加密锚固、随堂检测",
+   "points": [
+    "钢筋加工与绑扎区组成",
+    "骨架绑扎排序练习",
+    "箍筋漏绑与骨架散架（分支）",
+    "箍筋间距与抗剪联动"
+   ],
+   "fullname": "钢筋加工与绑扎实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/reducer-assembly",
+   "path": "gongjiang/reducer-assembly/",
+   "name": "减速器装配实训",
+   "subtitle": "装配钳工方向",
+   "subject": "机械加工",
+   "desc": "工具认知、减速器结构、清洗检查、轴承轴系、齿轮啮合、总装排序、随堂检测",
+   "points": [
+    "装配钳工工具认知",
+    "减速器结构（剖视）",
+    "零件清洗与检查",
+    "轴承与轴系装配"
+   ],
+   "fullname": "减速器装配实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/reducer-disassembly",
+   "path": "gongjiang/reducer-disassembly/",
+   "name": "减速器拆解检修实训",
+   "subtitle": "装配钳工方向",
+   "subject": "机械加工",
+   "desc": "拆解准备、拆解顺序排序、清洗与磨损检测、塞尺实测、轴承检修、修后装配、随堂检测",
+   "points": [
+    "拆解检修准备与工具",
+    "拆解顺序排序练习",
+    "零件清洗与磨损检测",
+    "塞尺实测齿侧间隙"
+   ],
+   "fullname": "减速器拆解检修实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/refrigeration",
+   "path": "gongjiang/refrigeration/",
+   "name": "制冷机组实训",
+   "subtitle": "化工",
+   "subject": "化工",
+   "desc": "化工方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "蒸气压缩制冷循环",
+    "四大件结构与冷媒相态",
+    "膨胀阀节流原理",
+    "蒸发温度与 COP（核心联动）"
+   ],
+   "fullname": "制冷机组实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/renovation-butler",
+   "path": "gongjiang/renovation-butler/",
+   "name": "装修管家项目管理实训",
+   "subtitle": "装修管家方向",
+   "subject": "建筑",
+   "desc": "四阶段切换、工序排序双向、工期预算联动、增项变更管理",
+   "points": [
+    "装修管家职责与工段总览",
+    "水电改造阶段",
+    "瓦工阶段",
+    "木工阶段"
+   ],
+   "fullname": "装修管家项目管理实训",
+   "chapters": 8,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/saw-welding",
+   "path": "gongjiang/saw-welding/",
+   "name": "埋弧焊实训",
+   "subtitle": "机械加工",
+   "subject": "机械加工",
+   "desc": "机械加工方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "SAW 设备组成与安全防护",
+    "焊剂与覆盖分支（本页核心）",
+    "自动焊行走与引弧",
+    "熔深联动（电流×焊速）"
+   ],
+   "fullname": "埋弧焊实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/scaffold",
+   "path": "gongjiang/scaffold/",
+   "name": "扣件式钢管脚手架搭设实训",
+   "subtitle": "建筑方向",
+   "subject": "建筑",
+   "desc": "架体组成、搭设顺序排序、连墙件失稳、间距与高宽比、剪刀撑详解、脚手板安全网、随堂检测",
+   "points": [
+    "扣件式钢管脚手架组成",
+    "搭设顺序排序练习",
+    "连墙件与失稳倾覆（分支）",
+    "立杆间距与高宽比联动"
+   ],
+   "fullname": "脚手架搭设实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/sensor-tech",
+   "path": "gongjiang/sensor-tech/",
+   "name": "低压配电与安全用电实训",
+   "subtitle": "电工方向",
+   "subject": "电工电子",
+   "desc": "传感器实训台结构、低压电器认知、一次接线原理、布线工艺、通电测试与故障排查、安全验电、随堂检测",
+   "points": [
+    "传感器认知与实训台",
+    "实训台供电与信号接线",
+    "电感式接近开关与检测距离",
+    "被测物扫描：四通道触发对比（核心）"
+   ],
+   "fullname": "低压配电实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/servo-drive",
+   "path": "gongjiang/servo-drive/",
+   "name": "伺服驱动实训",
+   "subtitle": "电工电子",
+   "subject": "电工电子",
+   "desc": "电工电子方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "伺服驱动系统组成",
+    "驱动器上电与使能",
+    "滚珠丝杠与滑台传动",
+    "脉冲×电子齿轮→速度位移（核心联动）"
+   ],
+   "fullname": "伺服驱动实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/slaughter-processing",
+   "path": "gongjiang/slaughter-processing/",
+   "name": "畜禽屠宰加工实训",
+   "subtitle": "屠宰加工工方向",
+   "subject": "机械加工",
+   "desc": "宰前淋浴、致昏吊挂、挂轨链速、检疫剔除分支、预冷排酸",
+   "points": [
+    "屠宰线总览与工艺链",
+    "宰前管理与淋浴（水温联动）",
+    "致昏与挂轨链速联动",
+    "检疫工位与剔除分支（双向）"
+   ],
+   "fullname": "畜禽屠宰加工实训（工艺线）",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/smart-warehouse",
+   "path": "gongjiang/smart-warehouse/",
+   "name": "智慧仓运维实训",
+   "subtitle": "智慧仓运维员方向",
+   "subject": "机械加工",
+   "desc": "立体货架、堆垛机存取、AGV 波次调度、巷道堵塞改路、检测",
+   "points": [
+    "自动化立体仓与作业主链",
+    "货架阵列与货位编码",
+    "堆垛机结构与存取动作",
+    "入库-存储-拣选出库全流程"
+   ],
+   "fullname": "智慧仓运维实训（自动化立体仓）",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/smaw-welding",
+   "path": "gongjiang/smaw-welding/",
+   "name": "焊条电弧焊实训",
+   "subtitle": "焊工方向",
+   "subject": "焊接",
+   "desc": "焊接设备与防护、焊条与极性、引弧方法、运条三要素、平焊堆敷仿真、缺陷辨识、随堂检测",
+   "points": [
+    "焊接设备与安全防护",
+    "焊条与极性",
+    "引弧方法",
+    "运条三要素"
+   ],
+   "fullname": "焊条电弧焊实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/solar-pv",
+   "path": "gongjiang/solar-pv/",
+   "name": "光伏电站运维实训",
+   "subtitle": "清洁能源方向",
+   "subject": "电工电子",
+   "desc": "组件阵列、逆变器汇流箱气象站、辐照温度-功率联动、热斑效应分支、随堂检测",
+   "points": [
+    "岗位与光伏运维认知",
+    "电站结构与部件",
+    "光伏发电原理",
+    "辐照-温度-功率联动"
+   ],
+   "fullname": "光伏电站运维实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/stamping-die",
+   "path": "gongjiang/stamping-die/",
+   "name": "冲压模具实训",
+   "subtitle": "冷冲压方向",
+   "subject": "机械加工",
+   "desc": "模架剖视、冲裁-回程-送料循环、冲压间隙-毛刺联动、超行程卡模分支、随堂检测",
+   "points": [
+    "岗位与冲压认知",
+    "模架结构与剖视",
+    "冲裁-回程-送料循环",
+    "冲压间隙与毛刺联动"
+   ],
+   "fullname": "冲压模具实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/star-delta",
+   "path": "gongjiang/star-delta/",
+   "name": "星三角降压启动实训",
+   "subtitle": "电工电子",
+   "subject": "电工电子",
+   "desc": "电工电子方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "为什么要降压启动（风机工况）",
+    "送电操作与控制回路",
+    "Y-Δ 主回路与三接触器",
+    "Y 启动 → 延时 → Δ 运行（操作流）"
+   ],
+   "fullname": "星三角降压启动实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/tig-welding",
+   "path": "gongjiang/tig-welding/",
+   "name": "氩弧焊（TIG）实训",
+   "subtitle": "焊工方向",
+   "subject": "焊接",
+   "desc": "薄板对接情境、TIG 焊枪与钨极、氩气保护与流量、高频引弧与填丝、对接焊仿真、参数与缺陷、随堂检测",
+   "points": [
+    "TIG 焊接设备与安全防护",
+    "TIG 焊枪结构与钨极",
+    "氩气保护与流量调节",
+    "引弧与填丝操作"
+   ],
+   "fullname": "氩弧焊（TIG）实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/tower-crane",
+   "path": "gongjiang/tower-crane/",
+   "name": "塔式起重机安全实训",
+   "subtitle": "建筑方向（起重机械）",
+   "subject": "建筑",
+   "desc": "整机组成、班前检查、吊装工序排序、力矩曲线联动、超载分支、十不吊、随堂检测",
+   "points": [
+    "塔吊整机组成",
+    "班前检查与试运转",
+    "吊装作业排序练习（核心）",
+    "幅度-起重量曲线联动（核心）"
+   ],
+   "fullname": "塔式起重机安全实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/turbo-system",
+   "path": "gongjiang/turbo-system/",
+   "name": "涡轮增压系统实训",
+   "subtitle": "汽车维修工方向（柴油机）",
+   "subject": "汽车维修",
+   "desc": "系统组成、涡轮与压气机、中冷器、旁通阀保护、机油浮油膜、转速增压联动、随堂检测",
+   "points": [
+    "涡轮增压系统组成",
+    "涡轮与压气机（同轴双叶轮）",
+    "中冷器：降温增密",
+    "旁通阀与增压压力保护"
+   ],
+   "fullname": "涡轮增压系统实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/vfd",
+   "path": "gongjiang/vfd/",
+   "name": "变频器应用实训",
+   "subtitle": "电工电子",
+   "subject": "电工电子",
+   "desc": "电工电子方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "变频器与变频调速系统",
+    "变频器上电与三级合闸",
+    "频率设定与 U/f 曲线（核心联动）",
+    "软启动与加速时间（核心联动）"
+   ],
+   "fullname": "变频器应用实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/virtual-power-plant",
+   "path": "gongjiang/virtual-power-plant/",
+   "name": "电力聚合运营实训",
+   "subtitle": "电力聚合运营员（L/S）方向",
+   "subject": "电工电子",
+   "desc": "调度大屏、光风储荷资源池、邀约下发、完成率联动、储能补足分支（教学口径演示值）",
+   "points": [
+    "聚合运营岗位认知与调度室总览",
+    "资源池认知（光风储荷）",
+    "聚合网关与通讯链路",
+    "邀约下发执行（双向）"
+   ],
+   "fullname": "电力聚合运营实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/wastewater",
+   "path": "gongjiang/wastewater/",
+   "name": "污水处理单元实训",
+   "subtitle": "化工",
+   "subject": "化工",
+   "desc": "化工方向三维互动实训，含部件识别、参数联动与章节检测。",
+   "points": [
+    "A/O 工艺与池组结构",
+    "池组附件与在线仪表",
+    "开车与曝气操作",
+    "曝气量×回流比→DO 与 COD（核心联动）"
+   ],
+   "fullname": "污水处理单元实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/wheel-alignment",
+   "path": "gongjiang/wheel-alignment/",
+   "name": "汽车制动系统实训",
+   "subtitle": "汽车维修工方向",
+   "subject": "汽车维修",
+   "desc": "总体构造、主缸助力器、盘式制动器、鼓式制动器、管路与 ABS、排气实训、随堂检测",
+   "points": [
+    "四轮定位参数认知",
+    "四轮定位仪与靶标安装",
+    "前束角演示（核心）",
+    "外倾角与轮胎偏磨（着色）"
+   ],
+   "fullname": "汽车制动系统实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/wind-turbine",
+   "path": "gongjiang/wind-turbine/",
+   "name": "风电机组运维实训",
+   "subtitle": "风电场运行维护方向",
+   "subject": "电工电子",
+   "desc": "机组剖视、风速-桨距-功率三段联动、超风速顺桨双向分支、偏航对风损失、运维要点（教学口径数据）",
+   "points": [
+    "岗位与风电运维认知",
+    "机组结构与剖视",
+    "风能捕获与功率曲线",
+    "风速桨距联动"
+   ],
+   "fullname": "风电机组运维实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  },
+  {
+   "slug": "gongjiang/work-injury-prevention",
+   "path": "gongjiang/work-injury-prevention/",
+   "name": "工伤预防实训",
+   "subtitle": "工伤预防咨询师方向",
+   "subject": "建筑",
+   "desc": "隐患排查点选、漏检事故重现、整改闭环排序、事故概率联动",
+   "points": [
+    "岗位认知与车间总览",
+    "隐患源认知（五类埋点）",
+    "点选排查练习",
+    "漏检事故重现（分支·双向）"
+   ],
+   "fullname": "工伤预防实训",
+   "chapters": 7,
+   "implemented": true,
+   "source": "gongjiang"
+  }
+ ]
+}

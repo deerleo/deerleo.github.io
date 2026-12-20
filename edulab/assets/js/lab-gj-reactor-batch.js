@@ -1,0 +1,1465 @@
+/* EduLab · 工匠学院 lab-gj-reactor-batch.js — 间歇反应釜操作三维互动实训（化工总控工方向）
+   自研实现：three.js r170 程序化建模，零外部资产、零外部模型。
+   培训依据：《化工总控工国家职业技能标准》（2019 年版）职业编码 6-11-01-03（人社部颁布）。
+     页面只引用标准名称与编码作培训依据；知识点对应标准职业功能层级：
+     「1.3 设备与动力准备（★确认安全阀等安全附件处于备用状态）/ 1.4 物料准备（原辅料引入）/
+     2.1 开车操作（★按指令完成正常开车）/ 2.2 运行操作（★根据工艺变化调节工艺参数）/
+     2.3 停车操作 / 3.1 故障判断（联锁动作原因）」，不编造条目号；标准正文用词为「反应器」，
+     页面标题按行业通用称呼「间歇反应釜」，详解中注明。术语（投料配比/开车/保温/联锁/安全阀
+     备用状态/倒空置换）与标准原文一致。
+   教学核心：放热反应简化模型（搅拌/夹套水温/加热 → 釜温/釜压/反应速率实时联动，超温安全阀起跳）
+     + 升温前「确认搅拌开启」联锁分支（不开搅拌升温 → 局部过热告警）+ 开车顺序排序练习
+     （检查→投料→升温→保温→冷却→出料，错序拦截并给原因）。
+   教学参数：釜温 T、釜压 P=1+(T-25)/70×0.6（MPa 教学近似）、反应速率 ∝exp((T-70)/12)（搅拌开启才有效）、
+    转化率积分；T≥92℃ 安全阀起跳（公开化工原理教学口径，非真实工艺数据）。
+   确定性截图：?still=1&shot=front|side|left|right|top|near|far|ch1..ch7[&theme=light|dark] */
+
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ============================== 常量区 ============================== */
+
+// 场景比例：1 单位 = 100 mm
+const U = 0.01;
+
+// 开车顺序排序练习（工单模板；正确顺序即数组顺序）
+const SORT_STEPS = [
+  { key: 'check', name: '① 检查确认', reason: '开车前必须确认安全阀等安全附件处于备用状态、设备具备开车条件（标准生产准备要求），未确认就投料是把隐患带进运行' },
+  { key: 'feed', name: '② 投料', reason: '未检查确认就投料，设备缺陷会被反应放大；投料还要按配比控制' },
+  { key: 'heat', name: '③ 升温', reason: '未投料先升温等于干烧，会烧坏设备甚至引发事故' },
+  { key: 'soak', name: '④ 保温反应', reason: '未升温就「保温」，反应速率不够，转化率上不来' },
+  { key: 'cool', name: '⑤ 冷却降温', reason: '反应未保温完全就冷却，转化率收率双低，物料报废' },
+  { key: 'drain', name: '⑥ 出料', reason: '未冷却就出料，高温物料闪蒸烫伤，管线也承受不住' },
+];
+
+const P = { stir: 180, jacket: 25, feed: 8 }; // 搅拌转速 r/min / 夹套水温 ℃ / 进料速率 L/min
+
+/* ============================== DOM 基础 ============================== */
+
+const $ = (id) => document.getElementById(id);
+const els = {
+  shell: $('gjShell'), stage: $('stage'), labels: $('gjLabels'),
+  chapNav: $('chapNav'), chapCount: $('chapCount'), railNoL: $('railNoL'),
+  detailNo: $('detailNo'), detailTitle: $('detailTitle'), railTitleR: $('railTitleR'),
+  lesson: $('lesson'), controls: $('controls'), lcData: $('lcData'),
+  resetBtn: $('resetBtn'), labelBtn: $('labelBtn'), viewBtn: $('viewBtn'),
+  qualBtn: $('qualBtn'), bigBtn: $('bigBtn'), focusBtn: $('focusBtn'),
+};
+
+const params = new URLSearchParams(location.search);
+const STILL = params.get('still') === '1';
+const SHOT = params.get('shot') || 'front';
+if (STILL) document.documentElement.classList.add('still');
+
+/* ============================== 渲染基础 ============================== */
+
+let renderer, scene, camera, controls;
+let keyLight;
+let qualityHi = true;
+let disposed = false;
+
+function initRenderer() {
+  const test = document.createElement('canvas');
+  if (!test.getContext('webgl2')) {
+    const loader = $('gjLoader');
+    if (loader) loader.innerHTML = '<div style="max-width:420px;text-align:center;line-height:1.8">当前浏览器不支持 WebGL2，无法渲染 3D 反应釜。<br>请更换最新版 Chrome / Edge / Safari 后再试。</div>';
+    throw new Error('WebGL2 unavailable');
+  }
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  els.stage.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = makeBackdrop();
+  scene.fog = new THREE.Fog(0x10161d, 42, 95);
+  camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
+  camera.position.set(10, 9, 17);
+
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.maxPolarAngle = 1.52;
+  controls.minDistance = 2.2;
+  controls.maxDistance = 80;
+  controls.target.set(0, 5, 0);
+
+  const hemi = new THREE.HemisphereLight(0xdfe9f2, 0x39424c, 0.85);
+  scene.add(hemi);
+  keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+  keyLight.position.set(13, 24, 16);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.camera.left = -22; keyLight.shadow.camera.right = 22;
+  keyLight.shadow.camera.top = 24; keyLight.shadow.camera.bottom = -22;
+  keyLight.shadow.camera.near = 2; keyLight.shadow.camera.far = 80;
+  keyLight.shadow.bias = -0.0004;
+  scene.add(keyLight);
+  const fill = new THREE.DirectionalLight(0xbcd4ea, 0.5);
+  fill.position.set(-14, 10, -12);
+  scene.add(fill);
+}
+
+function makeBackdrop() {
+  const cv = document.createElement('canvas');
+  cv.width = 2; cv.height = 256;
+  const g = cv.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, '#2b3a47');
+  gr.addColorStop(0.45, '#1a242e');
+  gr.addColorStop(1, '#0d1319');
+  g.fillStyle = gr; g.fillRect(0, 0, 2, 256);
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function buildEnv() {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const env = new THREE.Scene();
+  const cv = document.createElement('canvas');
+  cv.width = 2; cv.height = 128;
+  const g2 = cv.getContext('2d');
+  const gr = g2.createLinearGradient(0, 0, 0, 128);
+  gr.addColorStop(0, '#e8eef4'); gr.addColorStop(0.5, '#9aa6b2'); gr.addColorStop(1, '#3d464e');
+  g2.fillStyle = gr; g2.fillRect(0, 0, 2, 128);
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(50, 16, 12), new THREE.MeshBasicMaterial({ side: THREE.BackSide, map: t }));
+  env.add(dome);
+  const win = new THREE.Mesh(new THREE.PlaneGeometry(26, 11), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  win.position.set(15, 13, 19); win.lookAt(0, 0, 0);
+  env.add(win);
+  scene.environment = pmrem.fromScene(env, 0.04).texture;
+  pmrem.dispose();
+}
+
+/* ============================== 材质工厂 ============================== */
+
+const stdMat = (c, r = 0.7, m = 0.15) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+const CM = {
+  vessel: () => new THREE.MeshPhysicalMaterial({ color: 0x9fb4bd, roughness: 0.36, metalness: 0.35, clearcoat: 0.5, clearcoatRoughness: 0.3, transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide }), // 釜体剖视 ghost
+  vesselEdge: () => stdMat(0x5f7580, 0.5, 0.4),
+  jacket: () => new THREE.MeshPhysicalMaterial({ color: 0x4a7ba8, roughness: 0.3, metalness: 0.2, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide }),
+  steel: () => stdMat(0xb9bfc6, 0.32, 0.85),
+  steelDark: () => stdMat(0x565e66, 0.45, 0.7),
+  flange: () => stdMat(0x889199, 0.4, 0.7),
+  motor: () => new THREE.MeshPhysicalMaterial({ color: 0x37628f, roughness: 0.42, metalness: 0.15, clearcoat: 0.5, clearcoatRoughness: 0.3 }),
+  brass: () => stdMat(0xb08d3e, 0.35, 0.72),
+  valveRed: () => new THREE.MeshPhysicalMaterial({ color: 0xb04a3a, roughness: 0.5, metalness: 0.25, clearcoat: 0.4, clearcoatRoughness: 0.3 }),
+  glass: () => new THREE.MeshPhysicalMaterial({ color: 0x9fc4d8, roughness: 0.08, metalness: 0, transparent: true, opacity: 0.2, transmission: 0.5, depthWrite: false }),
+  liquid: () => new THREE.MeshStandardMaterial({ color: 0x5fa86e, roughness: 0.24, metalness: 0.05, transparent: true, opacity: 0.82 }),
+  pipe: () => stdMat(0x8d949b, 0.4, 0.7),
+  steam: () => new THREE.MeshStandardMaterial({ color: 0xe8f2f8, emissive: 0x6a8a9a, emissiveIntensity: 0.5, transparent: true, opacity: 0.4, roughness: 0.4 }),
+  bubble: () => new THREE.MeshStandardMaterial({ color: 0xd8f2e2, emissive: 0x2a6a48, emissiveIntensity: 0.4, transparent: true, opacity: 0.7, roughness: 0.15 }),
+  plate: () => stdMat(0x2f363d, 0.62, 0.3),
+};
+
+function mesh(geo, mat, opts = {}) {
+  const o = new THREE.Mesh(geo, mat);
+  if (opts.p) o.position.set(...opts.p);
+  if (opts.r) o.rotation.set(...opts.r);
+  if (opts.s) o.scale.set(...(Array.isArray(opts.s) ? opts.s : [opts.s, opts.s, opts.s]));
+  o.castShadow = !!opts.cast;
+  o.receiveShadow = !!opts.recv;
+  if (opts.name) o.name = opts.name;
+  return o;
+}
+const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+const cyl = (rt, rb, h, seg = 32, open = false) => new THREE.CylinderGeometry(rt, rb, h, seg, 1, open);
+
+function mergeGeos(list) {
+  const geos = list.map((g) => (g.index ? g.toNonIndexed() : g));
+  let total = 0;
+  for (const g of geos) total += g.attributes.position.count;
+  const pos = new Float32Array(total * 3), nor = new Float32Array(total * 3), uv = new Float32Array(total * 2);
+  let off = 0;
+  for (const g of geos) {
+    pos.set(g.attributes.position.array, off * 3);
+    nor.set(g.attributes.normal.array, off * 3);
+    if (g.attributes.uv) uv.set(g.attributes.uv.array, off * 2);
+    off += g.attributes.position.count;
+    g.dispose();
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  out.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  return out;
+}
+function bakedMesh(items, mat, name) {
+  const parts = items.map(([g, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0]) => {
+    const m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, ry, rz));
+    m.setPosition(x, y, z);
+    return g.clone().applyMatrix4(m);
+  });
+  const o = new THREE.Mesh(mergeGeos(parts), mat);
+  o.castShadow = true;
+  if (name) o.name = name;
+  return o;
+}
+
+/* 部件注册表（点选识别 + 标签，≥10） */
+const PARTS = [
+  { key: 'vessel', name: '釜体（反应器）', anchor: [3.4, 5.2, 0.6], desc: '带搅拌与传热装置的反应设备（标准正文用词「反应器」）：间歇操作一批一放。剖视沙盘可看到液相与搅拌。' },
+  { key: 'jacket', name: '夹套', anchor: [-3.8, 4.6, 0.4], desc: '釜壁外的传热夹套：通冷热媒给釜内物料加热或移热。夹套水温是控温的主要手段。' },
+  { key: 'agitator', name: '搅拌桨', anchor: [0, 3.6, 0.9], desc: '涡轮式搅拌桨：混匀物料、强化传热。升温前必须确认搅拌开启——否则局部过热（本页第 3 章分支演示）。' },
+  { key: 'shaft', name: '搅拌轴', anchor: [0, 7.4, 0.4], desc: '连接电机与搅拌桨的传动轴，填料密封处要定期检查泄漏。' },
+  { key: 'motor', name: '电机（传动装置）', anchor: [0, 10.6, 0], desc: '驱动搅拌轴旋转；电流读数可间接反映釜内物料黏度变化。' },
+  { key: 'safetyvalve', name: '安全阀', anchor: [1.7, 10.9, 0.5], desc: '超压起跳泄放的安全附件。开车前必须确认安全阀处于备用状态（标准★技能：确认安全阀等安全附件处于备用状态）。' },
+  { key: 'thermowell', name: '温度计（温度计套管）', anchor: [-3.9, 8.3, 1.2], desc: '温度检测套管插至液相，测点位置影响控温品质；温度是间歇反应的核心被控参数。' },
+  { key: 'gauge', name: '压力表', anchor: [0, 11.4, 1.0], desc: '釜顶压力表：超压是反应失控的信号，联锁与安全阀是最后防线。' },
+  { key: 'feedvalve', name: '进料阀（进料口）', anchor: [4.6, 10.2, -0.8], desc: '原辅料引入口：投料按配比控制速率（对应标准「投料配比计算」）。' },
+  { key: 'drainvalve', name: '出料阀', anchor: [2.4, 0.6, 1.4], desc: '釜底出料：必须冷却降温后出料，防止高温物料闪蒸烫伤。' },
+  { key: 'reflux', name: '回流管（冷凝回流）', anchor: [-2.6, 12.2, -0.8], desc: '釜顶气相经冷凝器回流，控制轻组分损失、稳定反应温度。' },
+  { key: 'condenser', name: '冷凝器', anchor: [-5.2, 12.0, -0.6], desc: '列管冷凝器：把回流气相冷凝成液体回釜，属回流系统的换热设备。' },
+];
+const partByKey = {};
+function bindParts(root) {
+  for (const p of PARTS) {
+    p.objs = [];
+    root.traverse((o) => { if (o.name === 'part-' + p.key) p.objs.push(o); });
+    partByKey[p.key] = p;
+  }
+}
+
+/* ============================== 建模 ============================== */
+
+const machine = new THREE.Group();
+let agitatorGroup, safetyPlug, steamMeshes = [], liquidMesh, liquidTop, jacketMesh;
+const bubbles = [];
+let bubbleInst;
+
+function partGroup(parent, key) {
+  const g = new THREE.Group();
+  g.name = 'part-' + key;
+  parent.add(g);
+  return g;
+}
+
+function floorBuild() {
+  const groundDisc = mesh(new THREE.CircleGeometry(40, 64), stdMat(0x2a333c, 0.95, 0.05), { r: [-Math.PI / 2, 0, 0], recv: true });
+  const lines = [];
+  for (let i = -4; i <= 4; i++) {
+    lines.push([box(0.04, 0.01, 18), i * 2.6, 0.02, 0]);
+    lines.push([box(22, 0.01, 0.04), 0, 0.02, i * 2.0]);
+  }
+  groundDisc.userData.grid = bakedMesh(lines, new THREE.MeshBasicMaterial({ color: 0x334049, transparent: true, opacity: 0.32 }));
+  scene.add(groundDisc, groundDisc.userData.grid);
+}
+
+/* 裙座平台 */
+function skirtBuild() {
+  const g = new THREE.Group();
+  g.name = 'part-none';
+  g.add(mesh(box(9.4, 1.1, 9.4), CM.plate(), { p: [0, 0.55, 0], cast: true, recv: true }));
+  g.add(bakedMesh([
+    [box(9.6, 0.12, 9.6), 0, 1.16, 0],
+    [cyl(3.4, 3.4, 0.25, 40), 0, 1.3, 0],
+  ], CM.steelDark()));
+  machine.add(g);
+}
+
+/* 釜体（剖视 ghost：直段+上下碟形封头，LatheGeometry） */
+function vesselBuild() {
+  const g = partGroup(machine, 'vessel');
+  const pts = [];
+  // 主体直段 r3.2 y2..9，上封头收口，下封头收底
+  pts.push(new THREE.Vector2(0.01, 1.6));
+  pts.push(new THREE.Vector2(2.4, 1.7));
+  pts.push(new THREE.Vector2(3.2, 2.6));
+  pts.push(new THREE.Vector2(3.2, 8.6));
+  pts.push(new THREE.Vector2(2.6, 9.5));
+  pts.push(new THREE.Vector2(1.4, 10.0));
+  pts.push(new THREE.Vector2(0.9, 10.1));
+  const geo = new THREE.LatheGeometry(pts, 48);
+  g.add(mesh(geo, CM.vessel()));
+  // 剖口封边（半边轮廓亮线）
+  g.add(bakedMesh([
+    [cyl(3.26, 3.26, 0.14, 48), 0, 2.6, 0],
+    [cyl(3.26, 3.26, 0.14, 48), 0, 8.6, 0],
+    [cyl(1.0, 1.0, 0.12, 32), 0, 10.1, 0],
+  ], CM.vesselEdge()));
+  // 法兰
+  g.add(mesh(cyl(2.9, 2.9, 0.3, 40), CM.flange(), { p: [0, 10.0, 0] }));
+}
+
+/* 夹套（下段外套 + 接管） */
+function jacketBuild() {
+  jacketMesh = partGroup(machine, 'jacket');
+  jacketMesh.add(mesh(cyl(3.75, 3.75, 5.6, 48, true), CM.jacket(), { p: [0, 5.0, 0] }));
+  jacketMesh.add(bakedMesh([
+    [cyl(3.85, 3.85, 0.22, 48), 0, 2.3, 0],
+    [cyl(3.85, 3.85, 0.22, 48), 0, 7.7, 0],
+    [cyl(0.16, 0.16, 1.2, 12), 3.6, 2.1, 0, 0, 0, Math.PI / 2],  // 冷却水进口
+    [cyl(0.16, 0.16, 1.2, 12), -3.6, 7.4, 0, 0, 0, -Math.PI / 2], // 冷却水出口
+  ], CM.steelDark()));
+}
+
+/* 液相（液面随进料/出料变化，色随转化率变化） */
+function liquidBuild() {
+  liquidMesh = mesh(cyl(3.05, 3.05, 1, 48), CM.liquid(), { p: [0, 2.6, 0] });
+  liquidTop = mesh(cyl(3.05, 3.05, 0.1, 48), new THREE.MeshStandardMaterial({ color: 0x7cc290, roughness: 0.18, metalness: 0.05, transparent: true, opacity: 0.9 }), { p: [0, 3.1, 0] });
+  machine.add(liquidMesh, liquidTop);
+}
+
+/* 搅拌（电机+轴+涡轮桨，旋转） */
+function agitatorBuild() {
+  const motor = partGroup(machine, 'motor');
+  motor.add(mesh(cyl(0.9, 0.9, 1.8, 28), CM.motor(), { p: [0, 11.6, 0], cast: true }));
+  motor.add(mesh(box(1.0, 0.5, 1.0), CM.steelDark(), { p: [0, 10.55, 0] }));
+  const shaft = partGroup(machine, 'shaft');
+  shaft.add(mesh(cyl(0.14, 0.14, 8.2, 16), CM.steel(), { p: [0, 6.6, 0], cast: true }));
+  agitatorGroup = partGroup(machine, 'agitator');
+  agitatorGroup.position.set(0, 3.9, 0);
+  agitatorGroup.add(mesh(cyl(0.85, 0.85, 0.12, 36), CM.steel(), { cast: true })); // 涡轮盘
+  const blades = [];
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    blades.push([box(0.7, 0.5, 0.1), Math.cos(a) * 0.85, 0.3, Math.sin(a) * 0.85, 0, -a, 0]);
+  }
+  agitatorGroup.add(bakedMesh(blades, CM.steelDark()));
+  machine.add(shaft, agitatorGroup);
+}
+
+/* 釜顶附件：安全阀 / 压力表 / 进料阀 / 回流管+冷凝器 / 温度计套管 */
+function nozzlesBuild() {
+  // 安全阀
+  const sv = partGroup(machine, 'safetyvalve');
+  sv.add(mesh(cyl(0.28, 0.28, 0.9, 18), CM.steel(), { p: [1.7, 10.6, 0.5] }));
+  sv.add(mesh(cyl(0.42, 0.42, 0.3, 18), CM.steelDark(), { p: [1.7, 11.2, 0.5] }));
+  safetyPlug = mesh(cyl(0.3, 0.34, 0.4, 18), CM.valveRed(), { p: [1.7, 11.55, 0.5] });
+  sv.add(safetyPlug);
+  // 蒸汽团（起跳泄放演示）
+  for (let i = 0; i < 6; i++) {
+    const s = mesh(new THREE.SphereGeometry(0.34, 10, 8), CM.steam(), { p: [0, -50, 0] });
+    s.visible = false;
+    s.userData = { t: 0, on: false, seed: i * 0.6 };
+    scene.add(s);
+    steamMeshes.push(s);
+  }
+  // 压力表
+  const pg = partGroup(machine, 'gauge');
+  pg.add(mesh(cyl(0.55, 0.55, 0.22, 28), CM.steel(), { p: [0, 11.4, 1.0], r: [Math.PI / 2 - 0.35, 0, 0], cast: true }));
+  pg.add(mesh(cyl(0.44, 0.44, 0.06, 28), stdMat(0xf0efe6, 0.4, 0.05), { p: [0, 11.47, 1.22], r: [Math.PI / 2 - 0.35, 0, 0] }));
+  pg.add(mesh(box(0.05, 0.34, 0.03), CM.valveRed(), { p: [0.06, 11.5, 1.29], r: [0, 0, -0.5] }));
+  // 进料阀（顶部侧面入口 + 手轮）
+  const fv = partGroup(machine, 'feedvalve');
+  fv.add(mesh(cyl(0.2, 0.2, 2.6, 14), CM.pipe(), { p: [4.0, 10.6, -0.8], r: [0, 0, Math.PI / 2 - 0.5], cast: true }));
+  fv.add(mesh(cyl(0.34, 0.34, 0.5, 14), CM.valveRed(), { p: [4.9, 10.2, -0.8] }));
+  fv.add(mesh(new THREE.TorusGeometry(0.4, 0.07, 8, 24), CM.brass(), { p: [4.9, 10.65, -0.8], r: [Math.PI / 2, 0, 0] }));
+  // 回流管 + 冷凝器
+  const rf = partGroup(machine, 'reflux');
+  rf.add(mesh(cyl(0.2, 0.2, 2.6, 14), CM.pipe(), { p: [-1.6, 11.6, -0.8], r: [Math.PI / 2, 0, 0.3], cast: true }));
+  rf.add(mesh(cyl(0.2, 0.2, 2.4, 14), CM.pipe(), { p: [-3.4, 12.4, -0.8], r: [0, 0, Math.PI / 2], cast: true }));
+  const cd = partGroup(machine, 'condenser');
+  cd.add(mesh(cyl(0.75, 0.75, 2.2, 22), CM.steel(), { p: [-5.2, 12.0, -0.6], r: [0, 0, Math.PI / 2], cast: true }));
+  cd.add(bakedMesh([
+    [cyl(0.85, 0.85, 0.14, 22), -4.15, 12.0, -0.6, 0, 0, Math.PI / 2],
+    [cyl(0.85, 0.85, 0.14, 22), -6.25, 12.0, -0.6, 0, 0, Math.PI / 2],
+  ], CM.steelDark()));
+  // 温度计套管（侧面斜插）
+  const tw = partGroup(machine, 'thermowell');
+  tw.add(mesh(cyl(0.14, 0.14, 2.4, 14), CM.brass(), { p: [-3.5, 8.6, 1.2], r: [0, 0, 0.5], cast: true }));
+  tw.add(mesh(cyl(0.2, 0.2, 0.3, 14), CM.brass(), { p: [-3.8, 9.7, 1.2], r: [0, 0, 0.5] }));
+}
+
+/* 出料阀（釜底） */
+function drainBuild() {
+  const dv = partGroup(machine, 'drainvalve');
+  dv.add(mesh(cyl(0.26, 0.26, 1.2, 14), CM.pipe(), { p: [2.2, 0.9, 1.2], r: [0.5, 0, 0.4], cast: true }));
+  dv.add(mesh(cyl(0.34, 0.34, 0.5, 14), CM.valveRed(), { p: [2.6, 0.55, 1.5] }));
+  dv.add(mesh(new THREE.TorusGeometry(0.38, 0.07, 8, 24), CM.brass(), { p: [2.6, 1.0, 1.5], r: [Math.PI / 2, 0, 0] }));
+}
+
+/* 液内气泡（反应时上浮） */
+function bubbleBuild() {
+  bubbleInst = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), CM.bubble(), 30);
+  bubbleInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  bubbleInst.frustumCulled = false;
+  scene.add(bubbleInst);
+  for (let i = 0; i < 30; i++) {
+    bubbles.push({ x: (Math.random() - 0.5) * 4.4, z: (Math.random() - 0.5) * 4.4, y: Math.random() * 4 + 2.2, v: 0.5 + Math.random() * 0.7, on: false });
+  }
+}
+
+/* ============================== 工况模拟（放热反应简化模型） ============================== */
+
+const state = {
+  alarm: null,
+  T: 22,               // 釜温 ℃
+  conv: 0,             // 转化率 0..1
+  stirOn: false,
+  heatOn: false,
+  cooling: false,
+  level: 0,            // 液位 0..1（对应料量）
+  valveUp: 0,          // 安全阀起跳程度 0..1
+  fed: 0,
+  drained: false,
+  branch: { stirred: null }, // ch3 分支状态
+  sort: { progress: 0, done: false, lastWrong: null, msg: '按「检查确认→投料→升温→保温→冷却→出料」顺序点选开车步骤' },
+};
+
+function setAlarm(msg) {
+  state.alarm = msg;
+  toast('⚠ ' + msg, 'warn', 4200);
+}
+function clearAlarm() {
+  state.alarm = null;
+}
+
+function calcP() { return 1 + Math.max(0, state.T - 25) / 70 * 0.6; }
+function calcRate() {
+  // 相对速率（搅拌开启才有有效反应；未搅拌速率≈0 且局部过热）
+  if (!state.stirOn) return 0;
+  return Math.exp((state.T - 70) / 12);
+}
+function overTemp() { return state.T >= 92; }
+
+function stepSim(dt) {
+  const cooling = (P.jacket - state.T) * 0.02;
+  let heat = cooling + (state.T - 22) * -0.004; // 向夹套温度与环境的自然趋近
+  if (state.heatOn) heat += 1.35;
+  const rate = calcRate();
+  heat += rate * 0.5; // 反应放热
+  state.T = Math.max(15, Math.min(115, state.T + heat * dt * 6));
+  state.conv = Math.min(1, state.conv + rate * dt * 0.02);
+  // 未搅拌 + 加热 → 局部过热额外升温
+  if (state.heatOn && !state.stirOn) {
+    state.T += dt * 2.2;
+  }
+  // 超温 → 安全阀起跳
+  if (overTemp()) {
+    state.valveUp = Math.min(1, state.valveUp + dt * 2);
+    if (state.valveUp > 0.15 && !state._valveAlarmed) {
+      state._valveAlarmed = true;
+      setAlarm(`釜温 ${state.T.toFixed(0)}℃ 超温联锁：安全阀起跳泄放——立即冷却降温、查找超温原因`);
+    }
+  } else {
+    state.valveUp = Math.max(0, state.valveUp - dt);
+    if (state.valveUp < 0.1) state._valveAlarmed = false;
+  }
+  // 搅拌动画
+  const wTarget = state.stirOn ? P.stir / 60 / 10 : 0;
+  state.stirW = (state.stirW || 0) + (wTarget - (state.stirW || 0)) * Math.min(1, dt * 2);
+  if (agitatorGroup) agitatorGroup.rotation.y += (state.stirW || 0) * dt * 4;
+  // 液位视觉
+  const lv = 1.9 + 5.6 * state.level;
+  liquidMesh.scale.y = Math.max(0.05, state.level * 5.6);
+  liquidMesh.position.y = 1.9 + (state.level * 5.6) / 2;
+  liquidTop.position.y = 1.9 + state.level * 5.6;
+  // 物料色变（转化率 → 绿转琥珀）
+  const c1 = new THREE.Color(0x5fa86e), c2 = new THREE.Color(0xd9a23a);
+  const mixed = c1.clone().lerp(c2, Math.min(1, state.conv));
+  liquidMesh.material.color.copy(mixed);
+  liquidTop.material.color.copy(mixed).offsetHSL(0, 0, 0.08);
+  // 气泡（反应速率驱动）
+  const dummy = new THREE.Object3D();
+  let k = 0;
+  const bubOn = rate > 0.4;
+  for (const b of bubbles) {
+    if (bubOn && state.level > 0.1) {
+      b.y += b.v * dt * (1 + rate * 0.3);
+      if (b.y > 1.9 + state.level * 5.6) { b.y = 2.2; b.x = (Math.random() - 0.5) * 4.4; b.z = (Math.random() - 0.5) * 4.4; }
+      dummy.position.set(b.x, b.y, b.z);
+      dummy.scale.setScalar(Math.min(1.6, 0.6 + rate * 0.2));
+    } else {
+      dummy.position.set(0, -50, 0);
+      dummy.scale.setScalar(0.001);
+    }
+    dummy.updateMatrix();
+    bubbleInst.setMatrixAt(k++, dummy.matrix);
+  }
+  bubbleInst.instanceMatrix.needsUpdate = true;
+  // 夹套水粒子
+  stepJacket(dt);
+  // 安全阀蒸汽
+  for (const s of steamMeshes) {
+    const u = s.userData;
+    if (state.valveUp > 0.3) {
+      if (!u.on) { u.on = true; u.t = u.seed % 1; }
+      u.t += dt * 0.5;
+      const kk = u.t % 1;
+      s.visible = true;
+      s.position.set(1.7 + Math.sin(kk * 9 + u.seed * 7) * 0.4 * kk, 11.8 + kk * 2.2, 0.5 + Math.cos(kk * 7 + u.seed * 5) * 0.4 * kk);
+      s.scale.setScalar(0.5 + kk * 1.6);
+      (s.material).opacity = 0.5 * (1 - kk);
+    } else if (u.on) {
+      u.on = false;
+      s.visible = false;
+    }
+  }
+}
+/* 夹套冷却水粒子（冷却开启时流动） */
+let jacketInst = null;
+const jacketDots = [];
+function jacketInstBuild() {
+  jacketInst = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), CM.bubble(), 24);
+  jacketInst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  jacketInst.frustumCulled = false;
+  scene.add(jacketInst);
+  for (let i = 0; i < 24; i++) {
+    jacketDots.push({ a: Math.random() * Math.PI * 2, y: 2.4 + Math.random() * 5.2, v: 0.6 + Math.random() * 0.5 });
+  }
+}
+function stepJacket(dt) {
+  if (!jacketInst) return;
+  const dummy = new THREE.Object3D();
+  const on = state.cooling || state.jacket < 20;
+  let k = 0;
+  for (const d of jacketDots) {
+    if (on) {
+      d.y += d.v * dt * 2;
+      if (d.y > 7.7) d.y = 2.5;
+      dummy.position.set(Math.cos(d.a) * 3.58, d.y, Math.sin(d.a) * 3.58);
+      dummy.scale.setScalar(1);
+    } else {
+      dummy.position.set(0, -50, 0);
+      dummy.scale.setScalar(0.001);
+    }
+    dummy.updateMatrix();
+    jacketInst.setMatrixAt(k++, dummy.matrix);
+  }
+  jacketInst.instanceMatrix.needsUpdate = true;
+}
+
+/* 操作动作 */
+function toggleStir() {
+  state.stirOn = !state.stirOn;
+  if (state.stirOn) {
+    if (state.branch.stirred === false) state.branch.stirred = true;
+    toast(`搅拌开启：${P.stir} r/min`, 'ok');
+  } else {
+    toast('搅拌停止', 'ok');
+  }
+}
+function toggleHeat() {
+  state.heatOn = !state.heatOn;
+  if (state.heatOn && !state.stirOn) {
+    state.branch.stirred = false;
+    setAlarm('联锁提示：升温前未确认搅拌开启——釜内将局部过热（第 3 章分支演示）');
+  } else if (state.heatOn) {
+    clearAlarm();
+    toast('加热开启：釜温开始爬升', 'ok');
+  } else {
+    toast('加热关闭', 'ok');
+  }
+}
+function toggleCooling() {
+  state.cooling = !state.cooling;
+  if (state.cooling) {
+    P.jacket = Math.min(P.jacket, 12);
+    toast(`夹套冷却开启：水温 ${P.jacket}℃`, 'ok');
+  } else {
+    toast('夹套冷却关闭', 'ok');
+  }
+}
+function feedIn() {
+  if (state.level >= 0.62) { toast('液位已到规定料位（62%），停止投料', 'warn'); return; }
+  state.level = Math.min(0.62, state.level + 0.012 * Math.max(1, P.feed / 8));
+  state.fed += 1;
+  toast(`投料中：进料 ${P.feed} L/min，液位 ${(state.level * 100).toFixed(0)}%`, 'ok', 1600);
+}
+function drainOut() {
+  if (state.T > 45) { setAlarm(`釜温 ${state.T.toFixed(0)}℃ 未冷却到 45℃ 以下，禁止出料（闪蒸烫伤风险）`); return; }
+  state.level = 0;
+  state.drained = true;
+  toast('出料完成：物料已倒空，管线倒空置换', 'ok');
+}
+
+/* ch3 分支：不开搅拌升温 vs 先开搅拌再升温 */
+function branchAction(key) {
+  if (key === 'heat-no-stir') {
+    state.stirOn = false;
+    state.heatOn = true;
+    state.branch.stirred = false;
+    setAlarm('局部过热：未开搅拌直接升温，釜壁附近物料超温——搅拌必须先开（联锁）');
+  } else if (key === 'heat-safe') {
+    state.stirOn = true;
+    state.heatOn = true;
+    state.branch.stirred = true;
+    clearAlarm();
+    toast('✓ 规范操作：先确认搅拌开启，再升温', 'ok', 3200);
+  } else if (key === 'stop-heat') {
+    state.heatOn = false;
+    state.cooling = true;
+    P.jacket = 8;
+    state.T = Math.min(state.T, 75); // 应急处置引导降温（演示口径：停加热+全量冷却+应急干预）
+    toast('异常处置：停止加热 + 夹套全量冷却（水温 8℃），釜温回落', 'ok');
+  }
+}
+
+/* ============================== 排序练习 ============================== */
+
+function sortPick(key) {
+  const s = state.sort;
+  const next = SORT_STEPS[s.progress];
+  if (!next) return;
+  if (key === next.key) {
+    s.progress += 1;
+    s.lastWrong = null;
+    s.msg = `✓ ${next.name} 完成（${s.progress}/${SORT_STEPS.length}）`;
+    if (key === 'feed') feedIn();
+    if (key === 'heat') { state.heatOn = true; state.stirOn = true; }
+    if (key === 'soak') { state.heatOn = true; state.stirOn = true; }
+    if (key === 'cool') { state.heatOn = false; state.cooling = true; }
+    if (key === 'drain') { state.cooling = true; state.T = Math.min(state.T, 38); drainOut(); }
+    if (key === 'check') toast('安全阀/仪表备用状态确认完成', 'ok');
+    if (s.progress >= SORT_STEPS.length) {
+      s.done = true;
+      s.msg = '✓ 开车到出料全流程顺序正确';
+      toast('开车全流程正确：检查 → 投料 → 升温 → 保温 → 冷却 → 出料', 'ok', 4200);
+    } else {
+      toast(`${next.name} 完成`, 'ok', 2200);
+    }
+  } else {
+    s.lastWrong = key;
+    const w = SORT_STEPS.find((x) => x.key === key);
+    s.msg = `✗ 顺序错误：${w ? w.name : key} 不能放在第 ${s.progress + 1} 步——${w ? w.reason : ''}。当前应做：${next.name}`;
+    toast('✗ ' + s.msg, 'warn', 4200);
+  }
+  refreshSortUI();
+}
+function sortReset() {
+  state.sort = { progress: 0, done: false, lastWrong: null, msg: '按「检查确认→投料→升温→保温→冷却→出料」顺序点选开车步骤' };
+  refreshSortUI();
+}
+function refreshSortUI() {
+  const boxEl = $('gjSort');
+  if (!boxEl) return;
+  const s = state.sort;
+  boxEl.querySelectorAll('.sort-step').forEach((b) => {
+    const idx = SORT_STEPS.findIndex((x) => x.key === b.dataset.key);
+    b.classList.toggle('done', idx < s.progress);
+  });
+  const msgEl = boxEl.querySelector('.sort-msg');
+  if (msgEl) {
+    msgEl.textContent = s.msg;
+    msgEl.className = 'sort-msg' + (s.lastWrong ? ' bad' : (s.progress > 0 ? ' good' : ''));
+  }
+  const cnt = boxEl.querySelector('.sort-head b');
+  if (cnt) cnt.textContent = `${s.progress}/${SORT_STEPS.length}`;
+}
+function shuffledDisplay() {
+  let seed = 20261121;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const arr = SORT_STEPS.map((s) => s.key);
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  if (arr[0] === SORT_STEPS[0].key) [arr[0], arr[1]] = [arr[1], arr[0]];
+  return arr;
+}
+function buildSortBox() {
+  const wrap = el('div', 'gj-sort');
+  wrap.id = 'gjSort';
+  wrap.appendChild(el('div', 'sort-head', `开车顺序排序练习 <b>${state.sort.progress}/${SORT_STEPS.length}</b>`));
+  const steps = el('div', 'sort-steps');
+  for (const key of shuffledDisplay()) {
+    const st = SORT_STEPS.find((x) => x.key === key);
+    const b = el('button', 'sort-step', st.name);
+    b.type = 'button';
+    b.dataset.key = key;
+    b.addEventListener('click', () => {
+      const s = state.sort;
+      const isNext = SORT_STEPS[s.progress] && SORT_STEPS[s.progress].key === key;
+      sortPick(key);
+      if (!isNext) {
+        b.classList.add('shake');
+        setTimeout(() => b.classList.remove('shake'), 500);
+      }
+    });
+    steps.appendChild(b);
+  }
+  wrap.appendChild(steps);
+  wrap.appendChild(el('div', 'sort-msg' + (state.sort.lastWrong ? ' bad' : ''), state.sort.msg));
+  return wrap;
+}
+
+/* ============================== 相机与章节机位 ============================== */
+
+const camTween = { on: false, t: 0, dur: 1.1, p0: null, p1: null, g0: null, g1: null };
+function flyTo(pos, tgt, dur = 1.1) {
+  camTween.on = true; camTween.t = 0; camTween.dur = STILL ? 0.001 : dur;
+  camTween.p0 = camera.position.clone(); camTween.p1 = new THREE.Vector3(...pos);
+  camTween.g0 = controls.target.clone(); camTween.g1 = new THREE.Vector3(...tgt);
+}
+function stepCamTween(dt) {
+  if (!camTween.on) return;
+  camTween.t += dt;
+  const k = THREE.MathUtils.clamp(camTween.t / camTween.dur, 0, 1);
+  const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  camera.position.lerpVectors(camTween.p0, camTween.p1, e);
+  controls.target.lerpVectors(camTween.g0, camTween.g1, e);
+  if (k >= 1) camTween.on = false;
+}
+
+const VIEW_CAMS = {
+  front: { pos: [9, 9, 17], tgt: [0, 5, 0] },
+  side: { pos: [17, 8, 8], tgt: [0, 5.4, 0] },
+  left: { pos: [-18, 9, 6], tgt: [-3, 5.4, 0] },
+  right: { pos: [18, 9, 6], tgt: [3, 5.4, 0] },
+  top: { pos: [0, 26, 0.02], tgt: [0, 5, 0] },
+  near: { pos: [4.4, 6.4, 8.0], tgt: [0, 5.2, 0] },
+  far: { pos: [8, 14, 34], tgt: [0, 5.5, 0] },
+  'head-near': { pos: [3.4, 12.4, 6.4], tgt: [0.6, 11.0, 0.3] },
+  'agitator-near': { pos: [2.6, 4.6, 5.0], tgt: [0, 3.9, 0] },
+  'valve-near': { pos: [6.4, 2.4, 5.6], tgt: [2.5, 0.9, 1.3] },
+};
+
+/* ============================== UI 工厂 ============================== */
+
+function el(tag, cls, html) {
+  const o = document.createElement(tag);
+  if (cls) o.className = cls;
+  if (html != null) o.innerHTML = html;
+  return o;
+}
+function mkHint(text, warn) {
+  return el('div', 'gj-hint' + (warn ? ' warn' : ''), `<i>提示</i><span>${text}</span>`);
+}
+function mkSlider({ label, min, max, step, value, unit = '', onInput }) {
+  const wrap = el('div', 'ctl');
+  const lab = el('label', '', label);
+  const inp = document.createElement('input');
+  inp.type = 'range'; inp.min = min; inp.max = max; inp.step = step; inp.value = value;
+  const val = el('span', 'ctl-val', value + unit);
+  const apply = () => {
+    const v = parseFloat(inp.value);
+    val.textContent = v + unit;
+    onInput && onInput(v);
+  };
+  inp.addEventListener('input', apply);
+  wrap.append(lab, inp, val);
+  wrap.setValue = (v) => { inp.value = v; apply(); };
+  return wrap;
+}
+function mkBtn(label, onClick, primary) {
+  const b = el('button', 'ctl-btn' + (primary ? ' active' : ''), label);
+  b.type = 'button';
+  b.addEventListener('click', onClick);
+  return b;
+}
+function mkWideBtn(label, onClick, primary) {
+  const b = mkBtn(label, onClick, primary);
+  b.classList.add('wide');
+  return b;
+}
+function hudCard(rows) {
+  const c = el('div', 'hud-card');
+  const refs = {};
+  for (const [label, key, init] of rows) {
+    const r = el('div', 'hud-row', `<span>${label}</span><b></b>`);
+    refs[key] = r.querySelector('b');
+    if (init != null) refs[key].textContent = init;
+    c.appendChild(r);
+  }
+  const out = { el: c, set(k, v) { if (refs[k]) refs[k].innerHTML = v; } };
+  Object.assign(out, refs);
+  return out;
+}
+
+let toastTimer = null;
+function toast(msg, kind = '', dur = 2600) {
+  if (STILL) return;
+  let t = document.querySelector('.gj-toast');
+  if (!t) { t = el('div', 'gj-toast'); els.stage.appendChild(t); }
+  t.textContent = msg;
+  t.className = 'gj-toast show' + (kind ? ' ' + kind : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), dur);
+}
+
+let hudApi = null;
+let hudTimer = 0;
+function setHud(chapter) {
+  els.lcData.innerHTML = '';
+  hudApi = chapter ? chapter.hud(els.lcData) : null;
+}
+function hudRefresh() {
+  const ch = CHAPTERS[currentCh];
+  if (hudApi && ch && ch.hudUpdate) ch.hudUpdate(hudApi);
+}
+
+/* ============================== 章节系统 ============================== */
+
+const CHAPTERS = [];
+let currentCh = 0;
+
+function buildChapNav() {
+  CHAPTERS.forEach((ch, i) => {
+    const b = el('button', 'chap-btn' + (i === 0 ? ' on' : ''), `<span class="chap-n">${String(i + 1).padStart(2, '0')}</span><span class="chap-t">${ch.title}</span>`);
+    b.type = 'button';
+    b.addEventListener('click', () => gotoChapter(i));
+    els.chapNav.appendChild(b);
+  });
+}
+function gotoChapter(i, instant) {
+  i = THREE.MathUtils.clamp(i, 0, CHAPTERS.length - 1);
+  const prev = CHAPTERS[currentCh];
+  if (prev && prev.leave && currentCh !== i) prev.leave();
+  currentCh = i;
+  const ch = CHAPTERS[i];
+  [...els.chapNav.children].forEach((b, j) => b.classList.toggle('on', j === i));
+  els.chapCount.textContent = `${String(i + 1).padStart(2, '0')}/0${CHAPTERS.length}`;
+  els.railNoL.textContent = String(i + 1).padStart(2, '0');
+  els.detailNo.textContent = String(i + 1).padStart(2, '0');
+  els.detailTitle.textContent = ch.title;
+  els.railTitleR.textContent = ch.title;
+  setPicked(null);
+  els.lesson.innerHTML = ch.lesson;
+  els.controls.innerHTML = '';
+  ch.mount(els.controls);
+  setHud(ch);
+  if (ch.enter) ch.enter();
+  const cam = ch.cam;
+  flyTo(cam.pos, cam.tgt, instant ? 0.001 : 1.1);
+  if (STILL) window.__gjStillReady = true;
+}
+
+/* ============================== 拾取与标注 ============================== */
+
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+let pickedKey = null;
+let downXY = null;
+
+function initPicking() {
+  const cv = renderer.domElement;
+  cv.classList.add('grab');
+  cv.addEventListener('pointerdown', (e) => { downXY = [e.clientX, e.clientY]; });
+  cv.addEventListener('pointerup', (e) => {
+    if (!downXY) return;
+    if (Math.hypot(e.clientX - downXY[0], e.clientY - downXY[1]) > 6) { downXY = null; return; }
+    downXY = null;
+    const r = cv.getBoundingClientRect();
+    pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(machine.children, true);
+    const hit = hits.find((h) => h.object.visible);
+    if (!hit) { setPicked(null); return; }
+    let o = hit.object, key = null;
+    while (o && !key) {
+      const m = o.name && o.name.match(/^part-(\w+)$/);
+      if (m && m[1] !== 'none') key = m[1];
+      o = o.parent;
+    }
+    setPicked(key);
+  });
+}
+function setPicked(key) {
+  if (pickedKey && partByKey[pickedKey]) {
+    for (const o of partByKey[pickedKey].objs) {
+      o.traverse((c) => { if (c.material && c.material.emissive && !c.material.userData.keepEmissive) c.material.emissive.setHex(0); });
+    }
+  }
+  pickedKey = key;
+  const card = $('gjPartCard');
+  if (key && partByKey[key]) {
+    const p = partByKey[key];
+    for (const o of p.objs) {
+      o.traverse((c) => { if (c.material && c.material.emissive && !c.material.userData.keepEmissive) c.material.emissive.setHex(0x8a4a20); });
+    }
+    if (card) card.innerHTML = `<b>${p.name}</b>${p.desc}`;
+  } else if (card) {
+    card.innerHTML = '';
+  }
+}
+
+const labelEls = new Map();
+let labelsOn = true;
+function initLabels() {
+  for (const p of PARTS) {
+    const d = el('div', 'gj-label', `<span class="lb-dot"></span>${p.name}`);
+    els.labels.appendChild(d);
+    d._anchor = new THREE.Vector3(...p.anchor);
+    labelEls.set(p.key, d);
+  }
+  if (window.innerWidth <= 860) {
+    labelsOn = false;
+    els.labelBtn.classList.remove('on');
+    els.labelBtn.setAttribute('aria-pressed', 'false');
+  }
+}
+function stepLabels() {
+  const show = labelsOn && !STILL;
+  const v = new THREE.Vector3();
+  for (const [key, d] of labelEls) {
+    v.copy(d._anchor);
+    v.project(camera);
+    const behind = v.z > 1 || v.z < -1;
+    const vis = show && !behind;
+    d.style.display = vis ? 'block' : 'none';
+    if (vis) {
+      d.style.left = `${(v.x * 0.5 + 0.5) * els.stage.clientWidth}px`;
+      d.style.top = `${(-v.y * 0.5 + 0.5) * els.stage.clientHeight}px`;
+      d.classList.toggle('picked', pickedKey === key);
+    }
+  }
+}
+
+/* ============================== 随堂检测（6 题） ============================== */
+
+const QUESTIONS = [
+  { q: '开车前对安全附件必须完成的动作是？', opts: ['拆下来校验', '确认安全阀等安全附件处于备用状态', '涂油保养', '贴上标签即可'], correct: 1, why: '标准★技能明确：开车前能确认安全阀、爆破膜等安全附件处于备用状态——这是反应器的最后防线，本页第 2 章排序练习的第一步。' },
+  { q: '间歇反应釜投料时，关键控制的是什么？', opts: ['投料顺序和配比、控制投料速率', '越快越好', '只投一种原料', '凭经验估计'], correct: 0, why: '投料要按配比计算并控制速率（标准「能计算投料配比」）：配比错误或速率过快都可能引发反应失控。' },
+  { q: '升温前为什么要先确认搅拌开启？', opts: ['省电', '防止釜内物料局部过热超温', '让温度计读数好看', '没有要求'], correct: 1, why: '搅拌让物料混匀、传热均匀；不开搅拌升温，釜壁附近局部过热可能引发失控——本页第 3 章分支演示两条路径的差异。' },
+  { q: '釜温快速上升接近超温联锁值，第一处置动作是？', opts: ['立即出料', '停止加热、夹套全量冷却降温', '打开人孔散热', '加大投料吸热'], correct: 1, why: '超温趋势的第一处置是切断热源+强化移热：停止加热、夹套全量冷却（本页第 6 章异常处置按钮）。' },
+  { q: '釜压升高的主要原因是？', opts: ['釜温上升使物料汽化、反应产气', '搅拌太慢', '液位太低', '出料阀太紧'], correct: 0, why: '釜压随温度与产气上升——压力是温度的影子。本页压力表读数与釜温实时联动（P=1+(T-25)/70×0.6 教学近似）。' },
+  { q: '出料前必须满足的条件是？', opts: ['釜温降到安全温度以下，防止闪蒸烫伤', '搅拌开到最大', '液位越高越好', '压力越高越好出'], correct: 0, why: '高温物料出料会闪蒸烫伤并冲击管线：先冷却降温再出料（本页出料阀在 T>45℃ 时拒绝动作）。' },
+];
+
+const quiz = { open: false, idx: 0, score: 0, answered: false, best: 0 };
+function quizOpen() {
+  if (quiz.open) return;
+  quiz.open = true; quiz.idx = 0; quiz.score = 0; quiz.answered = false;
+  const panel = el('div', 'quiz-panel');
+  panel.id = 'gjQuiz';
+  const card = el('div', 'quiz-card');
+  panel.appendChild(card);
+  els.stage.appendChild(panel);
+  quizRender();
+}
+function quizRender() {
+  const card = document.querySelector('#gjQuiz .quiz-card');
+  const q = QUESTIONS[quiz.idx];
+  card.innerHTML = `<div class="q-progress">第 ${quiz.idx + 1} / ${QUESTIONS.length} 题 · 答对 ${quiz.score} 题</div><h3>${q.q}</h3>`;
+  const opts = el('div', 'q-opts');
+  q.opts.forEach((o, i) => {
+    const b = el('button', 'quiz-opt', o);
+    b.type = 'button';
+    b.addEventListener('click', () => quizAnswer(i, b));
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+  const foot = el('div', 'q-foot');
+  foot.innerHTML = `<span class="q-score">当前 ${quiz.score}/${quiz.idx}</span>`;
+  const ex = el('div', 'q-explain');
+  card.appendChild(ex);
+  const next = mkBtn(quiz.idx === QUESTIONS.length - 1 ? '查看成绩' : '下一题', quizNext);
+  foot.appendChild(next);
+  card.appendChild(foot);
+}
+function quizAnswer(i, btn) {
+  if (quiz.answered) return;
+  quiz.answered = true;
+  const q = QUESTIONS[quiz.idx];
+  const card = document.querySelector('#gjQuiz .quiz-card');
+  [...card.querySelectorAll('.quiz-opt')].forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.correct) b.classList.add('correct');
+    else if (j === i) b.classList.add('wrong');
+  });
+  if (i === q.correct) quiz.score += 1;
+  const ex = card.querySelector('.q-explain');
+  ex.innerHTML = `${i === q.correct ? '✓ 答对了' : '✗ 再想想'}——${q.why}`;
+  ex.classList.add('show');
+  card.querySelector('.q-score').textContent = `当前 ${quiz.score}/${quiz.idx + 1}`;
+}
+function quizNext() {
+  const card = document.querySelector('#gjQuiz .quiz-card');
+  if (!quiz.answered) return;
+  if (quiz.idx < QUESTIONS.length - 1) {
+    quiz.idx += 1; quiz.answered = false;
+    quizRender();
+    return;
+  }
+  const pct = Math.round((quiz.score / QUESTIONS.length) * 100);
+  quiz.best = Math.max(quiz.best, quiz.score);
+  quiz.open = false;
+  card.innerHTML = `<div class="q-result"><div class="q-progress">随堂检测完成</div><div class="big">${pct} 分</div><p>答对 ${quiz.score} / ${QUESTIONS.length} 题</p><p style="color:var(--text-faint);font-size:13px">${pct >= 80 ? '开车/联锁/异常处置三关都过了，可以在仿真系统上练整车操作。' : '回看第 2/3/5/6 章，重点复习开车顺序与联锁保护。'}</p></div>`;
+  const again = mkBtn('再来一次', () => { closeQuiz(); quizOpen(); });
+  card.appendChild(again);
+}
+function closeQuiz() {
+  quiz.open = false;
+  const p = $('gjQuiz');
+  if (p) p.remove();
+}
+
+/* ============================== 重置 ============================== */
+
+function resetAll() {
+  clearAlarm();
+  Object.assign(P, { stir: 180, jacket: 25, feed: 8 });
+  Object.assign(state, { T: 22, conv: 0, stirOn: false, heatOn: false, cooling: false, level: 0, valveUp: 0, fed: 0, drained: false, stirW: 0 });
+  state.branch = { stirred: null };
+  state._valveAlarmed = false;
+  sortReset();
+  closeQuiz();
+  toast('已重置：反应工况/开车练习复位', 'ok');
+}
+
+/* ============================== 章节（7 章） ============================== */
+
+CHAPTERS.push({
+  title: '反应釜结构与部件',
+  cam: { pos: [9, 9, 17], tgt: [0, 5, 0] },
+  lesson: `<p>间歇反应釜（标准正文用词「反应器」）由<b>釜体、夹套、搅拌装置（电机+轴+桨）、安全阀、温度/压力仪表、进料/出料口、回流冷凝系统</b>组成。</p>
+<p>釜体做了<span class="hl">剖视半透明处理</span>——能看到液相、搅拌桨与气泡；点击任意部件看名称与功能。</p>
+<p class="hl">对应标准职业功能：生产准备（设备与动力准备）/ 生产操作 / 故障判断与处理。</p>`,
+  mount(c) {
+    c.appendChild(mkHint('转动视角观察反应釜，点击部件看名称与功能'));
+    c.appendChild(mkBtn('↺ 复位视角', () => { const cam = CHAPTERS[currentCh].cam; flyTo(cam.pos, cam.tgt); }));
+  },
+  hud(box) {
+    const c = hudCard([
+      ['设备类型', 'tp', '间歇反应釜（反应器）'],
+      ['传热方式', 'ht', '夹套冷/热媒'],
+      ['搅拌形式', 'ag', '涡轮式'],
+      ['安全附件', 'sv', '安全阀＋爆破膜'],
+    ]);
+    box.appendChild(c.el);
+    return c;
+  },
+  hudUpdate() {},
+});
+
+CHAPTERS.push({
+  title: '投料准备与开车顺序（排序练习）',
+  cam: { pos: [10, 10.5, 15], tgt: [0, 6.5, 0] },
+  lesson: `<p>开车六步（对应标准「生产准备★安全附件确认 / 物料准备·投料 / 开车操作★」）：</p>
+<ul><li><b>检查确认</b>：安全阀等安全附件备用状态、设备具备开车条件</li>
+<li><b>投料</b>：按配比引入原辅料，控制液位 62%</li>
+<li><b>升温 → 保温反应 → 冷却 → 出料</b></li></ul>
+<p><span class="hl">排序练习</span>：步骤已打乱，按正确顺序点选，错序即时拦截并给原因。</p>`,
+  mount(c) {
+    c.appendChild(buildSortBox());
+    c.appendChild(mkBtn('↺ 重排练习', () => sortReset()));
+    c.appendChild(mkHint('先试试点「⑥ 出料」看拦截效果——再按正确顺序走一遍'));
+  },
+  enter() { refreshSortUI(); },
+  hud(box) {
+    const c = hudCard([
+      ['开车进度', 'pg', '0/6'],
+      ['液位', 'lv', `${Math.round(state.level * 100)} %`],
+      ['安全附件', 'sv', state.sort.progress >= 1 ? '确认备用' : '待确认'],
+      ['开车状态', 'st', state.sort.done ? '全流程正确' : '进行中'],
+    ]);
+    box.appendChild(c.el);
+    return c;
+  },
+  hudUpdate(c) {
+    c.pg.textContent = `${state.sort.progress}/6`;
+    c.lv.textContent = `${Math.round(state.level * 100)} %`;
+    c.sv.innerHTML = state.sort.progress >= 1 ? '<span class="ev-good">确认备用</span>' : '<span class="ev-bad">待确认</span>';
+    c.st.innerHTML = state.sort.done ? '<span class="ev-good">全流程正确</span>' : '进行中';
+  },
+});
+
+CHAPTERS.push({
+  title: '升温与反应控制',
+  cam: { pos: [4.4, 6.4, 8.0], tgt: [0, 5.2, 0] },
+  lesson: `<p>升温与反应控制（对应标准「★能根据工艺变化调节工艺参数」）：</p>
+<ul><li><b>联锁分支</b>：升温前必须确认搅拌开启——不开搅拌升温 → 局部过热告警</li>
+<li>搅拌转速、夹套水温直接影响釜温：釜温升 → 反应速率指数上升（放热反应）</li>
+<li>转化率随保温时间累积；物料颜色由绿转黄直观呈现</li></ul>
+<p><span class="hl">两条路径都试一遍：先「不开搅拌升温」看告警，再「先开搅拌再升温」规范操作。</span></p>`,
+  mount(c) {
+    const cap = el('div', 'gj-step-cap', '分支练习：先点「不开搅拌直接升温（错误）」看局部过热告警，再点「先开搅拌再升温（规范）」恢复。');
+    cap.id = 'gjBranchCap';
+    const steps = el('div', 'gj-steps');
+    const mk = (label, key, cls) => {
+      const b = el('button', 'gj-step' + (cls ? ' ' + cls : ''), label);
+      b.type = 'button';
+      b.dataset.act = key;
+      b.addEventListener('click', () => {
+        branchAction(key);
+        cap.textContent = key === 'heat-no-stir'
+          ? '告警中：釜温异常加速上升。点「先开搅拌再升温」恢复规范操作。'
+          : (key === 'heat-safe' ? '✓ 规范路径：搅拌+加热同时生效，温升平缓可控。' : '已停止加热并全量冷却。');
+      });
+      steps.appendChild(b);
+      return b;
+    };
+    steps.append(mk('不开搅拌直接升温（错误）', 'heat-no-stir'), mk('先开搅拌再升温（规范）', 'heat-safe'), mk('停止加热+冷却', 'stop-heat'));
+    c.append(cap, steps);
+    c.appendChild(mkSlider({ label: '搅拌转速', min: 0, max: 300, step: 10, value: P.stir, unit: ' r/min', onInput: (v) => { P.stir = v; if (state.stirOn && v === 0) toast('搅拌转速为 0：等效未搅拌', 'warn'); } }));
+    c.appendChild(mkSlider({ label: '夹套水温', min: 5, max: 60, step: 1, value: P.jacket, unit: ' ℃', onInput: (v) => { P.jacket = v; } }));
+  },
+  enter() { state.level = Math.max(state.level, 0.5); },
+  hud(box) {
+    const c = hudCard([
+      ['釜温', 'T', `${state.T.toFixed(1)} ℃`],
+      ['釜压', 'P', `${calcP().toFixed(2)} MPa`],
+      ['相对反应速率', 'rt', '—'],
+      ['转化率', 'cv', '0 %'],
+    ]);
+    box.appendChild(c.el);
+    return c;
+  },
+  hudUpdate(c) {
+    const bad = state.T >= 92;
+    c.T.innerHTML = `${state.T.toFixed(1)} ℃${bad ? ' <span class="ev-bad">超温</span>' : ''}`;
+    c.P.textContent = `${calcP().toFixed(2)} MPa`;
+    c.rt.textContent = calcRate() > 0 ? `×${calcRate().toFixed(2)}` : (state.stirOn ? '×0.0' : '搅拌未开');
+    c.cv.textContent = `${(state.conv * 100).toFixed(0)} %`;
+  },
+});
+
+CHAPTERS.push({
+  title: '冷却与出料',
+  cam: { pos: [7.4, 4.4, 11.0], tgt: [1, 3.4, 0.6] },
+  lesson: `<p>冷却与出料（对应标准「停车操作」）：</p>
+<ul><li><b>夹套冷却</b>：冷水从夹套底部进、上部出，粒子可视化流动</li>
+<li>保温完全后停止加热、全量冷却到 45℃ 以下</li>
+<li><b>出料</b>：釜底出料阀——高温出料会闪蒸烫伤，系统会拒绝</li></ul>
+<p><span class="hl">点「冷却降温」把釜温拉下来，再「打开出料阀」完成出料。</span></p>`,
+  mount(c) {
+    c.appendChild(mkWideBtn('❄ 冷却降温（夹套全量）', () => toggleCooling(), true));
+    c.appendChild(mkWideBtn('🚰 打开出料阀出料', () => drainOut()));
+    c.appendChild(mkHint('釜温 >45℃ 时出料会被联锁拒绝——先冷却'));
+  },
+  enter() { state.cooling = true; },
+  hud(box) {
+    const c = hudCard([
+      ['釜温', 'T', `${state.T.toFixed(1)} ℃`],
+      ['夹套水温', 'jk', `${P.jacket} ℃`],
+      ['液位', 'lv', `${Math.round(state.level * 100)} %`],
+      ['出料', 'dr', state.drained ? '已完成' : '待出料'],
+    ]);
+    box.appendChild(c.el);
+    return c;
+  },
+  hudUpdate(c) {
+    c.T.innerHTML = `${state.T.toFixed(1)} ℃${state.T <= 45 ? ' <span class="ev-good">可出料</span>' : ' <span class="ev-bad">需冷却</span>'}`;
+    c.jk.textContent = `${P.jacket} ℃`;
+    c.lv.textContent = `${Math.round(state.level * 100)} %`;
+    c.dr.innerHTML = state.drained ? '<span class="ev-good">已完成</span>' : '待出料';
+  },
+});
+
+CHAPTERS.push({
+  title: '温度-压力联锁保护',
+  cam: { pos: [3.4, 12.4, 6.4], tgt: [0.6, 11.0, 0.3] },
+  lesson: `<p>温度-压力联锁（对应标准「故障判断：能判断导致联锁动作的原因」）：</p>
+<ul><li>釜压随釜温上升：P = 1 + (T-25)/70×0.6（教学近似）</li>
+<li><b>T ≥ 92℃</b> → 超温联锁 → <b>安全阀起跳</b>泄放（红色阀瓣弹起 + 蒸汽）</li>
+<li>安全阀是最后防线：靠的是开车前的备用状态确认与过程控温</li></ul>
+<p><span class="hl">点「超温实验」亲眼看安全阀起跳；处置口诀：停加热、全冷却、找原因。</span></p>`,
+  mount(c) {
+    c.appendChild(mkWideBtn('🔥 超温实验（演示联锁）', () => overheatDemo(), true));
+    c.appendChild(mkWideBtn('❄ 停加热+全量冷却（处置）', () => branchAction('stop-heat')));
+    c.appendChild(mkHint('安全阀起跳后：釜温回落、阀瓣复位；复盘超温原因才是关键'));
+  },
+  enter() {},
+  hud(box) {
+    const c = hudCard([
+      ['釜温', 'T', `${state.T.toFixed(1)} ℃`],
+      ['釜压', 'P', `${calcP().toFixed(2)} MPa`],
+      ['联锁值', 'il', 'T≥92℃ 起跳'],
+      ['安全阀', 'sv', state.valveUp > 0.2 ? '起跳泄放' : '备用'],
+    ]);
+    box.appendChild(c.el);
+    return c;
+  },
+  hudUpdate(c) {
+    c.T.innerHTML = `${state.T.toFixed(1)} ℃${state.T >= 92 ? ' <span class="ev-bad">超温</span>' : ''}`;
+    c.P.textContent = `${calcP().toFixed(2)} MPa`;
+    c.sv.innerHTML = state.valveUp > 0.2 ? '<span class="ev-bad">起跳泄放</span>' : '<span class="ev-good">备用</span>';
+  },
+});
+
+CHAPTERS.push({
+  title: '异常工况处置',
+  cam: { pos: [-9, 10, 15], tgt: [-2, 6, 0] },
+  lesson: `<p>异常工况处置（对应标准「故障判断与处理」）：</p>
+<ul><li><b>超温超压</b>：停加热 → 全量冷却 → 必要时泄压 → 查原因（联锁动作原因判断）</li>
+<li><b>搅拌故障</b>：立即停止加热，降温防止局部过热</li>
+<li><b>泄漏</b>：停车、隔离、置换，按应急预案处置</li></ul>
+<p>三条演练按钮对应三种典型异常，处置正确与否有即时反馈。</p>`,
+  mount(c) {
+    const cap = el('div', 'gj-step-cap', '点任意异常注入按钮，再用处置按钮完成演练。');
+    const steps = el('div', 'gj-steps');
+    const mk = (label, key, cls) => {
+      const b = el('button', 'gj-step' + (cls ? ' ' + cls : ''), label);
+      b.type = 'button';
+      b.dataset.act = key;
+      b.addEventListener('click', () => {
+        if (key === 'inject-overheat') { state.stirOn = true; state.heatOn = true; state.T = 80; toast('异常注入：反应失控，釜温快速上升！', 'warn', 3000); state.cooling = false; }
+        if (key === 'inject-stirfail') { state.stirOn = false; state.heatOn = true; toast('异常注入：搅拌跳停，釜温将局部过热！', 'warn', 3000); }
+        if (key === 'handle') {
+          state.heatOn = false;
+          state.cooling = true;
+          state.T = Math.min(state.T, 60);
+          clearAlarm();
+          cap.innerHTML = '<b style="color:#3fa96f">处置完成：停加热、全量冷却、温度回落。</b>复盘：向釜温为什么失控？';
+        }
+      });
+      steps.appendChild(b);
+      return b;
+    };
+    steps.append(mk('注入异常：反应失控超温', 'inject-overheat'), mk('注入异常：搅拌跳停', 'inject-stirfail'), mk('✓ 处置：停加热+全冷却', 'handle', 'okx'));
+    c.append(cap, steps, mkHint('处置后回看第 5 章：确认釜温/釜压回到指标范围'));
+  },
+  hud(box) {
+    const c = hudCard([
+      ['釜温', 'T', `${state.T.toFixed(1)} ℃`],
+      ['加热', 'ht', state.heatOn ? '开' : '关'],
+      ['冷却', 'cl', state.cooling ? '全量' : '关'],
+      ['异常状态', 'al', state.alarm ? '有' : '无'],
+    ]);
+    box.appendChild(c.el);
+    return c;
+  },
+  hudUpdate(c) {
+    c.T.innerHTML = `${state.T.toFixed(1)} ℃${state.T >= 92 ? ' <span class="ev-bad">超温</span>' : ''}`;
+    c.ht.innerHTML = state.heatOn ? '<span class="ev-bad">开</span>' : '关';
+    c.cl.innerHTML = state.cooling ? '<span class="ev-good">全量</span>' : '关';
+    c.al.innerHTML = state.alarm ? '<span class="ev-bad">有告警</span>' : '无';
+  },
+});
+
+CHAPTERS.push({
+  title: '安全规程与随堂检测',
+  cam: { pos: [-8, 14, 26], tgt: [0, 6, 0] },
+  lesson: `<p>化工总控工安全十条（对应标准基本要求·安全生产与环境保护知识）：</p>
+<div class="gj-safe">
+<div>进入装置区戴安全帽，接触物料戴防护手套</div>
+<div>开车前确认安全阀、爆破膜等安全附件备用</div>
+<div>盲板抽堵状态逐一核对并挂牌</div>
+<div>升温先开搅拌，防止局部过热</div>
+<div>投料按配比，速率受控，禁止超液位</div>
+<div>超温超压先停加热、全量冷却再查原因</div>
+<div>安全阀起跳后必须复盘原因并记录</div>
+<div>出料前确认釜温降到安全温度以下</div>
+<div>停车后设备倒空、置换、清洗合格交出</div>
+<div>「三废」按规处置，禁止直排</div>
+</div>`,
+  mount(c) {
+    c.appendChild(mkHint('先通读左侧安全十条，点「开始随堂检测」——答完即时亮分'));
+    c.appendChild(mkWideBtn('📝 开始随堂检测（6 题）', () => quizOpen(), true));
+    if (quiz.best) c.appendChild(mkWideBtn('查看上次成绩', () => { toast(`最好成绩 ${quiz.best}/${QUESTIONS.length} 题`, 'ok'); }));
+  },
+  hud(box) {
+    const c = hudCard([
+      ['检测题数', 'total', `${QUESTIONS.length} 题`],
+      ['最好成绩', 'best', quiz.best ? `${quiz.best} / ${QUESTIONS.length}` : '—'],
+      ['及格线', 'pass', '80 分（答对 5 题）'],
+    ]);
+    box.appendChild(c.el);
+    return c;
+  },
+  hudUpdate() {},
+});
+
+/* 超温实验 */
+function overheatDemo() {
+  state.stirOn = true;
+  state.heatOn = true;
+  state.cooling = false;
+  state.T = Math.max(state.T, 90);
+  toast('超温实验：釜温将冲过联锁值，观察安全阀起跳', 'warn', 3200);
+}
+
+/* ============================== 顶栏工具与快捷键 ============================== */
+
+function initTools() {
+  els.resetBtn.addEventListener('click', () => resetAll());
+  els.labelBtn.addEventListener('click', () => {
+    labelsOn = !labelsOn;
+    els.labelBtn.classList.toggle('on', labelsOn);
+    els.labelBtn.setAttribute('aria-pressed', String(labelsOn));
+  });
+  els.labelBtn.classList.toggle('on', labelsOn);
+  els.viewBtn.addEventListener('click', () => { const cam = CHAPTERS[currentCh].cam; flyTo(cam.pos, cam.tgt); });
+  els.qualBtn.addEventListener('click', () => {
+    qualityHi = !qualityHi;
+    renderer.setPixelRatio(qualityHi ? Math.min(devicePixelRatio || 1, 2) : 1);
+    renderer.shadowMap.enabled = qualityHi;
+    keyLight.castShadow = qualityHi;
+    els.qualBtn.classList.toggle('on', qualityHi);
+    els.qualBtn.textContent = qualityHi ? '画质优先' : '流畅优先';
+  });
+  els.bigBtn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('gj-big');
+    els.bigBtn.classList.toggle('on', on);
+    els.bigBtn.setAttribute('aria-pressed', String(on));
+  });
+  els.focusBtn.addEventListener('click', () => {
+    const on = els.shell.classList.toggle('focus-mode');
+    els.focusBtn.setAttribute('aria-pressed', String(on));
+  });
+  $('chapPrev').addEventListener('click', () => gotoChapter(currentCh - 1));
+  $('chapNext').addEventListener('click', () => gotoChapter(currentCh + 1));
+  const foldBtn = (btnId, cls, railBtnId) => {
+    $(btnId).addEventListener('click', () => {
+      const on = els.shell.classList.toggle(cls);
+      $(btnId).setAttribute('aria-expanded', String(!on));
+      if (railBtnId) $(railBtnId).setAttribute('aria-expanded', String(on));
+    });
+  };
+  foldBtn('foldLBtn', 'fold-l', 'unfoldLBtn');
+  foldBtn('unfoldLBtn', 'fold-l', 'foldLBtn');
+  foldBtn('foldRBtn', 'fold-r', 'unfoldRBtn');
+  foldBtn('foldRBtn', 'fold-r', 'foldRBtn');
+  for (const acc of document.querySelectorAll('.acc')) {
+    const head = acc.querySelector('.acc-head');
+    const key = 'edulab-gjrct-acc-' + acc.dataset.acc;
+    try { if (localStorage.getItem(key) === '0') acc.classList.add('closed'); } catch (e) {}
+    head.addEventListener('click', () => {
+      acc.classList.toggle('closed');
+      try { localStorage.setItem(key, acc.classList.contains('closed') ? '0' : '1'); } catch (e) {}
+      head.setAttribute('aria-expanded', String(!acc.classList.contains('closed')));
+    });
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.target && /input|textarea/i.test(e.target.tagName)) return;
+    if (e.key === 'ArrowLeft') gotoChapter(currentCh - 1);
+    else if (e.key === 'ArrowRight') gotoChapter(currentCh + 1);
+    else if (e.key === 'r' || e.key === 'R') els.viewBtn.click();
+    else if (e.key === '[') $('foldLBtn').click();
+    else if (e.key === ']') $('foldRBtn').click();
+  });
+}
+
+/* ============================== still 截图协议 ============================== */
+
+function applyStill() {
+  if (!STILL) return;
+  const valid = ['front', 'side', 'left', 'right', 'top', 'near', 'far', 'head-near', 'agitator-near', 'valve-near'];
+  const chM = SHOT.match(/^ch([1-7])$/);
+  controls.enabled = false;
+  if (chM) {
+    const i = parseInt(chM[1], 10) - 1;
+    if (i >= 2) { // 反应章起有料位与搅拌
+      state.level = 0.5;
+      state.stirOn = true;
+    }
+    if (i === 4 || i === 5) { state.T = 88; state.conv = 0.55; } // 展示高温色变
+    if (i === 5) { state.T = 95; state.valveUp = 1; }            // 联锁章：安全阀起跳态
+    if (i === 3) { state.cooling = true; state.T = 44; }
+    gotoChapter(i, true);
+    const cam = CHAPTERS[i].cam;
+    camera.position.set(...cam.pos);
+    controls.target.set(...cam.tgt);
+  } else if (valid.includes(SHOT)) {
+    gotoChapter(0, true);
+    const c = VIEW_CAMS[SHOT];
+    camera.position.set(...c.pos);
+    controls.target.set(...c.tgt);
+  } else {
+    gotoChapter(0, true);
+  }
+  camTween.on = false;
+  camera.lookAt(controls.target);
+  controls.update();
+  window.__gjStill = true;
+}
+
+/* ============================== 主循环 ============================== */
+
+const clock = new THREE.Clock();
+function animate() {
+  if (disposed) return;
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.1);
+  stepCamTween(dt);
+  if (!STILL) controls.update();
+  stepSim(dt);
+  stepLabels();
+  hudTimer += dt;
+  if (hudTimer > 0.2) { hudTimer = 0; hudRefresh(); }
+  renderer.render(scene, camera);
+}
+
+function onResize() {
+  const w = els.stage.clientWidth, h = els.stage.clientHeight;
+  camera.aspect = w / Math.max(1, h);
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+
+/* ============================== 调试 API ============================== */
+
+window.__gjReactorBatch = {
+  ready: false,
+  scene: () => scene,
+  raycast: (px, py) => {
+    const cv = renderer.domElement;
+    const r = cv.getBoundingClientRect();
+    pointer.set(((px - r.left) / r.width) * 2 - 1, -((py - r.top) / r.height) * 2 + 1);
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(scene.children, true).filter((h) => h.object.visible);
+    return hits.slice(0, 3).map((h) => ({ name: h.object.name, type: h.object.type }));
+  },
+  gotoChapter,
+  setParams(o) { Object.assign(P, o); },
+  branchAction,
+  toggleStir,
+  toggleHeat,
+  toggleCooling,
+  feedIn,
+  drainOut,
+  overheatDemo,
+  sortPick,
+  sortReset,
+  sortSteps: () => SORT_STEPS.map((s) => s.key),
+  quizOpen, quizAnswer: (i) => { const card = document.querySelector('#gjQuiz .quiz-card'); const b = card.querySelectorAll('.quiz-opt')[i]; if (b) b.click(); }, quizNext, closeQuiz,
+  quiz: () => quiz,
+  question: (i) => QUESTIONS[i],
+  getState() {
+    return {
+      chapter: currentCh + 1,
+      T: +state.T.toFixed(1),
+      P: +calcP().toFixed(2),
+      conv: +(state.conv * 100).toFixed(0),
+      level: +(state.level * 100).toFixed(0),
+      stirOn: state.stirOn,
+      heatOn: state.heatOn,
+      cooling: state.cooling,
+      valveUp: +state.valveUp.toFixed(2),
+      alarm: state.alarm,
+      sort: {
+        progress: state.sort.progress,
+        done: state.sort.done,
+        lastWrong: state.sort.lastWrong,
+        msg: state.sort.msg.slice(0, 60),
+        next: SORT_STEPS[state.sort.progress] ? SORT_STEPS[state.sort.progress].key : null,
+      },
+      quizBest: quiz.best,
+      calls: renderer.info.render.calls,
+    };
+  },
+};
+
+/* ============================== 启动 ============================== */
+
+function boot() {
+  initRenderer();
+  buildEnv();
+  onResize();
+  floorBuild();
+  skirtBuild();
+  vesselBuild();
+  jacketBuild();
+  liquidBuild();
+  agitatorBuild();
+  nozzlesBuild();
+  drainBuild();
+  bubbleBuild();
+  jacketInstBuild();
+  bindParts(machine);
+  scene.add(machine);
+  buildChapNav();
+  initPicking();
+  initLabels();
+  initTools();
+  applyStill();
+  if (!STILL) gotoChapter(0);
+  const ld = $('gjLoader');
+  if (ld) { ld.classList.add('hide'); ld.style.opacity = '0'; ld.style.pointerEvents = 'none'; ld.style.display = 'none'; }
+  animate();
+  window.__gjReactorBatch.ready = true;
+}
+try {
+  boot();
+} catch (err) {
+  console.error('[gj-reactor-batch] boot failed:', err);
+}
+window.addEventListener('resize', onResize);

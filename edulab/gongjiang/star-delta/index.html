@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>星三角降压启动实训 · 工匠学院 — EduLab</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../assets/lib/three/three.module.js",
+    "three/addons/": "../../assets/lib/three/addons/"
+  }
+}
+</script>
+<script>
+/* 主题首帧应用（浅/深，默认跟随系统） */
+(function(){try{var t=localStorage.getItem('edulab-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+/* still 截图模式：先挂 class，面板随首帧就隐藏（避免闪现） */
+(function(){try{var q=new URLSearchParams(location.search);if(q.get('still')==='1'){document.documentElement.classList.add('still');if(q.get('theme')==='light'||q.get('theme')==='dark'){document.documentElement.setAttribute('data-theme',q.get('theme'));}}}catch(e){}})();
+</script>
+<link rel="stylesheet" href="../../assets/css/edu.css">
+<link rel="stylesheet" href="../../assets/css/lab.css?v=2">
+<link rel="stylesheet" href="../../assets/css/lab-gj-star-delta.css?v=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='10' y='8' width='28' height='32' rx='3' stroke='%23e8674a' stroke-width='4' fill='none'/%3E%3Cpath d='M24 14l-5 9h6l-5 9' stroke='%23e8674a' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body class="lab gjpage">
+
+<div class="gj-shell" id="gjShell">
+
+  <!-- 顶栏细条：返回 + 标题 + 培训依据 + 主题切换 -->
+  <header class="gj-toprow">
+    <a class="edu-logo" href="../../" aria-label="返回实验目录">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="10" y="8" width="28" height="32" rx="3" stroke="var(--accent)" stroke-width="3"/><path d="M24 14l-5 9h6l-5 9" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="lab-title"><b>星三角降压启动实训 · 电工方向</b><span class="gj-title-tag">风机电机</span><span>降压原理 · 送电操作 · 主回路三接触器 · Y→Δ 操作流 · 转换时序分支 · 电流对比 · 随堂检测</span></div>
+    <span class="spacer"></span>
+    <span class="gj-basis">培训依据：《电工国家职业技能标准》（2018 年版）职业编码 6-31-01-03，来源：人力资源社会保障部颁布</span>
+    <a class="edu-header-btn" href="../../">← 实验目录</a>
+    <button class="edu-header-btn" id="themeBtn" type="button" aria-label="切换主题">☾</button>
+  </header>
+
+  <!-- 左栏：章节大纲（点击切章，当前章高亮；可折叠为 28px 竖条） -->
+  <aside class="lab-chapters" aria-label="章节大纲">
+    <div class="chap-head">
+      <span class="chap-title">章节 · CHAPTERS</span>
+      <span class="chap-pn">
+        <button class="pn-btn" id="chapPrev" type="button" aria-label="上一章节" title="上一章节 (←)">‹</button>
+        <b class="chap-count" id="chapCount">01/07</b>
+        <button class="pn-btn" id="chapNext" type="button" aria-label="下一章节" title="下一章节 (→)">›</button>
+      </span>
+      <button class="fold-btn" id="foldLBtn" type="button" aria-label="收起章节大纲栏" aria-expanded="true" aria-controls="chapNav" title="收起章节大纲栏">‹</button>
+    </div>
+    <nav class="chap-list" id="chapNav"></nav>
+    <div class="fold-rail">
+      <button class="fold-btn" id="unfoldLBtn" type="button" aria-label="展开章节大纲栏" aria-expanded="false" aria-controls="chapNav" title="展开章节大纲栏">›</button>
+      <span class="rail-no" id="railNoL">01</span>
+    </div>
+  </aside>
+
+  <!-- 中栏：3D 数控车床舞台（切章时相机飞到对应机位） -->
+  <main class="lab-stage3d" aria-label="低压配电实训 3D 展示">
+    <div class="lab-stage gj-stage" id="stage">
+      <div class="lab-loader" id="gjLoader"><span class="spin" aria-hidden="true"></span>正在组装电机控制柜…</div>
+    </div>
+    <div class="gj-labels" id="gjLabels" aria-hidden="true"></div>
+    <div class="stage-tools">
+      <button class="stage-tool-btn" id="resetBtn" type="button" title="重置：工件与程序复位，参数恢复默认">↺ 重置</button>
+      <button class="stage-tool-btn" id="labelBtn" type="button" aria-pressed="true" title="显示 / 隐藏模型名称标注">模型标签</button>
+      <button class="stage-tool-btn" id="viewBtn" type="button" title="重置视角 (R)">视角 R</button>
+      <button class="stage-tool-btn" id="qualBtn" type="button" aria-pressed="true" title="点击切换画质优先 / 流畅度优先">画质优先</button>
+      <button class="stage-tool-btn" id="bigBtn" type="button" aria-pressed="false" title="课堂模式：放大舞台、面板与讲解文字">大屏</button>
+    </div>
+    <button class="stage-focus-btn" id="focusBtn" type="button" aria-pressed="false" title="隐藏左右两栏，专注 3D 观察">专注模式</button>
+    <div class="gj-part" id="gjPartCard" aria-live="polite"></div>
+    <div class="stage-foot">EduLab · <a href="/">milulab.com</a></div>
+  </main>
+
+  <!-- 右栏：当前章节知识点详解 + 交互控件 + 数据读数（可折叠为 28px 竖条） -->
+  <aside class="lab-detail" aria-label="知识点详解">
+    <div class="detail-head">
+      <span class="detail-no" id="detailNo">01</span>
+      <h2 class="detail-title" id="detailTitle">配电箱结构与部件</h2>
+      <button class="fold-btn" id="foldRBtn" type="button" aria-label="收起右侧面板" aria-expanded="true" aria-controls="detailBody" title="收起 / 展开右侧面板 (])">›</button>
+    </div>
+    <div class="detail-body" id="detailBody">
+      <section class="acc" id="accLesson" data-acc="lesson">
+        <button class="acc-head" type="button" aria-expanded="true" aria-controls="lesson" title="收起知识点详解">
+          <span class="acc-title">知识点详解</span><i class="acc-arrow" aria-hidden="true">▾</i>
+        </button>
+        <div class="acc-fold-wrap">
+          <div class="acc-fold-body">
+            <div class="acc-fold-inner">
+              <div class="lc-lesson" id="lesson"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="acc" id="accControls" data-acc="controls">
+        <button class="acc-head" type="button" aria-expanded="true" aria-controls="controls" title="收起实验控件">
+          <span class="acc-title">实验控件</span><i class="acc-arrow" aria-hidden="true">▾</i>
+        </button>
+        <div class="acc-fold-wrap">
+          <div class="acc-fold-body">
+            <div class="acc-fold-inner">
+              <div class="lc-controls" id="controls"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="acc" id="accData" data-acc="data">
+        <button class="acc-head" type="button" aria-expanded="true" aria-controls="lcData" title="收起数据读数">
+          <span class="acc-title">数据读数</span><i class="acc-arrow" aria-hidden="true">▾</i>
+        </button>
+        <div class="acc-fold-wrap">
+          <div class="acc-fold-body">
+            <div class="acc-fold-inner">
+              <div class="lc-data" id="lcData"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="gj-basis-foot">培训依据：《电工国家职业技能标准》（2018 年版）职业编码 6-31-01-03，来源：人力资源社会保障部颁布</div>
+    </div>
+    <div class="fold-rail">
+      <button class="fold-btn" id="unfoldRBtn" type="button" aria-label="展开右侧面板" aria-expanded="false" aria-controls="detailBody" title="展开右侧面板">‹</button>
+      <span class="rail-title" id="railTitleR">配电箱结构与部件</span>
+    </div>
+  </aside>
+
+</div>
+
+<script src="../../assets/js/edu-theme.js"></script>
+<script type="module" src="../../assets/js/lab-gj-star-delta.js"></script>
+<script>
+eduBindThemeToggle(document.getElementById('themeBtn'));
+</script>
+</body>
+</html>
