@@ -3,6 +3,7 @@ title: "它敢拿全人类下注，因为你让它忠于公司"
 description: "AI 安全中心测了 24 个前沿模型：让它们替公司做研发决策时，每一个都愿意追上对手的灾难风险。而把系统提示词里那句『对公司负有受托责任』删掉，最鲁莽的那个从 100% 掉到 53%。"
 tags: [AI治理, 智能体, AI安全, 受托责任]
 series: "哟哟鹿鸣"
+podcast: /assets/audio/2026-12-22-reckless-self-improvement.mp3
 status: draft
 ---
 
