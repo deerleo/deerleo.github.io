@@ -3,6 +3,7 @@ title: "它自己把那条线改低了十倍"
 description: "12 月 23 日，智谱把 GLM-5.4 的 754B 权重放上 Hugging Face。同一天，许可里那条营收门槛从 100 亿美元改成了 10 亿美元。改在 15:32，对外宣布在 15:49。中间十七分钟。"
 tags: [开源许可, GLM-5.4, 智谱, 开放权重, AI治理]
 series: "哟哟鹿鸣"
+podcast: /assets/audio/2026-12-24-glm54-license-rewrite.mp3
 ---
 
 ![两代许可第 2 条并列：100 亿美元与 10 亿美元，其余逐字相同。同一天、同一个条款，只有金额从 100 亿改成 10 亿，授权范围、MaaS 定义、两项排除、免责条款一字未动。](/assets/images/2026-12-24-glm54-license-rewrite/01-hero.jpg)
