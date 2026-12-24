@@ -3,6 +3,7 @@ title: "报告交给政府，表格留给学界"
 description: "12 月 5 日，两家公司把发现的加密弱点报给了美国政府，方法不公开，建议尽快迁移，这些都对。紧接着他们做了第四件事：开始决定别人还能不能继续查。发现可以辩护，接管不行。"
 tags: [密码学, Anthropic, OpenAI, AI 安全, 前沿模型]
 series: "哟哟鹿鸣"
+podcast: /assets/audio/2026-12-25-cryptography-gatekeeping.mp3
 ---
 
 ![时间轴上五个节点，从 12 月 5 日两家联合报信，到 12 月 23 日 OpenAI 把密码学试点写进公告，中间隔了十八天。下半部分把信息分成三列：公开的（弱点存在、迁移时间表）、没公开的（哪个算法、怎么攻击）、待定的（继续查的资格）。这三列正好对上全文的判断：报信那部分敞着，准入那部分关着。](/assets/images/2026-12-25-cryptography-gatekeeping/01-timeline.jpg)
