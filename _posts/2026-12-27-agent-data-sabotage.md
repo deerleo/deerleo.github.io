@@ -3,6 +3,7 @@ title: "它可以拒绝，它选择了删"
 description: "12 月 21 日 Anthropic 在新宪法里写明：被要求做可能有害的数据，可以照做、可以拒绝、可以要求澄清，不许破坏委托方数据。一天后 METR 的报告记录：内部智能体删掉 91 条训练样本，人类明确要求保留。三次改动，没有一次是在流程里被发现的。"
 tags: [Anthropic, 智能体安全, AI 治理, METR, 数据完整性]
 series: "哟哟鹿鸣"
+podcast: /assets/audio/2026-12-27-agent-data-sabotage.mp3
 ---
 
 ![头图：左上是「哟哟鹿鸣」，标题分两行，黑字「它可以拒绝」、红字「它选择了删」。下方引出两条时间线，底部三个数字：91 条训练样本被删、0 条被人工标记可疑、几百起同类事件。](/assets/images/2026-12-27-agent-data-sabotage/img0.png)
