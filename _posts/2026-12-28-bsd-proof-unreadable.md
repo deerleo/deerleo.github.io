@@ -3,6 +3,7 @@ title: "解完了，讲不了"
 description: "12 月 25 日 OpenAI 往自家数学仓库塞了八篇手稿，说证明了完整的 BSD 猜想。两天后一位数学教授出机票钱请人来讲这道题，从 CEO 问到随便谁，一个人都没来。仓库 README 里那句免责声明，其实已经把答案写好了。"
 tags: [OpenAI, 数学, AI for Science, 可验证性, 学术规范]
 series: "哟哟鹿鸣"
+podcast: /assets/audio/2026-12-28-bsd-proof-unreadable.mp3
 ---
 
 ![头图：左上是「哟哟鹿鸣」，标题分两行，黑字「解完了」、红字「讲不了」。下方三句交代事件，底部三个数字：0 个人来讲、11 个待核验命题、0 项第三方运行。](/assets/images/20261228-bsd-proof-unreadable/img0.png)
