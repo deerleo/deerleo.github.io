@@ -3,6 +3,7 @@ title: "买断的那台机器，被服务器收走了"
 description: "2024 年 CES 上卖 199 美元，Rabbit R1 的招牌是买断不订阅。2026 年 12 月 Rebirth 更新后，所有 AI 功能改按量计费，最便宜的年度订阅 240 美元，比当年那台机器还贵。硬件没动，改的是服务器那头的一行规则。"
 tags: [AI硬件, 订阅制, Rabbit, 消费电子, 商业模式]
 series: "哟哟鹿鸣"
+podcast: /assets/audio/2026-12-30-rabbit-r1-free-ai-ends.mp3
 ---
 
 ![头图：左上是「哟哟鹿鸣」，标题两行，黑字「买断的那台机器」、红字「被服务器收走了」。下方交代事件，底部三个数字：199 美元、240 美元、41 美元。](/assets/images/2026-12-30-rabbit-r1-free-ai-ends/img0.png)
