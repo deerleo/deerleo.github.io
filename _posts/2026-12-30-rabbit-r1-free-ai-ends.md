@@ -55,11 +55,21 @@ Rabbit 自己的页面上写着，R1 也单独在 Amazon、Best Buy、Target、W
 
 这不是我们出了新版、你要不要试试。这是我们在服务器那头把开关拨了，你手里的东西从今天起换个算法。
 
-更难看的是时间线。
+更难看的是它处理复古模式的方式。
 
-据媒体报道，就在 2026 年 11 月，Rabbit 还跟用户保证过，可以用复古模式继续免费体验经典的 R1。一个月后，Rebirth 上线，复古模式没了。这一点 Rabbit 自己的文档也认了，讲记忆功能的那篇写着，Rebirth 之后的 R1 “has no retro mode and no classic memory”，没有复古模式，也没有经典记忆。
+据媒体报道，就在 2026 年 11 月，Rabbit 还跟用户保证过，可以用复古模式继续免费体验经典的 R1。一个月后，这条承诺被抽空了，但方式比直接删掉更别扭。
 
-一个多月的保质期。承诺说收回就收回。
+装了 Rebirth 的机器，复古模式确实没了。Rabbit 讲记忆功能的那篇文档写着：“On r1 rebirth, r1 is OS3 itself and always uses your OS3 memory. It has no retro mode and no classic memory.” 在 Rebirth 上，R1 就是 OS3 本身，没有复古模式，也没有经典记忆。
+
+没装更新、留在老系统上的机器，复古模式还在，开关还能拨。可那个模式背后的活，照样走同一个 OS3 服务。官方另一页原文：“An r1 still on the earlier software processes recordings, answers questions and makes magic photos through the same OS3 service, so it uses OS3 usage in the same way.” 话的意思是，留在老系统上的 R1 处理录音、回答问题、修魔法照片，走的还是同一个 OS3 服务，用的还是同一份额度。
+
+所以它不是把复古模式删了。它把复古模式留在了原地，把免费从里面抽走了。
+
+这比删掉更让人别扭。删掉，你至少知道自己失去了什么。留着，你看着同一个开关，拨下去，以为回到了不要钱的老日子，其实账单一直在走。
+
+一个多月的保质期。承诺没有收回，是被悄悄掏空了。
+
+![图：复古模式的两种命运。左边装了 Rebirth 的机器「没有 retro mode」，附官方原话 it has no retro mode and no classic memory；右边不装更新、留在老系统的机器「还有 retro mode」，但背后照样走 OS3 服务、照样扣额度。Rabbit 把复古模式留在原地，把免费从里面抽走了。](/assets/images/2026-12-30-rabbit-r1-free-ai-ends/img4.png)
 
 顺带一个细节。R1 那份年度套装条款，页脚标着的最后更新日期是 2026 年 12 月 21 日。Rebirth 是 12 月 24 日推的。条款先改好，三天后更新才发。我不去猜这是不是有意为之，但这个先后顺序，摆在这儿。
 
