@@ -3,6 +3,7 @@ title: "通知晚到三个月，选项少了一条"
 description: "PlayStation 新版隐私政策 9 月 29 日生效，12 月下旬才发邮件通知。政策里给玩家列了七条选择权，一条不缺，唯独没有「不拿我的数据训练 AI」。它把这件事写进了服务条款，却没写进那张清单。"
 tags: [隐私, AI训练, 平台治理, 默认值, PlayStation]
 series: "哟哟鹿鸣"
+podcast: /assets/audio/2026-12-29-playstation-ai-training-default.mp3
 ---
 
 ![头图：左上是「哟哟鹿鸣」，标题分两行，黑字「通知晚到三个月」、红字「选项少了一条」。下方三句交代事件，底部三个数字：3 个月、7 条、0 个开关。](/assets/images/20261229-playstation-ai-training-default/img0.png)
