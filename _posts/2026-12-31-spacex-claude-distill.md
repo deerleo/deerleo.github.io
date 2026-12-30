@@ -3,6 +3,7 @@ title: "收着它的租金，抄着它的卷子"
 description: "SpaceX 一年多来偷偷用 Claude 训练 Grok，被封了就换号、换通道。一边每月收着 Anthropic 31 亿美元的租金，一边给客户立着同行最严的「不许拿我的输出训模型」条款。"
 tags: [AI, 蒸馏, SpaceX, Anthropic, 行业观察]
 series: "哟哟鹿鸣"
+podcast: /assets/audio/2026-12-31-spacex-claude-distill.mp3
 ---
 
 ![头图：系列名与标题，标题分两行，黑字「收着它的租金」、红字「抄着它的卷子」，底部三个数字：31 亿美元、1205 亿美元、10 万个。](/assets/images/2026-12-31-spacex-claude-distill/img0.png)
