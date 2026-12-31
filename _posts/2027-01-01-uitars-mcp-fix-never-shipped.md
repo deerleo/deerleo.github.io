@@ -147,26 +147,37 @@ npx @agent-infra/mcp-server-commands --port 8089
 
 那 182 天里缺的不是人，不是工具，也不是能力。缺的是一个「现在必须发」的理由。
 
-现在说你自己的机器。三条，都是当场能跑的。
+现在说你自己的机器。四条，都是当场能跑的。
 
-**第一，看版本，但别太信版本。** 你直接把那行代码翻出来，这是唯一不会骗人的地方：
+先泼一盆冷水。Barrack AI 在十二月三十一日把两版分别装进隔离容器，各跑了一遍 npm audit：有洞的 1.2.4 返回零发现，修好的 1.2.5 也返回零发现。原文在 blog.barrack.ai/ui-tars-cve-2026-81735-npm-fix-only-changes-bind。扫描结果和这个洞的实际存在，是两回事。别以为跑过 SCA 扫描就是安全的。扫描器看不见这个洞。一个团队可以装着最新版，扫描报告一片绿，机器上仍然开着一个不要密码的远程命令执行。
 
-```
-grep -rn "HOST = host" node_modules/mcp-http-server/dist/startServer.js
-```
-
-结尾是 `'::'`，那份就是会开到所有网卡的。结尾是 `'127.0.0.1'`，是修好的。npx 拉下来的缓存也在这个范围里，一起找：`find ~ -path '*/node_modules/mcp-http-server/package.json'`。
-
-**第二，看有没有在跑，跑在哪个口上。** 有人在听，就有人连得进来：
+**第一，查装没装。** 四个包一起查，少一个都算漏：
 
 ```
-ps aux | grep -E 'mcp-server-(commands|filesystem|browser)'
+npm ls mcp-http-server @agent-infra/mcp-server-commands @agent-infra/mcp-server-filesystem @agent-infra/mcp-server-browser
+npm ls -g --depth=0 | grep -E 'mcp-http-server|mcp-server-(commands|filesystem|browser)'
+find ~/.npm/_npx -type d \( -name 'mcp-http-server' -o -name 'mcp-server-*' \) 2>/dev/null
+```
+
+后两条查全局安装和 npx 缓存。npm ls 只看当前项目的依赖树，这两处它看不见。
+
+**第二，查跑没跑。**
+
+```
+ps -eo pid,args | grep -E 'mcp-server-(commands|filesystem|browser)|mcp-http-server'
+```
+
+看到一个进程，就看启动参数里有没有 `--port`。有，就是 HTTP 模式。
+
+**第三，查监听。**
+
+```
 lsof -nP -iTCP -sTCP:LISTEN | grep node
 ```
 
-启动命令里带 `--port` 或 `--host`，说明你走的是 HTTP 模式。把这两个参数去掉，退回 stdio，两个洞都不适用，因为根本没有端口在听。这是最省事的一条路，Pluto 也把它排在第一位。
+看地址那一列。`127.0.0.1:8089` 和 `[::1]:8089` 只接本机；`*:8089` 或 `[::]:8089` 是所有网卡，外面连得进来。最后一种就是这次出事的配置。
 
-**第三，如果这台机器曾经能从网络够到。** 那就按中招处理：先看服务器进程底下有没有来路不明的子进程，然后把这个用户读得到的 SSH 密钥、云凭据、token 全部换掉。CVSS 10.0 的意思是，攻击者拿到的是这个用户的一切。
+**第四，处置。** 不用 HTTP 就切回 stdio，把 `--port` 和 `--host` 从启动命令里删掉，两个洞都不适用。不需要这个服务就卸掉，本地和全局各卸一次，npx 缓存也清掉。升级到 1.2.5 只关掉网络暴露那一半，认证还是没有，同机进程照样能无凭证调用。这台机器要是曾经能从网络够到，按中招处理：先看服务进程底下有没有来路不明的子进程，再把这个账号读得到的 SSH 密钥、云凭据、token 全部换掉。CVSS 10.0 的意思是，攻击者拿到的是这个用户的一切。
 
 还有一句得说清楚。npm 上现在 1.2.5 和 1.2.30 是修好的，装上去不会再开到所有网卡。但 mcp-http-server 整个包被标了 "Package no longer supported"，装上去也没有人管后续。仓库那边现在是 404，据 Pluto，PR #1882 那份带 API key 认证的社区改动到归档时还开着。这几个包现在有人修，没有人维护。
 
