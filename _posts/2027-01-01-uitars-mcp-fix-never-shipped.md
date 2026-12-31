@@ -147,13 +147,11 @@ npx @agent-infra/mcp-server-commands --port 8089
 
 最实用的一句先说：别指望扫描器告诉你。
 
-我拿空项目装 1.2.29，跑 `npm audit`，报四条高危；再装 1.2.30，还是四条高危。两次的名单里，没有一条是 CVE-2026-81735，也没有一条是 CVE-2026-150238。四条全是它们依赖里的 SDK 和 zod。两个洞的 advisory 都没有 npm 版本区间，因为界线是提交，不是发布，扫描器对不上版本号。
+我拿空项目分别装 1.2.29 和 1.2.30，各跑一遍 npm audit，都是四条高危；名单里没有 CVE-2026-81735，也没有 CVE-2026-150238，四条全是依赖里的 SDK 和 zod。十二月三十一日，Barrack AI 把有洞的 1.2.4 和修好的 1.2.5 单独装进隔离容器跑 npm audit，两版都零发现。原文在 blog.barrack.ai/ui-tars-cve-2026-81735-npm-fix-only-changes-bind。两个洞的 advisory 都没有 npm 版本区间，界线是提交，不是发布。别以为跑过 SCA 扫描就是安全的。扫描器看不见这个洞。
 
-你升级前后看到的红字一模一样。红的是别人的事，你的事它不说。
+四条，当场能跑。
 
-现在说你自己的机器。四条，都是当场能跑的。
-
-**第一，查装了没有。** 四个包一起查，少一个都算漏：
+**第一，查装没装。** 四个包一起查，少一个都算漏：
 
 ```
 npm ls mcp-http-server @agent-infra/mcp-server-commands \
@@ -162,26 +160,23 @@ npm ls -g --depth=0 | grep -E 'mcp-http-server|mcp-server-(commands|filesystem|b
 find ~/.npm/_npx -type d \( -name 'mcp-http-server' -o -name 'mcp-server-*' \) 2>/dev/null
 ```
 
-后两条查全局和 npx 缓存，`npm ls` 只看当前项目的依赖树，看不见这两处。
+后两条查全局和 npx 缓存，`npm ls` 只看当前项目的依赖树。版本分不清就翻代码：`grep -rn "HOST = host" node_modules/mcp-http-server/dist/startServer.js`，结尾 `'::'` 会开到所有网卡，`'127.0.0.1'` 只听本机。这是听谁，不是要不要密码。
 
-**第二，别信版本号，看那一行。** 12 月 30 日之前，修好的源码和有洞的包都叫 1.2.4；现在分得出来了，但最保险的还是直接看代码：
-
-```
-grep -rn "HOST = host" node_modules/mcp-http-server/dist/startServer.js
-```
-
-结尾是 `'::'`，那份会开到所有网卡；是 `'127.0.0.1'`，只会听本机。注意这只是「听谁」，不是「要不要密码」。
-
-**第三，查在跑什么、听在哪。**
+**第二，查跑没跑。**
 
 ```
 ps -eo pid,args | grep -E 'mcp-server-(commands|filesystem|browser)|mcp-http-server'
+```
+
+**第三，查监听。**
+
+```
 lsof -nP -iTCP -sTCP:LISTEN | grep node
 ```
 
-看地址那一列。`127.0.0.1:端口` 和 `[::1]:端口` 只接本机；`*:端口` 或 `[::]:端口` 是所有网卡，外面连得进来，最后一种就是这次出事的配置。启动命令里带 `--port` 或 `--host`，说明你走的是 HTTP 模式。
+看地址那一列。`127.0.0.1:PORT` 和 `[::1]:PORT` 只接本机；`*:PORT` 或 `[::]:PORT` 是所有网卡，外面连得进来，最后一种就是这次出事的配置。启动命令里带 `--port` 或 `--host`，说明你走的是 HTTP 模式。
 
-**第四，处置。** 不用 HTTP 就退回 stdio，把 `--port`、`--host` 去掉，两个网络洞都不适用；不需要就整个卸掉。要留着用 HTTP，至少显式写 `--host 127.0.0.1`，但这一条只挡网络，挡不住同机进程、DNS 重绑定和路径那一处。这台机器曾经能从网络够到过，就按中招处理：看服务器进程底下有没有来路不明的子进程，再把这个用户读得到的 SSH 密钥、云凭据、token 全换掉。
+**第四，处置。** 不用 HTTP 就退回 stdio，把 `--port`、`--host` 去掉，两个网络洞都不适用；不需要就整个卸掉。升级到 1.2.5 只关掉网络暴露那一半，认证还是没有，同机进程照样能无凭证调用。要留着用 HTTP，至少显式写 `--host 127.0.0.1`，但这一条只挡网络，挡不住同机进程、DNS 重绑定和路径那一处。这台机器曾经能从网络够到过，就按中招处理：看服务器进程底下有没有来路不明的子进程，再把这个用户读得到的 SSH 密钥、云凭据、token 全换掉。
 
 还有一句得说清楚。npm 上现在 1.2.5 和 1.2.30 修的是默认值，装上去不会再开到所有网卡；缺的那把锁没装上，认证没有，Host 校验没有，路径校验也没动。安全厂商写这一版时用的词是 "fixed for the network default"，修的是网络的默认值。另外，mcp-http-server 整个包仍标着 "Package no longer supported"，仓库那边现在是 404。这几个包现在有人修，没有人维护。
 
