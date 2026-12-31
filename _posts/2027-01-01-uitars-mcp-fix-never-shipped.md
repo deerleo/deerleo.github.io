@@ -3,6 +3,7 @@ title: "等了 182 天，等来半个补丁"
 description: "UI-TARS 的 mcp-http-server 有个 CVSS 10.0 的洞。7 月 1 日在 GitHub 修好，npm 上躺了 182 天，直到进了 KEV、被公开报道才发版。发出来的那一版只改了默认监听，认证没加，Host 校验没加，路径校验没动，还把 npm 上那句「安全警告」撤了。"
 tags: [AI, 开源, 供应链安全, MCP, 行业观察]
 series: "哟哟鹿鸣"
+podcast: /assets/audio/2027-01-01-uitars-mcp-fix-never-shipped.mp3
 ---
 
 ![头图：左上「哟哟鹿鸣」，标题两行，黑字「等了 182 天」、红字「等来半个补丁」，底部数字 182、554、1。](/assets/images/2027-01-01-uitars-mcp-fix-never-shipped/img0.png)
